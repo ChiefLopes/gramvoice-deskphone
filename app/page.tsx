@@ -66,7 +66,7 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-white font-sans">
       {/* Nav */}
-      <header className="sticky top-0 z-50 border-b border-neutral-100/80 bg-white/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-gradient-to-b from-neutral-950 via-neutral-950/95 to-neutral-900/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="flex items-center gap-2">
             <Image
@@ -78,7 +78,7 @@ export default function LandingPage() {
               priority
             />
           </Link>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-600 md:flex">
+          <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-300 md:flex">
             <a href="#how" className="transition-colors hover:text-brand">
               How it works
             </a>
@@ -88,7 +88,11 @@ export default function LandingPage() {
           </nav>
           <div className="flex items-center gap-3">
             <Link href="/login">
-              <Button variant="ghost" size="sm">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="text-neutral-200 hover:bg-white/10 hover:text-brand"
+              >
                 Log in
               </Button>
             </Link>
@@ -342,20 +346,20 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-neutral-100 py-12">
+      <footer className="border-t border-white/10 bg-gradient-to-b from-neutral-950 to-black py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
           <Image
             src="/logo.png"
             alt="GramVoice"
             width={120}
             height={21}
-            className="h-6 w-auto opacity-80"
+            className="h-6 w-auto opacity-90"
           />
-          <p className="text-sm text-neutral-500">
+          <p className="text-sm text-neutral-400">
             © {new Date().getFullYear()} GramVoice Deskphone. All rights
             reserved.
           </p>
-          <div className="flex gap-6 text-sm text-neutral-500">
+          <div className="flex gap-6 text-sm text-neutral-400">
             <a href="#how" className="transition-colors hover:text-brand">
               How it works
             </a>
