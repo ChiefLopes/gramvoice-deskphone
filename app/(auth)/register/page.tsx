@@ -30,7 +30,7 @@ export default function RegisterPage() {
     setBusy(true);
     try {
       await register(form);
-      router.push("/store");
+      router.push("/onboarding");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");
     } finally {

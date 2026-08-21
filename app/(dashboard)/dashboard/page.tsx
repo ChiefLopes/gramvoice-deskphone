@@ -8,7 +8,7 @@ import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Order, Phone } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
-import { Plus, Phone as PhoneIcon, ShoppingBag } from "lucide-react";
+import { Plus, Phone as PhoneIcon, ShoppingBag, Sparkles } from "lucide-react";
 
 export default function DashboardPage() {
   const phones = useQuery({
@@ -24,8 +24,32 @@ export default function DashboardPage() {
     (p) => p.status === "registered"
   ).length;
 
+  const isNewAccount =
+    !phones.isLoading &&
+    !orders.isLoading &&
+    (phones.data?.length ?? 0) === 0 &&
+    (orders.data?.orders.length ?? 0) === 0;
+
   return (
     <div className="mx-auto max-w-5xl">
+      {isNewAccount && (
+        <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-brand-200 bg-gradient-to-r from-brand-50 to-white p-5 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
+              <Sparkles className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-semibold">Welcome aboard! 🎉</p>
+              <p className="text-sm text-neutral-600">
+                Pick your business number and phone — takes about a minute.
+              </p>
+            </div>
+          </div>
+          <Link href="/onboarding">
+            <Button>Get started</Button>
+          </Link>
+        </div>
+      )}
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">Overview</h1>
         <Link href="/store">

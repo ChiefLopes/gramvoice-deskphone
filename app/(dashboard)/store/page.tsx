@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { PhoneCall } from "lucide-react";
 import type { DID, PhoneModel } from "@/lib/types";
 import { cn, formatNGN } from "@/lib/utils";
 
@@ -48,13 +49,13 @@ export default function StorePage() {
 
   const selected =
     models.data?.find((m) => m.id === modelId)?.price ?? 0;
-  const didCost = dids.data?.dids.find((d) => d.id === didId)?.monthly_cost ?? 0;
 
   return (
     <div className="mx-auto max-w-5xl">
       <h1 className="text-2xl font-bold">Store</h1>
       <p className="mt-1 text-sm text-neutral-500">
-        Pick a phone and a number — it ships pre-configured and ready to plug in.
+        Pick a phone and a number — it ships pre-configured and ready to plug
+        in. Every number includes the ₦36,000/month unlimited calling plan.
       </p>
 
       {/* Phones */}
@@ -65,19 +66,33 @@ export default function StorePage() {
             key={m.id}
             onClick={() => setModelId(m.id)}
             className={cn(
-              "rounded-xl border bg-white p-5 text-left shadow-card transition-all",
+              "overflow-hidden rounded-xl border bg-white text-left shadow-card transition-all",
               modelId === m.id
                 ? "border-brand ring-2 ring-brand/30"
                 : "border-neutral-100 hover:border-brand-200"
             )}
           >
-            <p className="text-xs font-medium uppercase tracking-wide text-brand">
-              {m.brand}
-            </p>
-            <p className="mt-1 font-semibold">{m.display_name}</p>
-            <p className="mt-2 text-lg font-bold text-brand">
-              {formatNGN(m.price)}
-            </p>
+            {m.image_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={m.image_url}
+                alt={m.display_name}
+                className="h-40 w-full object-cover"
+              />
+            ) : (
+              <div className="flex h-40 w-full items-center justify-center bg-neutral-50 text-neutral-300">
+                <PhoneCall className="h-10 w-10" />
+              </div>
+            )}
+            <div className="p-5">
+              <p className="font-semibold">{m.display_name}</p>
+              <p className="mt-1 text-sm text-neutral-500">
+                <span className="text-lg font-bold text-brand">
+                  {formatNGN(m.price)}
+                </span>{" "}
+                one-time
+              </p>
+            </div>
           </button>
         ))}
       </div>
@@ -97,9 +112,7 @@ export default function StorePage() {
             )}
           >
             <p className="font-semibold">{d.number}</p>
-            <p className="mt-1 text-xs text-neutral-500">
-              {formatNGN(d.monthly_cost)}/mo
-            </p>
+            <p className="mt-1 text-xs text-emerald-600">Included in plan</p>
           </button>
         ))}
       </div>
@@ -118,11 +131,14 @@ export default function StorePage() {
           <div className="flex items-center justify-between border-t border-neutral-100 pt-4">
             <div>
               <p className="text-sm text-neutral-500">
-                Phone {formatNGN(selected)} + first month{" "}
-                {formatNGN(didCost)}
+                Device (one-time){" "}
+                <span className="font-medium text-neutral-900">
+                  {formatNGN(selected)}
+                </span>{" "}
+                · then {formatNGN(36000)}/mo unlimited plan
               </p>
               <p className="text-xl font-bold">
-                Total: {formatNGN(selected + didCost)}
+                Total today: {formatNGN(selected)}
               </p>
             </div>
             <Button
