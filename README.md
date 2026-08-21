@@ -429,7 +429,7 @@ npm run dev
 # .env.local
 NEXT_PUBLIC_API_URL=http://localhost:8080
 NEXT_PUBLIC_APP_NAME=GramVoice Deskphone
-NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY=pk_test_xxx
+FLUTTERWAVE_PUBLIC_KEY=FLWPUBK_TEST-xxx
 ```
 
 ## Build & Deploy
