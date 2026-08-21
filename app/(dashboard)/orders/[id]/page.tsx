@@ -1,6 +1,5 @@
 "use client";
 
-import { use } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
@@ -20,9 +19,9 @@ const STEP_LABELS: Record<string, string> = {
 export default function OrderDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }) {
-  const { id } = use(params);
+  const { id } = params;
   const { data: order, isLoading } = useQuery({
     queryKey: ["order", id],
     queryFn: () => api.get<Order>(`/api/orders/${id}`),

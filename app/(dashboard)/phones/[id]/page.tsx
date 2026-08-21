@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/lib/api";
@@ -14,9 +14,9 @@ import { formatDate } from "@/lib/utils";
 export default function PhoneDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }) {
-  const { id } = use(params);
+  const { id } = params;
   const qc = useQueryClient();
   const [callerId, setCallerId] = useState("");
   const [forwardTo, setForwardTo] = useState("");
