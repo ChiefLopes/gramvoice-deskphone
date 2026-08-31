@@ -9,8 +9,8 @@ export const Input = React.forwardRef<
     <input
       ref={ref}
       className={cn(
-        "flex h-10 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm",
-        "placeholder:text-neutral-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20",
+        "flex h-10 w-full rounded-xl border border-neutral-700 bg-neutral-800/50 px-3 py-2 text-sm text-neutral-100",
+        "placeholder:text-neutral-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
@@ -25,7 +25,7 @@ export function Label({
 }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("mb-1.5 block text-sm font-medium text-neutral-700", className)}
+      className={cn("mb-1.5 block text-sm font-medium text-neutral-300", className)}
       {...props}
     />
   );

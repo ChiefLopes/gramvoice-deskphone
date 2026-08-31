@@ -8,10 +8,10 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const variants = {
   primary:
-    "bg-brand text-white hover:bg-brand-500 focus-visible:ring-brand/40 shadow-sm",
+    "bg-brand text-neutral-950 hover:bg-brand/90 focus-visible:ring-brand/40 shadow-sm font-semibold",
   outline:
-    "border border-brand-200 bg-white text-brand-600 hover:bg-brand-50 focus-visible:ring-brand/30",
-  ghost: "text-neutral-700 hover:bg-brand-50 hover:text-brand-600",
+    "border border-neutral-700 bg-transparent text-neutral-300 hover:bg-neutral-800/50 hover:text-brand focus-visible:ring-brand/30",
+  ghost: "text-neutral-400 hover:bg-neutral-800/50 hover:text-brand",
   danger: "bg-red-600 text-white hover:bg-red-700",
 };
 

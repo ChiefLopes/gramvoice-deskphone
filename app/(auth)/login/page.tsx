@@ -30,20 +30,20 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
+    <main className="flex min-h-screen items-center justify-center bg-neutral-950 px-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-lg font-bold text-white">
+          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-lg font-bold text-neutral-950">
             G
           </div>
-          <h1 className="text-2xl font-bold">Welcome back</h1>
-          <p className="mt-1 text-sm text-neutral-600">
-            Log in to manage your deskphones
+          <h1 className="text-2xl font-bold text-neutral-50">Welcome back</h1>
+          <p className="mt-1 text-sm text-neutral-400">
+            Log in to manage your phone line
           </p>
         </div>
 
         <form
-          className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-card"
+          className="rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 shadow-card backdrop-blur-sm"
           onSubmit={onSubmit}
         >
           <div className="mb-4">
@@ -70,7 +70,7 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p className="mb-4 rounded-lg bg-red-950/50 border border-red-900/50 px-3 py-2 text-sm text-red-400">
               {error}
             </p>
           )}
@@ -79,7 +79,7 @@ export default function LoginPage() {
             {busy ? "Logging in…" : "Log in"}
           </Button>
 
-          <p className="mt-4 text-center text-sm text-neutral-600">
+          <p className="mt-4 text-center text-sm text-neutral-400">
             New here?{" "}
             <Link href="/register" className="font-medium text-brand hover:underline">
               Create an account

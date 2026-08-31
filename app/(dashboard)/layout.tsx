@@ -14,10 +14,10 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
 
 const nav = [
-  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/store", label: "Buy Number", icon: Store },
   { href: "/phones", label: "My Phones", icon: Phone },
   { href: "/orders", label: "Orders", icon: ShoppingBag },
-  { href: "/store", label: "Store", icon: Store },
 ];
 
 export default function DashboardLayout({
@@ -35,7 +35,7 @@ export default function DashboardLayout({
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-neutral-500">
+      <div className="flex min-h-screen items-center justify-center bg-neutral-950 text-neutral-400">
         Loading…
       </div>
     );
@@ -43,15 +43,15 @@ export default function DashboardLayout({
   if (!user) return null;
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-neutral-950">
       {/* Sidebar */}
-      <aside className="flex w-60 flex-col border-r border-neutral-100 bg-white">
+      <aside className="flex w-60 flex-col border-r border-neutral-800/50 bg-neutral-900/30">
         <Link href="/dashboard" className="flex items-center gap-2 px-5 py-5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-neutral-950">
             G
           </div>
-          <span className="font-semibold">
-            GramVoice <span className="text-brand">Deskphone</span>
+          <span className="font-semibold text-neutral-100">
+            GramVoice
           </span>
         </Link>
 
@@ -66,8 +66,8 @@ export default function DashboardLayout({
                 className={cn(
                   "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-brand-50 text-brand-600"
-                    : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+                    ? "bg-brand/10 text-brand border border-brand/20"
+                    : "text-neutral-400 hover:bg-neutral-800/50 hover:text-neutral-200"
                 )}
               >
                 <item.icon
@@ -79,15 +79,15 @@ export default function DashboardLayout({
           })}
         </nav>
 
-        <div className="border-t border-neutral-100 p-4">
-          <p className="truncate text-sm font-medium">{user.full_name}</p>
+        <div className="border-t border-neutral-800/50 p-4">
+          <p className="truncate text-sm font-medium text-neutral-200">{user.full_name}</p>
           <p className="truncate text-xs text-neutral-500">{user.email}</p>
           <button
             onClick={() => {
               logout();
               router.push("/login");
             }}
-            className="mt-3 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-neutral-600 hover:bg-red-50 hover:text-red-600"
+            className="mt-3 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-neutral-400 hover:bg-red-950/20 hover:text-red-400 border border-transparent hover:border-red-900/30"
           >
             <LogOut className="h-4 w-4" /> Log out
           </button>
@@ -95,7 +95,7 @@ export default function DashboardLayout({
       </aside>
 
       {/* Content */}
-      <main className="flex-1 bg-neutral-50 px-8 py-8">{children}</main>
+      <main className="flex-1 bg-neutral-950 px-8 py-8">{children}</main>
     </div>
   );
 }

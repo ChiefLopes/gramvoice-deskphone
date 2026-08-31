@@ -39,20 +39,20 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-neutral-950 px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-lg font-bold text-white">
+          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-lg font-bold text-neutral-950">
             G
           </div>
-          <h1 className="text-2xl font-bold">Create your account</h1>
-          <p className="mt-1 text-sm text-neutral-600">
-            Get a business phone line delivered ready to use
+          <h1 className="text-2xl font-bold text-neutral-50">Create your account</h1>
+          <p className="mt-1 text-sm text-neutral-400">
+            Get instant access to Nigerian phone numbers
           </p>
         </div>
 
         <form
-          className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-card"
+          className="rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 shadow-card backdrop-blur-sm"
           onSubmit={onSubmit}
         >
           <div className="mb-4">
@@ -99,7 +99,7 @@ export default function RegisterPage() {
           </div>
 
           {error && (
-            <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p className="mb-4 rounded-lg bg-red-950/50 border border-red-900/50 px-3 py-2 text-sm text-red-400">
               {error}
             </p>
           )}
@@ -108,7 +108,7 @@ export default function RegisterPage() {
             {busy ? "Creating account…" : "Create account"}
           </Button>
 
-          <p className="mt-4 text-center text-sm text-neutral-600">
+          <p className="mt-4 text-center text-sm text-neutral-400">
             Already have an account?{" "}
             <Link href="/login" className="font-medium text-brand hover:underline">
               Log in

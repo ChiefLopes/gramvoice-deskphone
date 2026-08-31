@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --brand: #fb6e21;
-  --brand-light: #ff9c4b;
+  --brand: #ff9c4b;
+  --brand-dark: #e88a3f;
 }
 
 html {
@@ -12,12 +12,29 @@ html {
 }
 
 body {
-  @apply bg-white text-neutral-900 antialiased;
+  @apply bg-neutral-950 text-neutral-100 antialiased;
   font-feature-settings: "liga" 1, "kern" 1;
 }
 
 /* Brand selection color */
 ::selection {
   background: #ff9c4b;
-  color: #ffffff;
+  color: #000000;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-brand;
 }
