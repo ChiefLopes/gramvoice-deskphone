@@ -1,6 +1,6 @@
 # GramVoice Deskphone — Frontend
 
-Customer-facing web application for purchasing IP phones, managing devices, and viewing call analytics.
+Customer-facing web application for purchasing IP phones, managing devices, and viewing call analytic.
 
 ## Tech Stack
 
