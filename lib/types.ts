@@ -150,6 +150,8 @@ export interface CallLog {
   start_time: string;
   end_time?: string | null;
   hangup_cause?: string | null;
+  /** Whether audio exists for this call; the audio itself is fetched separately. */
+  has_recording?: boolean;
 }
 
 export interface Pagination {
