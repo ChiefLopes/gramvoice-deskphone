@@ -70,7 +70,7 @@ export default function MyNumbersPage() {
         <Card className="mb-5">
           <CardContent className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 text-brand">
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-brand/20 bg-brand-soft text-brand">
                 <WalletIcon className="h-4 w-4" />
               </div>
               <div>

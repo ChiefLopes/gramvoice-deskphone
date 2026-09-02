@@ -95,7 +95,7 @@ export default function SettingsPage() {
                   className={cn(
                     "rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
                     i === selected
-                      ? "border-brand bg-brand/10 text-brand"
+                      ? "border-brand bg-brand-soft text-brand"
                       : "border-neutral-800 text-neutral-400 hover:border-neutral-700"
                   )}
                 >

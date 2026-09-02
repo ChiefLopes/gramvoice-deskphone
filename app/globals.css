@@ -14,6 +14,14 @@ html {
 body {
   @apply bg-neutral-950 text-neutral-100 antialiased;
   font-feature-settings: "liga" 1, "kern" 1;
+  /* Base UI text style: Inter 500/14px/20px, matching the design spec.
+     Headings and emphasis override this per-element with their own weight
+     and size utilities — this is the resting state for body copy, labels
+     and table cells. */
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
 }
 
 /* Brand selection color */

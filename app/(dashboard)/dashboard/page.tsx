@@ -102,7 +102,7 @@ function WalletCard({
     <Card>
       <CardContent className="p-5">
         <div className="mb-4 flex items-start justify-between">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand-soft text-brand">
             <WalletIcon className="h-5 w-5" />
           </div>
           <span className="text-xs font-medium tracking-wide text-neutral-500">
@@ -178,7 +178,7 @@ function QuickStats({
               key={t.label}
               className="rounded-xl border border-neutral-800 bg-neutral-900/40 p-4"
             >
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 text-brand">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-brand/20 bg-brand-soft text-brand">
                 {t.icon}
               </div>
               {loading ? (

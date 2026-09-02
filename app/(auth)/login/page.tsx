@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
+import { Logo } from "@/components/branding/logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -33,9 +34,9 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-neutral-950 px-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-lg font-bold text-neutral-950">
-            G
-          </div>
+          <Link href="/" className="mb-6 inline-flex">
+            <Logo className="h-8" priority />
+          </Link>
           <h1 className="text-2xl font-bold text-neutral-50">Welcome back</h1>
           <p className="mt-1 text-sm text-neutral-400">
             Log in to manage your phone line

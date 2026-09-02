@@ -77,7 +77,7 @@ export function FundWalletDialog({
         {tab === "card" || !canTransfer ? (
           <div className="space-y-4 p-5">
             {suggested ? (
-              <p className="rounded-xl border border-brand/20 bg-brand/10 px-3 py-2.5 text-sm text-brand">
+              <p className="rounded-xl border border-brand/20 bg-brand-soft px-3 py-2.5 text-sm text-brand">
                 You need {formatNGN(suggested)} more to complete that purchase.
               </p>
             ) : null}

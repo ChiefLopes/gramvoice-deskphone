@@ -111,7 +111,7 @@ export default function LandingPage() {
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-20 lg:grid-cols-2 lg:pt-32">
           <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/10 border border-brand/20 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-brand">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/20 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-brand">
               <Zap className="h-3.5 w-3.5" /> INSTANT ACTIVATION
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-neutral-50 sm:text-5xl xl:text-6xl">
@@ -224,7 +224,7 @@ export default function LandingPage() {
                 key={f.title}
                 className="rounded-3xl border border-neutral-800 bg-neutral-900/50 p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-glow-sm backdrop-blur-sm"
               >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand/10 border border-brand/20 text-brand">
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft border border-brand/20 text-brand">
                   <f.icon className="h-5 w-5" />
                 </div>
                 <h3 className="font-semibold text-neutral-100">{f.title}</h3>

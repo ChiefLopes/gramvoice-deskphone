@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
+import { Logo } from "@/components/branding/logo";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -42,9 +43,9 @@ export default function RegisterPage() {
     <main className="flex min-h-screen items-center justify-center bg-neutral-950 px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-lg font-bold text-neutral-950">
-            G
-          </div>
+          <Link href="/" className="mb-6 inline-flex">
+            <Logo className="h-8" priority />
+          </Link>
           <h1 className="text-2xl font-bold text-neutral-50">Create your account</h1>
           <p className="mt-1 text-sm text-neutral-400">
             Get instant access to Nigerian phone numbers

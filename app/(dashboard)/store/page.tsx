@@ -123,7 +123,7 @@ export default function StorePage() {
                     className={cn(
                       "flex items-center justify-between rounded-2xl border p-4 text-left transition-colors",
                       active
-                        ? "border-brand bg-brand/10"
+                        ? "border-brand bg-brand-soft"
                         : "border-neutral-800 bg-neutral-900/50 hover:border-neutral-700"
                     )}
                   >
@@ -178,7 +178,7 @@ export default function StorePage() {
                           className={cn(
                             "flex-1 rounded-lg border py-1.5 text-xs font-medium transition-colors",
                             months === m
-                              ? "border-brand bg-brand/10 text-brand"
+                              ? "border-brand bg-brand-soft text-brand"
                               : "border-neutral-800 text-neutral-400 hover:border-neutral-700"
                           )}
                         >
@@ -198,7 +198,7 @@ export default function StorePage() {
                   </div>
 
                   {balance < total && (
-                    <p className="rounded-xl border border-brand/20 bg-brand/10 px-3 py-2.5 text-sm text-brand">
+                    <p className="rounded-xl border border-brand/20 bg-brand-soft px-3 py-2.5 text-sm text-brand">
                       You need {formatNGN(total - balance)} more.
                     </p>
                   )}

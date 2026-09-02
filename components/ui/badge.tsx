@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 const tones = {
   green: "bg-emerald-500/10 text-emerald-400 ring-emerald-500/20",
-  orange: "bg-brand/10 text-brand ring-brand/25",
+  orange: "bg-brand-soft text-brand ring-brand/25",
   gray: "bg-neutral-800 text-neutral-400 ring-neutral-700",
   red: "bg-red-500/10 text-red-400 ring-red-500/20",
   blue: "bg-sky-500/10 text-sky-400 ring-sky-500/20",
