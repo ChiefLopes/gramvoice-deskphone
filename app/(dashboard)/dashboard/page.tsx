@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   Wallet as WalletIcon,
@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
 import { FundWalletDialog } from "@/components/wallet/fund-wallet";
+import { PaymentReturn } from "@/components/wallet/payment-return";
 import { useAuth } from "@/lib/auth-context";
 import type { DashboardSummary } from "@/lib/types";
 
@@ -48,6 +49,10 @@ export default function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-6xl">
+      <Suspense fallback={null}>
+        <PaymentReturn />
+      </Suspense>
+
       <header className="mb-6">
         <h1 className="text-2xl font-bold text-neutral-50">
           Welcome back, {firstName}!
