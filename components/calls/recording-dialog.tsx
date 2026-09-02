@@ -52,9 +52,13 @@ export function RecordingDialog({
   const [volume, setVolume] = useState(() => {
     if (typeof window === "undefined") return 1;
     const saved = Number(localStorage.getItem(VOLUME_KEY));
-    return Number.isFinite(saved) && saved >= 0 && saved <= 1 ? saved : 1;
+    // A saved 0 would start every future session muted with no way back in —
+    // only ever restore a real (audible) level.
+    return Number.isFinite(saved) && saved > 0 && saved <= 1 ? saved : 1;
   });
-  const [mutedVolume, setMutedVolume] = useState<number | null>(null);
+  // The level to restore to on unmute. Tracks the last audible volume, never 0.
+  const lastVolumeRef = useRef(volume || 1);
+  const muted = volume === 0;
 
   const hasPrev = index > 0;
   const hasNext = index < calls.length - 1;
@@ -130,7 +134,12 @@ export function RecordingDialog({
 
   useEffect(() => {
     if (audioRef.current) audioRef.current.volume = volume;
-    localStorage.setItem(VOLUME_KEY, String(volume));
+    if (volume > 0) {
+      lastVolumeRef.current = volume;
+      // Only ever persist an audible level — a stored 0 is what caused mute
+      // to get stuck permanently on reopen.
+      localStorage.setItem(VOLUME_KEY, String(volume));
+    }
   }, [volume]);
 
   // Keyboard: space to toggle, arrows to seek/skip track, escape to close.
@@ -171,20 +180,17 @@ export function RecordingDialog({
   }
 
   function toggleMute() {
-    if (mutedVolume !== null) {
-      setVolume(mutedVolume);
-      setMutedVolume(null);
-    } else {
-      setMutedVolume(volume);
-      setVolume(0);
-    }
+    // Restore to the last audible level, not whatever "before mute" state
+    // happened to be captured — that value was lost every time the dialog
+    // remounted, which is what let volume settle at 0 with no way back.
+    setVolume(muted ? lastVolumeRef.current || 1 : 0);
   }
 
   if (!call) return null;
 
   const counterparty = call.direction === "inbound" ? call.caller_number : call.callee_number;
   const progress = duration > 0 ? currentTime / duration : 0;
-  const VolumeIcon = volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2;
+  const VolumeIcon = muted ? VolumeX : volume < 0.5 ? Volume1 : Volume2;
 
   return (
     <div
@@ -318,7 +324,7 @@ export function RecordingDialog({
           <div className="mt-6 flex items-center gap-3">
             <button
               onClick={toggleMute}
-              aria-label={mutedVolume !== null ? "Unmute" : "Mute"}
+              aria-label={muted ? "Unmute" : "Mute"}
               className="text-neutral-400 transition-colors hover:text-brand"
             >
               <VolumeIcon className="h-4 w-4" />
@@ -330,7 +336,6 @@ export function RecordingDialog({
               step={0.01}
               value={volume}
               onChange={(e) => {
-                setMutedVolume(null);
                 setVolume(Number(e.target.value));
               }}
               aria-label="Volume"
