@@ -41,7 +41,7 @@ export default function RegisterPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-neutral-950 px-4 py-10">
-      <div className="w-full max-w-md">
+      <div className="w-full max-w-md animate-fade-in-up">
         <div className="mb-8 text-center">
           <Link href="/" className="mb-6 inline-flex">
             <Logo className="h-8" priority />

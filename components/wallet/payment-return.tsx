@@ -85,7 +85,7 @@ export function PaymentReturn() {
         : "border-brand/20 bg-brand-soft text-brand";
 
   return (
-    <div className={`mb-5 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm ${tone}`}>
+    <div className={`animate-slide-down mb-5 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm ${tone}`}>
       {state.kind === "checking" && <Loader2 className="h-4 w-4 animate-spin" />}
       {state.kind === "credited" && <CheckCircle2 className="h-4 w-4" />}
       {state.kind === "failed" && <XCircle className="h-4 w-4" />}

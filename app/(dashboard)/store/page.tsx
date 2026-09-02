@@ -68,7 +68,7 @@ export default function StorePage() {
   const balance = wallet.data?.balance ?? 0;
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-5xl animate-fade-in-up">
       <header className="mb-6">
         <h1 className="text-2xl font-bold text-neutral-50">Buy a Number</h1>
         <p className="mt-1 text-sm text-neutral-400">
@@ -114,14 +114,16 @@ export default function StorePage() {
             </Card>
           ) : (
             <div className="grid gap-3 sm:grid-cols-2">
-              {list.map((d) => {
+              {list.map((d, i) => {
                 const active = selected?.id === d.id;
                 return (
                   <button
                     key={d.id}
                     onClick={() => setSelected(d)}
+                    style={{ "--stagger-index": i } as React.CSSProperties}
                     className={cn(
-                      "flex items-center justify-between rounded-2xl border p-4 text-left transition-colors",
+                      "stagger-in animate-fade-in-up flex items-center justify-between rounded-2xl border p-4 text-left",
+                      "transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]",
                       active
                         ? "border-brand bg-brand-soft"
                         : "border-neutral-800 bg-neutral-900/50 hover:border-neutral-700"

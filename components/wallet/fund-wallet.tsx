@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { CopyField } from "@/components/ui/copy-field";
 import { ErrorState } from "@/components/ui/states";
+import { Loader3D } from "@/components/ui/loader-3d";
 import { formatNGN } from "@/lib/utils";
 import type { DedicatedAccount, Wallet } from "@/lib/types";
 
@@ -50,8 +51,8 @@ export function FundWalletDialog({
   });
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-      <div className="w-full max-w-md rounded-t-2xl border border-neutral-800 bg-neutral-900 shadow-glow sm:rounded-2xl">
+    <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+      <div className="animate-scale-in w-full max-w-md rounded-t-2xl border border-neutral-800 bg-neutral-900 shadow-glow sm:rounded-2xl">
         <div className="flex items-center justify-between border-b border-neutral-800 px-5 py-4">
           <h2 className="text-base font-semibold text-neutral-100">Add funds</h2>
           <button
@@ -165,7 +166,11 @@ function TransferTab() {
   });
 
   if (account.isLoading) {
-    return <div className="p-5 text-sm text-neutral-400">Loading…</div>;
+    return (
+      <div className="flex items-center justify-center p-8">
+        <Loader3D className="text-base" />
+      </div>
+    );
   }
 
   if (!existing) {

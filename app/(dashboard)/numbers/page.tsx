@@ -51,7 +51,7 @@ export default function MyNumbersPage() {
   });
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-5xl animate-fade-in-up">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-neutral-50">My Numbers</h1>
@@ -128,13 +128,17 @@ export default function MyNumbersPage() {
         </Card>
       ) : (
         <div className="space-y-3">
-          {numbers.data!.map((n) => {
+          {numbers.data!.map((n, i) => {
             const sub = n.subscription;
             const days = sub?.days_remaining ?? 0;
             const expiringSoon = days <= 7;
 
             return (
-              <Card key={n.phone.id}>
+              <Card
+                key={n.phone.id}
+                style={{ "--stagger-index": i } as React.CSSProperties}
+                className="stagger-in animate-fade-in-up"
+              >
                 <CardContent className="p-5">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>

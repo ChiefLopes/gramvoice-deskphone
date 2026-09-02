@@ -8,6 +8,7 @@ export function Card({
     <div
       className={cn(
         "rounded-2xl border border-neutral-800 bg-neutral-900/50 shadow-card backdrop-blur-sm",
+        "transition-colors duration-200",
         className
       )}
       {...props}

@@ -14,6 +14,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
 import { Logo } from "@/components/branding/logo";
+import { Loader3D } from "@/components/ui/loader-3d";
 
 const nav = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -45,8 +46,8 @@ export default function DashboardLayout({
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-neutral-950 text-neutral-400">
-        Loading…
+      <div className="flex min-h-screen items-center justify-center bg-neutral-950">
+        <Loader3D className="text-2xl" />
       </div>
     );
   }

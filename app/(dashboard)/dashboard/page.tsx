@@ -48,7 +48,7 @@ export default function DashboardPage() {
   const firstName = user?.full_name?.split(" ")[0] ?? "there";
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto max-w-6xl animate-fade-in-up">
       <Suspense fallback={null}>
         <PaymentReturn />
       </Suspense>
@@ -258,8 +258,12 @@ function NumbersTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-800/70">
-            {numbers.slice(0, 5).map((n) => (
-              <tr key={n.phone_id} className="hover:bg-neutral-800/20">
+            {numbers.slice(0, 5).map((n, i) => (
+              <tr
+                key={n.phone_id}
+                style={{ "--stagger-index": i } as React.CSSProperties}
+                className="stagger-in animate-fade-in-up transition-colors hover:bg-neutral-800/20"
+              >
                 <td className="px-5 py-3.5">
                   <p className="font-medium text-neutral-100">
                     +{n.did_number.replace(/^\+/, "")}

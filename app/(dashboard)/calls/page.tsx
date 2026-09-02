@@ -10,6 +10,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Play,
+  RefreshCw,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
@@ -52,12 +53,24 @@ export default function CallLogsPage() {
   const recorded = useMemo(() => rows.filter((c) => c.has_recording), [rows]);
 
   return (
-    <div className="mx-auto max-w-5xl">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold text-neutral-50">Call Logs</h1>
-        <p className="mt-1 text-sm text-neutral-400">
-          Every call made and received across your lines
-        </p>
+    <div className="mx-auto max-w-5xl animate-fade-in-up">
+      <header className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-neutral-50">Call Logs</h1>
+          <p className="mt-1 text-sm text-neutral-400">
+            Every call made and received across your lines
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => calls.refetch()}
+          disabled={calls.isFetching}
+          aria-label="Refresh call logs"
+          title="Refresh"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-800 text-neutral-400 transition-colors hover:border-brand/50 hover:bg-brand-soft hover:text-brand disabled:pointer-events-none disabled:opacity-60"
+        >
+          <RefreshCw className={cn("h-4 w-4", calls.isFetching && "animate-spin")} />
+        </button>
       </header>
 
       <div className="mb-4 flex gap-2">
@@ -103,7 +116,7 @@ export default function CallLogsPage() {
           />
         ) : (
           <ul className="divide-y divide-neutral-800/70">
-            {rows.map((c) => {
+            {rows.map((c, i) => {
               const missed = c.direction === "inbound" && !c.answered;
               // Show the other party, not our own line.
               const counterparty =
@@ -112,7 +125,8 @@ export default function CallLogsPage() {
               return (
                 <li
                   key={c.id}
-                  className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-neutral-800/20"
+                  style={{ "--stagger-index": i } as React.CSSProperties}
+                  className="stagger-in animate-fade-in-up flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-neutral-800/20"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <div

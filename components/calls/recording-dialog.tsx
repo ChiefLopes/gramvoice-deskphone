@@ -191,7 +191,7 @@ export function RecordingDialog({
       role="dialog"
       aria-modal="true"
       aria-label="Call recording player"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <audio
@@ -206,7 +206,7 @@ export function RecordingDialog({
         }}
       />
 
-      <div className="w-full max-w-md overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 shadow-glow">
+      <div className="animate-scale-in w-full max-w-md overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 shadow-glow">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-neutral-800/70 px-5 py-4">
           <div className="flex items-center gap-2">
@@ -238,7 +238,7 @@ export function RecordingDialog({
         </div>
 
         {/* Caller */}
-        <div className="flex items-center gap-3 px-5 pt-5">
+        <div key={call.id} className="animate-fade-in flex items-center gap-3 px-5 pt-5">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
             {call.direction === "inbound" ? (
               <PhoneIncoming className="h-5 w-5" />
