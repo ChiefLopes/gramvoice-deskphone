@@ -14,6 +14,7 @@ import { api } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
+import { RecordingPlayer } from "@/components/ui/recording-player";
 import { formatDuration, formatDate, cn } from "@/lib/utils";
 import type { CallLog, Pagination } from "@/lib/types";
 
@@ -138,9 +139,12 @@ export default function CallLogsPage() {
                       </p>
                     </div>
                   </div>
-                  <p className="shrink-0 font-mono text-sm text-neutral-400">
-                    {missed ? "—" : formatDuration(c.duration_seconds)}
-                  </p>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <p className="font-mono text-sm text-neutral-400">
+                      {missed ? "—" : formatDuration(c.duration_seconds)}
+                    </p>
+                    {c.has_recording && <RecordingPlayer callId={c.id} />}
+                  </div>
                 </li>
               );
             })}
