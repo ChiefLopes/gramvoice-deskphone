@@ -32,6 +32,14 @@ export interface DedicatedAccount {
   status: string;
 }
 
+/** Which top-up routes the backend actually has configured. */
+export interface FundingMethods {
+  card: boolean;
+  /** Dedicated virtual accounts are Paystack-only. */
+  bank_transfer: boolean;
+  provider: string;
+}
+
 export interface Wallet {
   id: string;
   balance: number;
@@ -40,6 +48,7 @@ export interface Wallet {
   minimum_funding: number;
   dedicated_accounts?: DedicatedAccount[];
   dedicated_account?: DedicatedAccount | null;
+  funding_methods?: FundingMethods;
 }
 
 export interface WalletTransaction {

@@ -31,6 +31,9 @@ export function FundWalletDialog({
   const [amount, setAmount] = useState<string>(
     suggested ? String(Math.max(Math.ceil(suggested), minimum)) : ""
   );
+  // Only offer what the backend can actually service. Bank transfer needs a
+  // dedicated virtual account, which is unavailable on some providers.
+  const canTransfer = wallet.funding_methods?.bank_transfer ?? false;
   const [tab, setTab] = useState<"card" | "transfer">("card");
 
   const numeric = Number(amount) || 0;
@@ -60,16 +63,18 @@ export function FundWalletDialog({
           </button>
         </div>
 
-        <div className="flex gap-1 border-b border-neutral-800 px-5 pt-3">
-          <TabButton active={tab === "card"} onClick={() => setTab("card")}>
-            <CreditCard className="h-4 w-4" /> Card
-          </TabButton>
-          <TabButton active={tab === "transfer"} onClick={() => setTab("transfer")}>
-            <Building2 className="h-4 w-4" /> Bank transfer
-          </TabButton>
-        </div>
+        {canTransfer && (
+          <div className="flex gap-1 border-b border-neutral-800 px-5 pt-3">
+            <TabButton active={tab === "card"} onClick={() => setTab("card")}>
+              <CreditCard className="h-4 w-4" /> Card
+            </TabButton>
+            <TabButton active={tab === "transfer"} onClick={() => setTab("transfer")}>
+              <Building2 className="h-4 w-4" /> Bank transfer
+            </TabButton>
+          </div>
+        )}
 
-        {tab === "card" ? (
+        {tab === "card" || !canTransfer ? (
           <div className="space-y-4 p-5">
             {suggested ? (
               <p className="rounded-xl border border-brand/20 bg-brand/10 px-3 py-2.5 text-sm text-brand">
