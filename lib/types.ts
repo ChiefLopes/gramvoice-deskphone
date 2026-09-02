@@ -172,5 +172,7 @@ export interface QueueMessage {
   phone_id: string;
   text: string;
   voice: string;
+  source: "default" | "tts" | "upload";
+  upload_filename?: string | null;
   is_customized: boolean;
 }

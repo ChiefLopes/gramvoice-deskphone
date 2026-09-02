@@ -53,8 +53,12 @@ async function request<T>(
   options: RequestInit = {},
   retry = true
 ): Promise<T> {
+  // A FormData body (file upload) must NOT get a manual Content-Type — the
+  // browser sets its own with the multipart boundary, and overriding it here
+  // would send a header with no boundary, which the server can't parse.
+  const isFormData = options.body instanceof FormData;
   const headers: Record<string, string> = {
-    "Content-Type": "application/json",
+    ...(isFormData ? {} : { "Content-Type": "application/json" }),
     ...(options.headers as Record<string, string>),
   };
   const token = tokenStore.access;
@@ -103,4 +107,6 @@ export const api = {
     request<T>(path, { method: "PUT", body: JSON.stringify(data ?? {}) }),
   patch: <T>(path: string, data?: unknown) =>
     request<T>(path, { method: "PATCH", body: JSON.stringify(data ?? {}) }),
+  upload: <T>(path: string, form: FormData) =>
+    request<T>(path, { method: "POST", body: form }),
 };
