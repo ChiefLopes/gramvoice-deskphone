@@ -48,7 +48,7 @@ export default function DashboardPage() {
   const firstName = user?.full_name?.split(" ")[0] ?? "there";
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto max-w-6xl animate-fade-in-up">
       <Suspense fallback={null}>
         <PaymentReturn />
       </Suspense>
@@ -102,7 +102,7 @@ function WalletCard({
     <Card>
       <CardContent className="p-5">
         <div className="mb-4 flex items-start justify-between">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand/20 bg-brand-soft text-brand">
             <WalletIcon className="h-5 w-5" />
           </div>
           <span className="text-xs font-medium tracking-wide text-neutral-500">
@@ -178,7 +178,7 @@ function QuickStats({
               key={t.label}
               className="rounded-xl border border-neutral-800 bg-neutral-900/40 p-4"
             >
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-brand/20 bg-brand/10 text-brand">
+              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-brand/20 bg-brand-soft text-brand">
                 {t.icon}
               </div>
               {loading ? (
@@ -258,8 +258,12 @@ function NumbersTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-800/70">
-            {numbers.slice(0, 5).map((n) => (
-              <tr key={n.phone_id} className="hover:bg-neutral-800/20">
+            {numbers.slice(0, 5).map((n, i) => (
+              <tr
+                key={n.phone_id}
+                style={{ "--stagger-index": i } as React.CSSProperties}
+                className="stagger-in animate-fade-in-up transition-colors hover:bg-neutral-800/20"
+              >
                 <td className="px-5 py-3.5">
                   <p className="font-medium text-neutral-100">
                     +{n.did_number.replace(/^\+/, "")}

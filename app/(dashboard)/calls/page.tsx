@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   PhoneIncoming,
@@ -9,12 +9,14 @@ import {
   PhoneCall,
   ChevronLeft,
   ChevronRight,
+  Play,
+  RefreshCw,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
-import { RecordingPlayer } from "@/components/ui/recording-player";
+import { RecordingDialog } from "@/components/calls/recording-dialog";
 import { formatDuration, formatDate, cn } from "@/lib/utils";
 import type { CallLog, Pagination } from "@/lib/types";
 
@@ -29,6 +31,7 @@ const filters: { value: Filter; label: string }[] = [
 export default function CallLogsPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [page, setPage] = useState(1);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
 
   const calls = useQuery({
     queryKey: ["calls", filter, page],
@@ -44,13 +47,30 @@ export default function CallLogsPage() {
   const rows = calls.data?.calls ?? [];
   const meta = calls.data?.pagination;
 
+  // The player only ever needs to know about calls that actually have audio,
+  // so prev/next inside the dialog steps cleanly through recordings only —
+  // never landing on a silent row.
+  const recorded = useMemo(() => rows.filter((c) => c.has_recording), [rows]);
+
   return (
-    <div className="mx-auto max-w-5xl">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold text-neutral-50">Call Logs</h1>
-        <p className="mt-1 text-sm text-neutral-400">
-          Every call made and received across your lines
-        </p>
+    <div className="mx-auto max-w-5xl animate-fade-in-up">
+      <header className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-neutral-50">Call Logs</h1>
+          <p className="mt-1 text-sm text-neutral-400">
+            Every call made and received across your lines
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => calls.refetch()}
+          disabled={calls.isFetching}
+          aria-label="Refresh call logs"
+          title="Refresh"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-neutral-800 text-neutral-400 transition-colors hover:border-brand/50 hover:bg-brand-soft hover:text-brand disabled:pointer-events-none disabled:opacity-60"
+        >
+          <RefreshCw className={cn("h-4 w-4", calls.isFetching && "animate-spin")} />
+        </button>
       </header>
 
       <div className="mb-4 flex gap-2">
@@ -64,7 +84,7 @@ export default function CallLogsPage() {
             className={cn(
               "rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors",
               filter === f.value
-                ? "bg-brand/10 text-brand"
+                ? "bg-brand-soft text-brand"
                 : "text-neutral-400 hover:bg-neutral-800/50 hover:text-neutral-200"
             )}
           >
@@ -96,7 +116,7 @@ export default function CallLogsPage() {
           />
         ) : (
           <ul className="divide-y divide-neutral-800/70">
-            {rows.map((c) => {
+            {rows.map((c, i) => {
               const missed = c.direction === "inbound" && !c.answered;
               // Show the other party, not our own line.
               const counterparty =
@@ -105,7 +125,8 @@ export default function CallLogsPage() {
               return (
                 <li
                   key={c.id}
-                  className="flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-neutral-800/20"
+                  style={{ "--stagger-index": i } as React.CSSProperties}
+                  className="stagger-in animate-fade-in-up flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-neutral-800/20"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <div
@@ -115,7 +136,7 @@ export default function CallLogsPage() {
                           ? "border-red-500/20 bg-red-500/10 text-red-400"
                           : c.direction === "inbound"
                             ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                            : "border-brand/20 bg-brand/10 text-brand"
+                            : "border-brand/20 bg-brand-soft text-brand"
                       )}
                     >
                       {missed ? (
@@ -143,7 +164,19 @@ export default function CallLogsPage() {
                     <p className="font-mono text-sm text-neutral-400">
                       {missed ? "—" : formatDuration(c.duration_seconds)}
                     </p>
-                    {c.has_recording && <RecordingPlayer callId={c.id} />}
+                    {c.has_recording && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPlayingIndex(recorded.findIndex((r) => r.id === c.id))
+                        }
+                        aria-label="Play recording"
+                        title="Play recording"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-800 text-neutral-400 transition-colors hover:border-brand/50 hover:bg-brand-soft hover:text-brand"
+                      >
+                        <Play className="ml-0.5 h-4 w-4" />
+                      </button>
+                    )}
                   </div>
                 </li>
               );
@@ -176,6 +209,15 @@ export default function CallLogsPage() {
             </Button>
           </div>
         </div>
+      )}
+
+      {playingIndex !== null && (
+        <RecordingDialog
+          calls={recorded}
+          index={playingIndex}
+          onIndexChange={setPlayingIndex}
+          onClose={() => setPlayingIndex(null)}
+        />
       )}
     </div>
   );

@@ -82,10 +82,10 @@ export function PaymentReturn() {
       ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
       : state.kind === "failed"
         ? "border-red-500/20 bg-red-500/10 text-red-400"
-        : "border-brand/20 bg-brand/10 text-brand";
+        : "border-brand/20 bg-brand-soft text-brand";
 
   return (
-    <div className={`mb-5 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm ${tone}`}>
+    <div className={`animate-slide-down mb-5 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm ${tone}`}>
       {state.kind === "checking" && <Loader2 className="h-4 w-4 animate-spin" />}
       {state.kind === "credited" && <CheckCircle2 className="h-4 w-4" />}
       {state.kind === "failed" && <XCircle className="h-4 w-4" />}

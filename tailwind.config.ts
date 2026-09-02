@@ -21,6 +21,11 @@ const config: Config = {
           700: "#A85F28",
           800: "#7F471D",
           900: "#562F12",
+          // Soft highlight for dark surfaces — #FF9C4B at ~10% opacity, the
+          // house tint for selected/active states, subtle fills and icon
+          // wells. Prefer this over ad hoc bg-brand/10 so every highlight in
+          // the app resolves to the exact same value.
+          soft: "#FF9C4B1A",
         },
       },
       fontFamily: {

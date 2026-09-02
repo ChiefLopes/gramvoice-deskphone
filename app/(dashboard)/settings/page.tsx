@@ -28,7 +28,7 @@ export default function SettingsPage() {
   const line = lines[selected];
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-4xl animate-fade-in-up">
       <header className="mb-6">
         <h1 className="text-2xl font-bold text-neutral-50">Settings</h1>
         <p className="mt-1 text-sm text-neutral-400">
@@ -95,7 +95,7 @@ export default function SettingsPage() {
                   className={cn(
                     "rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors",
                     i === selected
-                      ? "border-brand bg-brand/10 text-brand"
+                      ? "border-brand bg-brand-soft text-brand"
                       : "border-neutral-800 text-neutral-400 hover:border-neutral-700"
                   )}
                 >

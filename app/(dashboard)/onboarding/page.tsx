@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { ErrorState } from "@/components/ui/states";
+import { Logo } from "@/components/branding/logo";
 import { cn } from "@/lib/utils";
 import type { Customer } from "@/lib/types";
 
@@ -84,11 +85,8 @@ export default function OnboardingPage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-4 py-12">
       <div className="mb-8">
-        <div className="mb-6 flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-neutral-950">
-            G
-          </div>
-          <span className="text-[15px] font-semibold text-neutral-100">Gramvoice</span>
+        <div className="mb-6">
+          <Logo priority />
         </div>
 
         {/* Progress */}
@@ -263,7 +261,7 @@ function ChoiceCard({
       className={cn(
         "flex flex-col items-start gap-3 rounded-2xl border p-4 text-left transition-colors",
         selected
-          ? "border-brand bg-brand/10"
+          ? "border-brand bg-brand-soft"
           : "border-neutral-800 bg-neutral-900/50 hover:border-neutral-700"
       )}
     >
@@ -299,7 +297,7 @@ function PillChoice({
       className={cn(
         "rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition-colors",
         selected
-          ? "border-brand bg-brand/10 text-brand"
+          ? "border-brand bg-brand-soft text-brand"
           : "border-neutral-800 bg-neutral-900/50 text-neutral-300 hover:border-neutral-700"
       )}
     >

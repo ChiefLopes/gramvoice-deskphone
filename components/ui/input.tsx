@@ -11,6 +11,7 @@ export const Input = React.forwardRef<
       className={cn(
         "flex h-10 w-full rounded-xl border border-neutral-700 bg-neutral-800/50 px-3 py-2 text-sm text-neutral-100",
         "placeholder:text-neutral-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20",
+        "transition-[border-color,box-shadow] duration-150",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
