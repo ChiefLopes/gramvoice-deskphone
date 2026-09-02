@@ -160,7 +160,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
           </div>
         )}
 
-        <div className="mt-4 flex items-center gap-2">
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           <Button
             onClick={() => save.mutate()}
             disabled={!text.trim() || text.length > MAX_LEN || save.isPending}

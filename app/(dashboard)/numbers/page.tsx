@@ -3,14 +3,22 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Hash, Plus, RefreshCw, Loader2, Wallet as WalletIcon } from "lucide-react";
+import {
+  Hash,
+  Plus,
+  RefreshCw,
+  Loader2,
+  Wallet as WalletIcon,
+  ChevronDown,
+} from "lucide-react";
 import { api, ApiError, ERR_INSUFFICIENT_FUNDS } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
+import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
 import { FundWalletDialog } from "@/components/wallet/fund-wallet";
-import { formatNGN, formatDate } from "@/lib/utils";
+import { cn, formatNGN, formatDate } from "@/lib/utils";
 import type {
   InsufficientFunds,
   OwnedNumber,
@@ -21,6 +29,7 @@ export default function MyNumbersPage() {
   const qc = useQueryClient();
   const [shortfall, setShortfall] = useState<number | null>(null);
   const [renewing, setRenewing] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   const numbers = useQuery({
     queryKey: ["numbers"],
@@ -140,8 +149,15 @@ export default function MyNumbersPage() {
                 className="stagger-in animate-fade-in-up"
               >
                 <CardContent className="p-5">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExpanded((cur) => (cur === n.phone.id ? null : n.phone.id))
+                    }
+                    aria-expanded={expanded === n.phone.id}
+                    className="flex w-full flex-wrap items-start justify-between gap-4 text-left"
+                  >
+                    <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2.5">
                         <p className="text-lg font-semibold text-neutral-50">
                           +{n.did_number.replace(/^\+/, "")}
@@ -157,13 +173,31 @@ export default function MyNumbersPage() {
                       </p>
                     </div>
 
-                    <div className="text-right">
-                      <p className="text-xs text-neutral-500">Monthly</p>
-                      <p className="font-semibold text-neutral-100">
-                        {formatNGN(sub?.monthly_amount)}
-                      </p>
+                    <div className="flex items-center gap-3">
+                      <div className="text-right">
+                        <p className="text-xs text-neutral-500">Monthly</p>
+                        <p className="font-semibold text-neutral-100">
+                          {formatNGN(sub?.monthly_amount)}
+                        </p>
+                      </div>
+                      <ChevronDown
+                        className={cn(
+                          "h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-200",
+                          expanded === n.phone.id && "rotate-180"
+                        )}
+                      />
                     </div>
-                  </div>
+                  </button>
+
+                  {expanded === n.phone.id && (
+                    <div className="animate-fade-in-up mt-4 border-t border-neutral-800 pt-4">
+                      <p className="mb-3 text-xs text-neutral-500">
+                        SIP credentials — enter these into any deskphone or
+                        softphone
+                      </p>
+                      <SipCredentialsGrid phone={n.phone} didNumber={n.did_number} />
+                    </div>
+                  )}
 
                   {n.status === "conflict" && (
                     <p className="mt-4 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2.5 text-sm text-red-400">
