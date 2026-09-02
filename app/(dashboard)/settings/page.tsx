@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { CopyField } from "@/components/ui/copy-field";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
+import { QueueMessageCard } from "@/components/settings/queue-message-card";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import type { OwnedNumber } from "@/lib/types";
@@ -105,7 +106,12 @@ export default function SettingsPage() {
             </div>
           )}
 
-          {line && <SipCard line={line} />}
+          {line && (
+            <>
+              <SipCard line={line} />
+              <QueueMessageCard phoneId={line.phone.id} />
+            </>
+          )}
         </>
       )}
     </div>

@@ -167,3 +167,10 @@ export interface InsufficientFunds {
   required: number;
   shortfall: number;
 }
+
+export interface QueueMessage {
+  phone_id: string;
+  text: string;
+  voice: string;
+  is_customized: boolean;
+}
