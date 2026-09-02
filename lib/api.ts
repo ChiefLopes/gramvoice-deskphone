@@ -2,14 +2,17 @@
 // All requests go through the Next.js rewrite (/api/* -> backend), so no CORS
 // issues in dev and no backend URL leaks to the client bundle.
 
-export class ApiError extends Error {
+export class ApiError<T = unknown> extends Error {
   status: number;
   code: string;
+  /** Error envelopes may carry a data payload — e.g. the wallet shortfall on a 402. */
+  data?: T;
 
-  constructor(status: number, code: string, message: string) {
+  constructor(status: number, code: string, message: string, data?: T) {
     super(message);
     this.status = status;
     this.code = code;
+    this.data = data;
   }
 }
 
@@ -41,6 +44,9 @@ interface Envelope<T> {
   message?: string;
   error?: { code: string; message: string };
 }
+
+/** Error codes the UI branches on rather than just displaying. */
+export const ERR_INSUFFICIENT_FUNDS = "INSUFFICIENT_FUNDS";
 
 async function request<T>(
   path: string,
@@ -82,7 +88,8 @@ async function request<T>(
     throw new ApiError(
       res.status,
       body?.error?.code ?? "UNKNOWN",
-      body?.error?.message ?? `Request failed (${res.status})`
+      body?.error?.message ?? `Request failed (${res.status})`,
+      body?.data
     );
   }
   return body.data as T;

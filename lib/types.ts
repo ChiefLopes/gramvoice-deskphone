@@ -1,4 +1,4 @@
-// Types mirroring the backend API responses (docs/API.md).
+// Types mirroring the deskphone backend API.
 
 export interface Customer {
   id: string;
@@ -6,6 +6,13 @@ export interface Customer {
   full_name: string;
   phone_number?: string | null;
   role?: string;
+  account_type?: string | null;
+  organization_name?: string | null;
+  team_size?: string | null;
+  use_case?: string | null;
+  /** False until the questionnaire is completed; gates the onboarding route. */
+  onboarded?: boolean;
+  onboarded_at?: string | null;
 }
 
 export interface AuthResponse {
@@ -17,13 +24,34 @@ export interface AuthResponse {
   refresh_token: string;
 }
 
-export interface PhoneModel {
+export interface DedicatedAccount {
+  bank_name: string;
+  account_number: string;
+  account_name: string;
+  currency: string;
+  status: string;
+}
+
+export interface Wallet {
   id: string;
-  brand: string;
-  model: string;
-  display_name: string;
-  image_url?: string | null;
-  price: number;
+  balance: number;
+  currency: string;
+  is_frozen: boolean;
+  minimum_funding: number;
+  dedicated_accounts?: DedicatedAccount[];
+  dedicated_account?: DedicatedAccount | null;
+}
+
+export interface WalletTransaction {
+  id: string;
+  /** Signed: positive credits, negative debits. */
+  amount: number;
+  currency: string;
+  type: "credit" | "debit" | "initial_balance" | "snapshot";
+  status: "pending" | "completed" | "voided" | "failed";
+  purpose: string;
+  description?: string | null;
+  created_at: string;
 }
 
 export interface DID {
@@ -39,6 +67,7 @@ export interface Phone {
   id: string;
   mac_address?: string | null;
   sip_extension: string;
+  sip_password: string;
   sip_server?: string;
   sip_port?: number;
   did_number: string;
@@ -50,8 +79,60 @@ export interface Phone {
   created_at?: string;
 }
 
+export interface Subscription {
+  id: string;
+  plan_name: string;
+  monthly_amount: number;
+  status: string;
+  duration_months: number;
+  auto_renew: boolean;
+  start_date?: string;
+  end_date?: string;
+  next_billing_date?: string;
+  days_remaining?: number;
+}
+
+/** One row of the My Numbers page. */
+export interface OwnedNumber {
+  phone: Phone;
+  did_number: string;
+  status: string;
+  subscription?: Subscription;
+}
+
+export interface DashboardNumber {
+  phone_id: string;
+  did_number: string;
+  sip_extension: string;
+  status: string;
+  country: string;
+  voice: boolean;
+  sms: boolean;
+  subscription?: Subscription;
+}
+
+export interface DashboardStats {
+  active_numbers: number;
+  total_numbers: number;
+  connected_devices: number;
+  total_calls: number;
+  inbound_calls: number;
+  outbound_calls: number;
+  answered_calls: number;
+  missed_calls: number;
+  total_duration_seconds: number;
+}
+
+export interface DashboardSummary {
+  wallet: Wallet;
+  stats: DashboardStats;
+  numbers: DashboardNumber[];
+}
+
 export interface CallLog {
   id: string;
+  phone_id: string;
+  line_number: string;
   direction: "inbound" | "outbound";
   caller_number: string;
   callee_number: string;
@@ -62,32 +143,16 @@ export interface CallLog {
   hangup_cause?: string | null;
 }
 
-export interface CallSummary {
-  total_calls: number;
-  inbound_calls: number;
-  outbound_calls: number;
-  answered_calls: number;
-  missed_calls: number;
-  total_duration_seconds: number;
-  average_duration_seconds: number;
-  calls_by_day: { date: string; count: number }[];
-}
-
-export interface Order {
-  id: string;
-  amount_paid?: number;
-  currency?: string;
-  status: string;
-  tracking_number?: string | null;
-  shipped_at?: string | null;
-  delivered_at?: string | null;
-  created_at: string;
-  timeline?: { status: string; at: string }[];
-}
-
 export interface Pagination {
   page: number;
   limit: number;
   total: number;
   pages: number;
+}
+
+/** Returned in the body of a 402 when the wallet cannot cover a purchase. */
+export interface InsufficientFunds {
+  balance: number;
+  required: number;
+  shortfall: number;
 }

@@ -1,10 +1,11 @@
 import { cn } from "@/lib/utils";
 
 const tones = {
-  green: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
-  orange: "bg-brand-50 text-brand-600 ring-brand-300/40",
-  gray: "bg-neutral-100 text-neutral-600 ring-neutral-500/20",
-  red: "bg-red-50 text-red-700 ring-red-600/20",
+  green: "bg-emerald-500/10 text-emerald-400 ring-emerald-500/20",
+  orange: "bg-brand/10 text-brand ring-brand/25",
+  gray: "bg-neutral-800 text-neutral-400 ring-neutral-700",
+  red: "bg-red-500/10 text-red-400 ring-red-500/20",
+  blue: "bg-sky-500/10 text-sky-400 ring-sky-500/20",
 };
 
 export function Badge({
@@ -19,7 +20,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset",
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset",
         tones[tone],
         className
       )}
@@ -29,16 +30,28 @@ export function Badge({
   );
 }
 
-// Maps backend statuses to badge tones.
+/** Human wording for backend status strings, plus the tone to show it in. */
+const statusMap: Record<string, { label: string; tone: keyof typeof tones }> = {
+  registered: { label: "Connected", tone: "green" },
+  active: { label: "Active", tone: "green" },
+  completed: { label: "Completed", tone: "green" },
+  provisioned: { label: "Ready to connect", tone: "orange" },
+  pending: { label: "Pending", tone: "orange" },
+  offline: { label: "Offline", tone: "gray" },
+  inactive: { label: "Inactive", tone: "gray" },
+  expired: { label: "Expired", tone: "red" },
+  suspended: { label: "Suspended", tone: "red" },
+  cancelled: { label: "Cancelled", tone: "red" },
+  failed: { label: "Failed", tone: "red" },
+  // A line whose DID is routed to another service on the PBX: paid for, but it
+  // will not ring until an operator resolves the clash.
+  conflict: { label: "Needs attention", tone: "red" },
+};
+
 export function StatusBadge({ status }: { status?: string | null }) {
-  const s = (status ?? "").toLowerCase();
-  const tone =
-    s === "registered" || s === "active" || s === "delivered"
-      ? "green"
-      : s === "paid" || s === "provisioned" || s === "shipped" || s === "provisioning"
-        ? "orange"
-        : s === "cancelled" || s === "refunded" || s === "suspended" || s === "offline"
-          ? "red"
-          : "gray";
-  return <Badge tone={tone}>{status || "unknown"}</Badge>;
+  const key = (status ?? "").toLowerCase();
+  const entry = statusMap[key];
+  return (
+    <Badge tone={entry?.tone ?? "gray"}>{entry?.label ?? status ?? "Unknown"}</Badge>
+  );
 }

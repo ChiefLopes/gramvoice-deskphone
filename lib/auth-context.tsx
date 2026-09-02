@@ -15,6 +15,9 @@ interface AuthContextValue {
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (input: RegisterInput) => Promise<void>;
+  /** Re-reads /api/me. Call after anything that changes the customer record
+   *  (finishing onboarding), so the layout stops redirecting. */
+  refresh: () => Promise<void>;
   logout: () => void;
 }
 
@@ -44,26 +47,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .finally(() => setLoading(false));
   }, []);
 
-  const persist = useCallback((res: AuthResponse) => {
-    tokenStore.set(res.token, res.refresh_token);
-    setUser({
-      id: res.id,
-      email: res.email,
-      full_name: res.full_name,
-      role: res.role ?? "customer",
-    });
+  const refresh = useCallback(async () => {
+    try {
+      setUser(await api.get<Customer>("/api/me"));
+    } catch {
+      // A failed refresh is not worth signing the user out over; the next
+      // authenticated request will handle a genuinely dead session.
+    }
   }, []);
+
+  const persist = useCallback(
+    async (res: AuthResponse) => {
+      tokenStore.set(res.token, res.refresh_token);
+      // Seed from the auth response so the UI can render immediately, then
+      // fetch the full record (onboarding state included).
+      setUser({
+        id: res.id,
+        email: res.email,
+        full_name: res.full_name,
+        role: res.role ?? "customer",
+        onboarded: false,
+      });
+      await refresh();
+    },
+    [refresh]
+  );
 
   const login = useCallback(
     async (email: string, password: string) => {
-      persist(await api.post<AuthResponse>("/api/auth/login", { email, password }));
+      await persist(await api.post<AuthResponse>("/api/auth/login", { email, password }));
     },
     [persist]
   );
 
   const register = useCallback(
     async (input: RegisterInput) => {
-      persist(await api.post<AuthResponse>("/api/auth/register", input));
+      await persist(await api.post<AuthResponse>("/api/auth/register", input));
     },
     [persist]
   );
@@ -74,7 +93,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, refresh, logout }}>
       {children}
     </AuthContext.Provider>
   );

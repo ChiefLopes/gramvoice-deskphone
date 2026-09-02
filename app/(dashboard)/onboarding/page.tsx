@@ -2,357 +2,308 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { useMutation, useQuery } from "@tanstack/react-query";
-import {
-  Check,
-  ChevronLeft,
-  Hash,
-  MapPin,
-  PartyPopper,
-  PhoneCall,
-  PlugZap,
-  ShieldCheck,
-} from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { Building2, User, Check, ArrowRight, ArrowLeft } from "lucide-react";
 import { api } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
 import { Button } from "@/components/ui/button";
-import type { DID, PhoneModel } from "@/lib/types";
-import { cn, formatNGN } from "@/lib/utils";
+import { Input, Label } from "@/components/ui/input";
+import { ErrorState } from "@/components/ui/states";
+import { cn } from "@/lib/utils";
+import type { Customer } from "@/lib/types";
 
-const STEPS = ["Welcome", "Your number", "Your phone", "Delivery & pay"] as const;
+const teamSizes = ["1", "2-10", "11-50", "51-200", "200+"];
 
-/** Flat monthly plan for every customer — unlimited calls, number included. */
-const MONTHLY_PLAN = 36000;
+const useCases = [
+  { value: "business_line", label: "A business phone line" },
+  { value: "customer_support", label: "Customer support" },
+  { value: "sales", label: "Sales & outreach" },
+  { value: "remote_team", label: "A remote team" },
+  { value: "personal", label: "Personal use" },
+  { value: "other", label: "Something else" },
+];
+
+const heardFroms = [
+  { value: "search", label: "Google / search" },
+  { value: "social", label: "Social media" },
+  { value: "friend", label: "A friend or colleague" },
+  { value: "telegram", label: "Telegram" },
+  { value: "advert", label: "An advert" },
+  { value: "other", label: "Other" },
+];
 
 export default function OnboardingPage() {
   const router = useRouter();
+  const { refresh } = useAuth();
+
   const [step, setStep] = useState(0);
-  const [didId, setDidId] = useState<string | null>(null);
-  const [modelId, setModelId] = useState<string | null>(null);
-  const [address, setAddress] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [accountType, setAccountType] = useState<"individual" | "organization" | "">("");
+  const [organizationName, setOrganizationName] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [teamSize, setTeamSize] = useState("");
+  const [useCase, setUseCase] = useState("");
+  const [heardFrom, setHeardFrom] = useState("");
 
-  const models = useQuery({
-    queryKey: ["models"],
-    queryFn: () => api.get<PhoneModel[]>("/api/store/models"),
-  });
-  const dids = useQuery({
-    queryKey: ["dids"],
-    queryFn: () => api.get<{ dids: DID[] }>("/api/store/dids?limit=12"),
-  });
-
-  const order = useMutation({
+  const submit = useMutation({
     mutationFn: () =>
-      api.post<{ checkout_url: string; id: string }>("/api/orders", {
-        phone_model_id: modelId,
-        did_number_id: didId,
-        shipping_address: address,
+      api.post<Customer>("/api/onboarding", {
+        account_type: accountType,
+        organization_name: organizationName,
+        team_size: teamSize,
+        use_case: useCase,
+        heard_from: heardFrom,
+        phone_number: phoneNumber,
       }),
-    onSuccess: (data) => {
-      if (data.checkout_url) {
-        window.location.href = data.checkout_url;
-      } else {
-        router.push(`/orders/${data.id}`);
-      }
+    onSuccess: async () => {
+      // Re-read the session so the layout sees onboarded=true and stops
+      // redirecting back here.
+      await refresh();
+      router.replace("/dashboard");
     },
-    onError: (e) =>
-      setError(e instanceof Error ? e.message : "Could not place order"),
   });
 
-  const selectedModel = models.data?.find((m) => m.id === modelId);
-  const selectedDid = dids.data?.dids.find((d) => d.id === didId);
-  // First payment = device only; the ₦36k plan bills monthly after activation.
-  const total = selectedModel?.price ?? 0;
+  const steps = [
+    { title: "How will you use Gramvoice?", subtitle: "This helps us set your account up correctly." },
+    { title: "Tell us about your work", subtitle: "It takes a moment and shapes what we show you." },
+    { title: "One last thing", subtitle: "How did you find us?" },
+  ];
+
+  const canContinue =
+    step === 0
+      ? accountType !== "" &&
+        (accountType === "individual" || organizationName.trim() !== "")
+      : step === 1
+        ? useCase !== ""
+        : heardFrom !== "";
+
+  const next = () => {
+    if (step < 2) setStep((s) => s + 1);
+    else submit.mutate();
+  };
 
   return (
-    <div className="mx-auto max-w-3xl">
-      {/* Header */}
-      <div className="mb-8 flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold">Set up your deskphone</h1>
-          <p className="mt-1 text-sm text-neutral-500">
-            Four quick steps and your business line is on its way.
-          </p>
+    <div className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-4 py-12">
+      <div className="mb-8">
+        <div className="mb-6 flex items-center gap-2.5">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-sm font-bold text-neutral-950">
+            G
+          </div>
+          <span className="text-[15px] font-semibold text-neutral-100">Gramvoice</span>
         </div>
-        <Link
-          href="/dashboard"
-          className="mt-1 whitespace-nowrap text-sm text-neutral-400 hover:text-brand"
-        >
-          Skip for now
-        </Link>
+
+        {/* Progress */}
+        <div className="mb-8 flex gap-2">
+          {steps.map((_, i) => (
+            <div
+              key={i}
+              className={cn(
+                "h-1 flex-1 rounded-full transition-colors",
+                i <= step ? "bg-brand" : "bg-neutral-800"
+              )}
+            />
+          ))}
+        </div>
+
+        <h1 className="text-2xl font-bold text-neutral-50">{steps[step].title}</h1>
+        <p className="mt-1.5 text-sm text-neutral-400">{steps[step].subtitle}</p>
       </div>
 
-      {/* Progress */}
-      <ol className="mb-8 flex items-center gap-2">
-        {STEPS.map((label, i) => (
-          <li key={label} className="flex flex-1 items-center gap-2">
-            <span
-              className={cn(
-                "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
-                i < step
-                  ? "bg-emerald-500 text-white"
-                  : i === step
-                    ? "bg-brand text-white"
-                    : "bg-neutral-100 text-neutral-400"
-              )}
-            >
-              {i < step ? <Check className="h-4 w-4" /> : i + 1}
-            </span>
-            <span
-              className={cn(
-                "hidden text-xs font-medium sm:block",
-                i === step ? "text-neutral-900" : "text-neutral-400"
-              )}
-            >
-              {label}
-            </span>
-            {i < STEPS.length - 1 && (
-              <span
-                className={cn(
-                  "h-px flex-1",
-                  i < step ? "bg-emerald-400" : "bg-neutral-200"
-                )}
+      <div className="space-y-6">
+        {step === 0 && (
+          <>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <ChoiceCard
+                selected={accountType === "individual"}
+                onClick={() => setAccountType("individual")}
+                icon={<User className="h-5 w-5" />}
+                title="Individual"
+                description="A line for me"
               />
-            )}
-          </li>
-        ))}
-      </ol>
+              <ChoiceCard
+                selected={accountType === "organization"}
+                onClick={() => setAccountType("organization")}
+                icon={<Building2 className="h-5 w-5" />}
+                title="Organization"
+                description="Lines for my team"
+              />
+            </div>
 
-      {/* Step 0 — Welcome */}
-      {step === 0 && (
-        <div className="rounded-2xl border border-neutral-100 bg-white p-8 text-center shadow-card">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand">
-            <PhoneCall className="h-7 w-7" />
-          </div>
-          <h2 className="text-xl font-bold">
-            Welcome to GramVoice Deskphone 👋
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-neutral-600">
-            We&apos;ll help you pick a Nigerian business number, choose a phone,
-            and get it delivered pre-configured — just plug it in and start
-            calling.
-          </p>
-          <ul className="mx-auto mt-6 grid max-w-md gap-3 text-left">
-            {[
-              {
-                icon: Hash,
-                title: "Pick your number",
-                body: "A real Nigerian DID that customers can call.",
-              },
-              {
-                icon: PlugZap,
-                title: "Zero configuration",
-                body: "Your phone ships ready — extension already loaded.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "Full control",
-                body: "Caller ID, forwarding and DND from your dashboard.",
-              },
-            ].map(({ icon: Icon, title, body }) => (
-              <li
-                key={title}
-                className="flex items-start gap-3 rounded-xl bg-neutral-50 p-3"
-              >
-                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
-                <div>
-                  <p className="text-sm font-semibold">{title}</p>
-                  <p className="text-xs text-neutral-500">{body}</p>
+            {accountType === "organization" && (
+              <div>
+                <Label htmlFor="org">Organization name</Label>
+                <Input
+                  id="org"
+                  value={organizationName}
+                  onChange={(e) => setOrganizationName(e.target.value)}
+                  placeholder="Acme Ltd"
+                  autoFocus
+                />
+              </div>
+            )}
+
+            <div>
+              <Label htmlFor="phone">Phone number (optional)</Label>
+              <Input
+                id="phone"
+                value={phoneNumber}
+                onChange={(e) => setPhoneNumber(e.target.value)}
+                placeholder="+2348012345678"
+              />
+              <p className="mt-1.5 text-xs text-neutral-500">
+                How support reaches you. Not your Gramvoice number.
+              </p>
+            </div>
+          </>
+        )}
+
+        {step === 1 && (
+          <>
+            <div>
+              <Label>What will you use it for?</Label>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {useCases.map((u) => (
+                  <PillChoice
+                    key={u.value}
+                    selected={useCase === u.value}
+                    onClick={() => setUseCase(u.value)}
+                    label={u.label}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {accountType === "organization" && (
+              <div>
+                <Label>How big is your team?</Label>
+                <div className="flex flex-wrap gap-2">
+                  {teamSizes.map((t) => (
+                    <PillChoice
+                      key={t}
+                      selected={teamSize === t}
+                      onClick={() => setTeamSize(t)}
+                      label={t === "1" ? "Just me" : `${t} people`}
+                    />
+                  ))}
                 </div>
-              </li>
-            ))}
-          </ul>
-          <Button size="lg" className="mt-8 w-full" onClick={() => setStep(1)}>
-            Start setup
+              </div>
+            )}
+          </>
+        )}
+
+        {step === 2 && (
+          <div>
+            <Label>How did you hear about Gramvoice?</Label>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {heardFroms.map((h) => (
+                <PillChoice
+                  key={h.value}
+                  selected={heardFrom === h.value}
+                  onClick={() => setHeardFrom(h.value)}
+                  label={h.label}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {submit.isError && (
+          <ErrorState
+            message={
+              submit.error instanceof Error
+                ? submit.error.message
+                : "Could not save your answers"
+            }
+          />
+        )}
+
+        <div className="flex items-center justify-between pt-2">
+          {step > 0 ? (
+            <Button variant="ghost" onClick={() => setStep((s) => s - 1)}>
+              <ArrowLeft className="h-4 w-4" /> Back
+            </Button>
+          ) : (
+            <span />
+          )}
+          <Button onClick={next} disabled={!canContinue || submit.isPending}>
+            {submit.isPending ? (
+              "Saving…"
+            ) : step === 2 ? (
+              <>
+                Finish <Check className="h-4 w-4" />
+              </>
+            ) : (
+              <>
+                Continue <ArrowRight className="h-4 w-4" />
+              </>
+            )}
           </Button>
         </div>
-      )}
-
-      {/* Step 1 — Number */}
-      {step === 1 && (
-        <div className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-card">
-          <h2 className="font-bold">Choose your business number</h2>
-          <p className="mt-1 text-sm text-neutral-500">
-            This is the number customers will dial. Included in your monthly
-            plan.
-          </p>
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {(dids.data?.dids ?? []).map((d) => (
-              <button
-                key={d.id}
-                onClick={() => setDidId(d.id)}
-                className={cn(
-                  "rounded-xl border p-4 text-center transition-all",
-                  didId === d.id
-                    ? "border-brand ring-2 ring-brand/30"
-                    : "border-neutral-100 hover:border-brand-200"
-                )}
-              >
-                <p className="font-semibold">{d.number}</p>
-                <p className="mt-1 text-xs text-emerald-600">Included</p>
-              </button>
-            ))}
-          </div>
-          <WizardNav
-            onBack={() => setStep(0)}
-            onNext={() => setStep(2)}
-            nextDisabled={!didId}
-          />
-        </div>
-      )}
-
-      {/* Step 2 — Phone */}
-      {step === 2 && (
-        <div className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-card">
-          <h2 className="font-bold">Choose your phone</h2>
-          <p className="mt-1 text-sm text-neutral-500">
-            Every phone arrives pre-provisioned with{" "}
-            {selectedDid ? (
-              <span className="font-medium text-brand">{selectedDid.number}</span>
-            ) : (
-              "your number"
-            )}{" "}
-            — no setup needed.
-          </p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {(models.data ?? []).map((m) => (
-              <button
-                key={m.id}
-                onClick={() => setModelId(m.id)}
-                className={cn(
-                  "overflow-hidden rounded-xl border text-left transition-all",
-                  modelId === m.id
-                    ? "border-brand ring-2 ring-brand/30"
-                    : "border-neutral-100 hover:border-brand-200"
-                )}
-              >
-                {m.image_url ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={m.image_url}
-                    alt={m.display_name}
-                    className="h-36 w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-36 w-full items-center justify-center bg-neutral-50 text-neutral-300">
-                    <PhoneCall className="h-10 w-10" />
-                  </div>
-                )}
-                <div className="p-4">
-                  <p className="font-semibold">{m.display_name}</p>
-                  <p className="mt-1 text-sm text-neutral-500">
-                    <span className="font-bold text-brand">
-                      {formatNGN(m.price)}
-                    </span>{" "}
-                    one-time
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-          <WizardNav
-            onBack={() => setStep(1)}
-            onNext={() => setStep(3)}
-            nextDisabled={!modelId}
-          />
-        </div>
-      )}
-
-      {/* Step 3 — Delivery & pay */}
-      {step === 3 && (
-        <div className="rounded-2xl border border-neutral-100 bg-white p-6 shadow-card">
-          <h2 className="font-bold">Delivery & payment</h2>
-          <p className="mt-1 text-sm text-neutral-500">
-            Where should we ship your phone?
-          </p>
-
-          <div className="mt-5 flex items-start gap-3 rounded-xl bg-neutral-50 p-3">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" />
-            <textarea
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              placeholder="Street address, city, state"
-              rows={2}
-              className="w-full resize-none rounded-lg border border-neutral-200 px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
-            />
-          </div>
-
-          {/* Summary */}
-          <dl className="mt-5 space-y-2 border-t border-neutral-100 pt-4 text-sm">
-            <div className="flex justify-between">
-              <dt className="text-neutral-500">
-                {selectedModel?.display_name} · one-time
-              </dt>
-              <dd>{formatNGN(selectedModel?.price ?? 0)}</dd>
-            </div>
-            <div className="flex justify-between">
-              <dt className="text-neutral-500">
-                Unlimited Plan · {selectedDid?.number ?? "your number"} included
-              </dt>
-              <dd>
-                {formatNGN(MONTHLY_PLAN)}/mo
-                <span className="block text-right text-xs text-neutral-400">
-                  starts after activation
-                </span>
-              </dd>
-            </div>
-            <div className="flex justify-between border-t border-neutral-100 pt-3 text-base font-bold">
-              <dt>Total today</dt>
-              <dd className="text-brand">{formatNGN(total)}</dd>
-            </div>
-          </dl>
-
-          {error && (
-            <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-              {error}
-            </p>
-          )}
-
-          <div className="mt-6 flex items-center justify-between gap-3">
-            <Button variant="ghost" onClick={() => setStep(2)}>
-              <ChevronLeft className="h-4 w-4" /> Back
-            </Button>
-            <Button
-              size="lg"
-              disabled={!address.trim() || order.isPending}
-              onClick={() => order.mutate()}
-            >
-              {order.isPending
-                ? "Placing order…"
-                : `Pay ${formatNGN(total)} · device only`}
-            </Button>
-          </div>
-        </div>
-      )}
-
-      {/* Done hint after payment redirect target */}
-      {step === 3 && !order.isPending && !error && (
-        <p className="mt-4 flex items-center justify-center gap-2 text-xs text-neutral-400">
-          <PartyPopper className="h-3.5 w-3.5" />
-          After payment we provision your phone and ship it within 2–3 days.
-        </p>
-      )}
+      </div>
     </div>
   );
 }
 
-function WizardNav({
-  onBack,
-  onNext,
-  nextDisabled,
+function ChoiceCard({
+  selected,
+  onClick,
+  icon,
+  title,
+  description,
 }: {
-  onBack: () => void;
-  onNext: () => void;
-  nextDisabled: boolean;
+  selected: boolean;
+  onClick: () => void;
+  icon: React.ReactNode;
+  title: string;
+  description: string;
 }) {
   return (
-    <div className="mt-6 flex items-center justify-between border-t border-neutral-100 pt-4">
-      <Button variant="ghost" onClick={onBack}>
-        <ChevronLeft className="h-4 w-4" /> Back
-      </Button>
-      <Button onClick={onNext} disabled={nextDisabled}>
-        Continue
-      </Button>
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "flex flex-col items-start gap-3 rounded-2xl border p-4 text-left transition-colors",
+        selected
+          ? "border-brand bg-brand/10"
+          : "border-neutral-800 bg-neutral-900/50 hover:border-neutral-700"
+      )}
+    >
+      <div
+        className={cn(
+          "flex h-10 w-10 items-center justify-center rounded-xl",
+          selected ? "bg-brand/20 text-brand" : "bg-neutral-800 text-neutral-400"
+        )}
+      >
+        {icon}
+      </div>
+      <div>
+        <p className="font-semibold text-neutral-100">{title}</p>
+        <p className="text-sm text-neutral-400">{description}</p>
+      </div>
+    </button>
+  );
+}
+
+function PillChoice({
+  selected,
+  onClick,
+  label,
+}: {
+  selected: boolean;
+  onClick: () => void;
+  label: string;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition-colors",
+        selected
+          ? "border-brand bg-brand/10 text-brand"
+          : "border-neutral-800 bg-neutral-900/50 text-neutral-300 hover:border-neutral-700"
+      )}
+    >
+      {label}
+    </button>
   );
 }
