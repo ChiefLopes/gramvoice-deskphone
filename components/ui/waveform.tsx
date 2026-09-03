@@ -89,7 +89,10 @@ export function Waveform({
           <span
             key={i}
             className={cn(
-              "w-[3px] shrink-0 rounded-full transition-colors duration-150",
+              // flex-1 (not a fixed px width) so the whole row always fills
+              // its container — 64 non-shrinking bars need ~380px minimum,
+              // which overflows the dialog on a narrow phone.
+              "min-w-0 flex-1 rounded-full transition-colors duration-150",
               played ? "bg-brand" : "bg-neutral-700",
               atPlayhead && "animate-pulse"
             )}

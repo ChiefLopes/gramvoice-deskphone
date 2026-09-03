@@ -137,7 +137,7 @@ export default function LandingPage() {
                 </Button>
               </Link>
             </div>
-            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-neutral-400">
+            <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-neutral-400 sm:grid-cols-2">
               {perks.map((p) => (
                 <li key={p} className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" />

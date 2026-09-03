@@ -212,7 +212,7 @@ export function RecordingDialog({
         }}
       />
 
-      <div className="animate-scale-in w-full max-w-md overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 shadow-glow">
+      <div className="animate-scale-in max-h-[90vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-2xl border border-neutral-800 bg-neutral-900 shadow-glow">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-neutral-800/70 px-5 py-4">
           <div className="flex items-center gap-2">

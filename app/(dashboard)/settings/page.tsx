@@ -8,8 +8,9 @@ import { api } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
-import { CopyField } from "@/components/ui/copy-field";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
+import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
+import { QueueMessageCard } from "@/components/settings/queue-message-card";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import type { OwnedNumber } from "@/lib/types";
@@ -105,7 +106,12 @@ export default function SettingsPage() {
             </div>
           )}
 
-          {line && <SipCard line={line} />}
+          {line && (
+            <>
+              <SipCard line={line} />
+              <QueueMessageCard phoneId={line.phone.id} />
+            </>
+          )}
         </>
       )}
     </div>
@@ -129,14 +135,7 @@ function SipCard({ line }: { line: OwnedNumber }) {
           <StatusBadge status={line.status} />
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <CopyField label="Username / Extension" value={p.sip_extension} />
-          <CopyField label="Password" value={p.sip_password} secret />
-          <CopyField label="SIP server" value={p.sip_server ?? ""} />
-          <CopyField label="Port" value={String(p.sip_port ?? 5060)} />
-          <CopyField label="Transport" value="UDP" />
-          <CopyField label="Caller ID" value={p.caller_id ?? line.did_number} />
-        </div>
+        <SipCredentialsGrid phone={p} didNumber={line.did_number} />
 
         <div className="mt-4 flex gap-3 rounded-xl border border-neutral-800 bg-neutral-900/40 p-4">
           <Info className="h-4 w-4 shrink-0 text-brand" />
