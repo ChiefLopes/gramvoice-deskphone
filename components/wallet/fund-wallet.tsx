@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Loader2, X } from "lucide-react";
 import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,10 @@ import { ErrorState } from "@/components/ui/states";
 import { formatNGN } from "@/lib/utils";
 import type { Wallet } from "@/lib/types";
 
-const presets = [2000, 5000, 10000, 36000, 72000];
+// A few small flexible amounts, plus one and two months of whatever a DID
+// currently costs — fetched live so these never drift from what admin sets
+// in the pricing panel (see /api/pricing/active). No price is hardcoded here.
+const smallPresets = [2000, 5000, 10000];
 
 /**
  * Top-up dialog. One flow: enter an amount, get redirected to Paystack's
@@ -36,6 +39,19 @@ export function FundWalletDialog({
 
   const numeric = Number(amount) || 0;
   const tooSmall = numeric < minimum;
+
+  const pricing = useQuery({
+    queryKey: ["pricing", "active"],
+    queryFn: () => api.get<{ did_monthly_price: number }>("/api/pricing/active"),
+    staleTime: 5 * 60 * 1000, // admin changes this rarely; no need to refetch every render
+  });
+  const monthlyPrice = pricing.data?.did_monthly_price;
+
+  const presets = useMemo(() => {
+    const values = [...smallPresets];
+    if (monthlyPrice) values.push(monthlyPrice, monthlyPrice * 2);
+    return Array.from(new Set(values)).sort((a, b) => a - b);
+  }, [monthlyPrice]);
 
   const checkout = useMutation({
     mutationFn: () =>
