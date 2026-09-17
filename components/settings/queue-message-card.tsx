@@ -69,7 +69,11 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
   useEffect(() => {
     if (!query.data) return;
     if (!dirty) {
-      setText(query.data.text);
+      // Defensive fallback, not just tidiness: an upload-save response once
+      // shipped without a "text" key at all, which set this to `undefined`
+      // and crashed the whole page the next time anything read .length off
+      // it. Whatever the API sends, this component always gets a string.
+      setText(query.data.text ?? "");
       setVoice(query.data.voice);
     }
     if (!tabTouched) {
