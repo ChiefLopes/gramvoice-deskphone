@@ -15,14 +15,14 @@ type State =
   | { kind: "failed"; message: string };
 
 /**
- * Confirms a top-up when the customer lands back from the payment provider.
+ * Confirms a top-up when the customer lands back from Etegram checkout.
  *
- * Deskphone gets no payment webhook — the providers have a single webhook each
- * and it belongs to the GramVoice backend, which discards references it does
- * not recognise. So the dashboard asks our backend to verify the reference
- * with the provider directly. A customer who closes the tab instead is picked
- * up by the server-side reconciler, so nothing depends on this component
- * running.
+ * Etegram's webhook docs show no signature header, so the backend never
+ * trusts it alone — it re-verifies with Etegram directly before crediting
+ * anything. This component just triggers that check as soon as the customer
+ * is back, so the balance updates immediately instead of waiting on the
+ * webhook or the background reconciler (both of which still run as a
+ * fallback if the customer closes the tab instead of landing here).
  */
 export function PaymentReturn() {
   const params = useSearchParams();
