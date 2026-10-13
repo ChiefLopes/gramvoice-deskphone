@@ -58,116 +58,159 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-neutral-950 font-sans">
       {/* Nav */}
-      <header className="sticky top-0 z-50 border-b border-neutral-800/50 bg-neutral-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2">
+      <header className="absolute top-0 z-50 w-full">
+        <div className="mx-auto flex max-w-[1732px] items-center justify-between px-[101px] py-[50px]">
+          {/* Logo */}
+          <Link href="/" className="flex items-center">
             <Image
-              src="/logo.png"
-              alt="GramVoice"
-              width={140}
-              height={24}
-              className="h-7 w-auto brightness-110"
+              src="/nav-logo.png"
+              alt="Gramvoice"
+              width={220}
+              height={45}
+              className="h-[45px] w-[220px]"
               priority
             />
           </Link>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-400 md:flex">
-            <a href="#how" className="transition-colors hover:text-brand">
-              How it works
-            </a>
-            <a href="#features" className="transition-colors hover:text-brand">
+          
+          {/* Center Nav Links */}
+          <nav className="flex items-center gap-[25px] text-white" style={{ fontFamily: 'Arial', fontSize: '16px', lineHeight: '24px', letterSpacing: '-0.16px' }}>
+            <a href="#features" className="transition-colors hover:text-[#FF9C4B]">
               Features
             </a>
+            <a href="#how" className="transition-colors hover:text-[#FF9C4B]">
+              How it works
+            </a>
+            <a href="#about" className="transition-colors hover:text-[#FF9C4B]">
+              About
+            </a>
+            <a href="#blogs" className="transition-colors hover:text-[#FF9C4B]">
+              Blogs
+            </a>
+            <a href="#contact" className="transition-colors hover:text-[#FF9C4B]">
+              Contact Us
+            </a>
           </nav>
-          <div className="flex items-center gap-3">
+
+          {/* Right buttons */}
+          <div className="flex items-center gap-[30px]">
             <Link href="/login">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-neutral-300 hover:bg-neutral-800/50 hover:text-brand"
-              >
+              <button className="text-white transition-colors hover:text-[#FF9C4B]" style={{ fontFamily: 'Arial', fontSize: '16px' }}>
                 Log in
-              </Button>
+              </button>
             </Link>
             <Link href="/register">
-              <Button size="sm" className="bg-brand hover:bg-brand/90 text-neutral-950 font-semibold">
-                Get started
-              </Button>
+              <button 
+                className="h-[46px] w-[130px] rounded-[100px] bg-[#FF9C4B] text-white font-semibold transition-all hover:bg-[#FF9C4B]/90"
+                style={{ fontFamily: 'Arial', fontSize: '16px' }}
+              >
+                Get Started
+              </button>
             </Link>
           </div>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="relative">
-        {/* Brand glow */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-brand/20 blur-[120px]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-[-15%] top-40 h-[420px] w-[420px] rounded-full bg-brand/15 blur-[100px]"
-        />
+      <section className="relative h-screen w-full min-h-[1040px]">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <Image
+            src="/heroimg.png"
+            alt="Hero Background"
+            fill
+            priority
+            className="object-cover"
+          />
+        </div>
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-20 lg:grid-cols-2 lg:pt-32">
-          <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/20 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-brand">
-              <Zap className="h-3.5 w-3.5" /> INSTANT ACTIVATION
-            </span>
-            <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-neutral-50 sm:text-5xl xl:text-6xl">
-              Your business phone line,{" "}
-              <span className="bg-gradient-to-r from-brand via-brand/90 to-brand/70 bg-clip-text text-transparent">
-                ready in minutes
+        {/* Content */}
+        <div className="relative flex h-full items-center justify-center">
+          <div className="text-center max-w-[800px] mx-auto px-6" style={{ marginTop: '315px' }}>
+            {/* Badge */}
+            <div className="mb-6 flex justify-center">
+              <span 
+                className="inline-flex items-center text-white font-semibold"
+                style={{
+                  width: '310px',
+                  height: '46px',
+                  gap: '10px',
+                  borderRadius: '20px',
+                  paddingTop: '11px',
+                  paddingRight: '17px',
+                  paddingBottom: '11px',
+                  paddingLeft: '17px',
+                  backgroundColor: '#FFFFFF1A',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter: 'blur(10px)',
+                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  fontFamily: 'Arial',
+                  fontSize: '14px'
+                }}
+              >
+                <span 
+                  className="bg-[#FF9C4B]"
+                  style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '20px',
+                    flexShrink: 0
+                  }}
+                />
+                Instant Activations in Within Minutes.
               </span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-neutral-400 lg:mx-0">
-              Buy a Nigerian number, get instant SIP credentials, and start taking calls. 
-              Use any deskphone or softphone app. Simple dashboard for call logs and status.
-            </p>
-            <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Link href="/register" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full bg-brand hover:bg-brand/90 text-neutral-950 font-semibold shadow-glow-sm sm:w-auto">
-                  Get your number
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/login" className="w-full sm:w-auto">
-                <Button variant="outline" size="lg" className="w-full border-neutral-700 bg-transparent text-neutral-300 hover:bg-neutral-800/50 hover:text-brand sm:w-auto">
-                  Log in
-                </Button>
-              </Link>
             </div>
-            <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-neutral-400 sm:grid-cols-2">
-              {perks.map((p) => (
-                <li key={p} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          {/* Hero visual */}
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div
-              aria-hidden
-              className="absolute inset-x-8 bottom-0 top-10 rounded-[3rem] bg-brand/20 blur-3xl"
-            />
-            <Image
-              src="/ipphone_lg.png"
-              alt="GramVoice Deskphone"
-              width={999}
-              height={1024}
-              priority
-              className="relative mx-auto w-full max-w-sm drop-shadow-2xl lg:max-w-md opacity-90"
-            />
-            {/* Floating status card */}
-            <div className="absolute -bottom-2 left-0 hidden rounded-2xl border border-neutral-800 bg-neutral-900/95 px-4 py-3 shadow-card backdrop-blur sm:block">
-              <p className="text-xs text-neutral-500">Connection Status</p>
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-neutral-100">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-                SIP Registered
-              </p>
+            {/* Main Heading */}
+            <h1 
+              className="text-white mb-6 mx-auto"
+              style={{
+                fontFamily: 'Arial',
+                fontWeight: 700,
+                fontSize: '62px',
+                lineHeight: '70px',
+                letterSpacing: '-3.72px',
+                textAlign: 'center',
+                maxWidth: '650px'
+              }}
+            >
+              Your Business phone line, ready in minutes
+            </h1>
+
+            {/* Paragraph */}
+            <p 
+              className="text-white/80 mb-8 mx-auto"
+              style={{
+                fontFamily: 'Arial',
+                fontWeight: 400,
+                fontSize: '16px',
+                lineHeight: '24px',
+                letterSpacing: '-0.16px',
+                textAlign: 'center',
+                maxWidth: '643px'
+              }}
+            >
+              Buy a Nigerian number, get instant SIP credentials, and start taking calls. Use any deskphone or softphone app. Simple dashboard for call logs and status.
+            </p>
+
+            {/* Buttons */}
+            <div className="flex items-center justify-center gap-[17px]">
+              <Link href="/register">
+                <button 
+                  className="h-[58px] w-[232.81px] rounded-[100px] bg-[#FF9C4B] text-white font-semibold transition-all hover:bg-[#FF9C4B]/90 flex items-center justify-center gap-2"
+                  style={{ fontFamily: 'Arial', fontSize: '16px' }}
+                >
+                  Get your Number
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </Link>
+              <Link href="/login">
+                <button 
+                  className="h-[58px] w-[178.53px] rounded-[100px] bg-white text-black font-semibold transition-all hover:bg-white/90"
+                  style={{ fontFamily: 'Arial', fontSize: '16px' }}
+                >
+                  Log in Now
+                </button>
+              </Link>
             </div>
           </div>
         </div>
