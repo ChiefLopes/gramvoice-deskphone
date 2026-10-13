@@ -58,7 +58,7 @@ const perks = [
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-neutral-950 font-sans">
+    <main className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: '#000' }}>
       {/* Nav */}
       <header className="absolute top-0 z-50 w-full">
         <div className="mx-auto flex max-w-[1732px] items-center justify-between px-[101px] py-[50px]">
@@ -219,7 +219,7 @@ export default function LandingPage() {
       </section>
 
       {/* Business Tagline Section */}
-      <section className="bg-neutral-950 py-16">
+      <section className="py-16" style={{ backgroundColor: '#000' }}>
         <div className="mx-auto flex flex-col items-center" style={{ width: '960px', gap: '20px' }}>
           {/* Main Text */}
           <h2 
@@ -325,7 +325,7 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="bg-neutral-950 py-24">
+      <section id="how" className="py-24" style={{ backgroundColor: '#000' }}>
         <div className="mx-auto" style={{ maxWidth: '1728px', paddingLeft: '100px', paddingRight: '100px' }}>
           {/* Header Section */}
           <div className="mx-auto flex flex-col items-center" style={{ width: '706px', gap: '15px', marginBottom: '56px' }}>
@@ -538,7 +538,7 @@ export default function LandingPage() {
       </section>
 
       {/* Steps Section */}
-      <section className="bg-neutral-950 py-24">
+      <section className="py-24" style={{ backgroundColor: '#000' }}>
         <div className="mx-auto" style={{ maxWidth: '1728px', paddingLeft: '164px', paddingRight: '164px' }}>
           {/* Header */}
           <div 
@@ -798,7 +798,7 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="bg-neutral-950 py-24">
+      <section className="py-24" style={{ backgroundColor: '#000' }}>
         <div 
           className="mx-auto flex flex-col"
           style={{
@@ -1082,7 +1082,7 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing CTA Section */}
-      <section className="bg-neutral-950 py-24">
+      <section className="py-24" style={{ backgroundColor: '#000' }}>
         <div 
           className="mx-auto"
           style={{
