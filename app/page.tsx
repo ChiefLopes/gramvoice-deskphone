@@ -100,7 +100,7 @@ export default function LandingPage() {
             </Link>
             <Link href="/register">
               <button 
-                className="h-[46px] w-[130px] rounded-[100px] bg-[#FF9C4B] text-white font-semibold transition-all hover:bg-[#FF9C4B]/90"
+                className="h-[46px] w-[130px] rounded-[100px] bg-white text-black font-semibold transition-all hover:bg-[#FF9C4B] hover:text-white"
                 style={{ fontFamily: 'Arial', fontSize: '16px' }}
               >
                 Get Started
@@ -166,11 +166,11 @@ export default function LandingPage() {
               style={{
                 fontFamily: 'Arial',
                 fontWeight: 700,
-                fontSize: '62px',
-                lineHeight: '70px',
+                fontSize: '72px',
+                lineHeight: '82px',
                 letterSpacing: '-3.72px',
                 textAlign: 'center',
-                maxWidth: '650px'
+                maxWidth: '750px'
               }}
             >
               Your Business phone line, ready in minutes
@@ -182,11 +182,11 @@ export default function LandingPage() {
               style={{
                 fontFamily: 'Arial',
                 fontWeight: 400,
-                fontSize: '16px',
-                lineHeight: '24px',
+                fontSize: '18px',
+                lineHeight: '28px',
                 letterSpacing: '-0.16px',
                 textAlign: 'center',
-                maxWidth: '643px'
+                maxWidth: '720px'
               }}
             >
               Buy a Nigerian number, get instant SIP credentials, and start taking calls. Use any deskphone or softphone app. Simple dashboard for call logs and status.
@@ -196,17 +196,17 @@ export default function LandingPage() {
             <div className="flex items-center justify-center gap-[17px]">
               <Link href="/register">
                 <button 
-                  className="h-[58px] w-[232.81px] rounded-[100px] bg-[#FF9C4B] text-white font-semibold transition-all hover:bg-[#FF9C4B]/90 flex items-center justify-center gap-2"
-                  style={{ fontFamily: 'Arial', fontSize: '16px' }}
+                  className="h-[64px] w-[260px] rounded-[100px] bg-[#FF9C4B] text-white font-semibold transition-all hover:bg-white hover:text-black flex items-center justify-center gap-2"
+                  style={{ fontFamily: 'Arial', fontSize: '18px' }}
                 >
                   Get your Number
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-5 w-5" />
                 </button>
               </Link>
               <Link href="/login">
                 <button 
-                  className="h-[58px] w-[178.53px] rounded-[100px] bg-white text-black font-semibold transition-all hover:bg-white/90"
-                  style={{ fontFamily: 'Arial', fontSize: '16px' }}
+                  className="h-[64px] w-[200px] rounded-[100px] bg-white text-black font-semibold transition-all hover:bg-[#FF9C4B] hover:text-white"
+                  style={{ fontFamily: 'Arial', fontSize: '18px' }}
                 >
                   Log in Now
                 </button>
@@ -216,16 +216,140 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Business Tagline Section */}
+      <section className="bg-neutral-950 py-16">
+        <div className="mx-auto flex flex-col items-center" style={{ width: '960px', gap: '20px' }}>
+          {/* Main Text */}
+          <h2 
+            className="text-white text-center"
+            style={{
+              fontFamily: 'Arial',
+              fontWeight: 400,
+              fontSize: '18px',
+              lineHeight: '24px',
+              letterSpacing: '-0.16px',
+              width: '100%'
+            }}
+          >
+            Business calling, made simple
+          </h2>
+
+          {/* Check Items - All in One Line */}
+          <div 
+            className="flex items-center justify-center"
+            style={{
+              width: '100%',
+              gap: '17px'
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14"/>
+                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14"/>
+                <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span 
+                style={{
+                  fontFamily: 'Arial',
+                  fontWeight: 400,
+                  fontSize: '16px',
+                  lineHeight: '24px',
+                  letterSpacing: '-0.16px',
+                  color: '#A8A8A8'
+                }}
+              >
+                Nigerian business numbers
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14"/>
+                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14"/>
+                <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span 
+                style={{
+                  fontFamily: 'Arial',
+                  fontWeight: 400,
+                  fontSize: '16px',
+                  lineHeight: '24px',
+                  letterSpacing: '-0.16px',
+                  color: '#A8A8A8'
+                }}
+              >
+                Instant SIP credentials
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14"/>
+                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14"/>
+                <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span 
+                style={{
+                  fontFamily: 'Arial',
+                  fontWeight: 400,
+                  fontSize: '16px',
+                  lineHeight: '24px',
+                  letterSpacing: '-0.16px',
+                  color: '#A8A8A8'
+                }}
+              >
+                Works with any SIP device
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14"/>
+                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14"/>
+                <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span 
+                style={{
+                  fontFamily: 'Arial',
+                  fontWeight: 400,
+                  fontSize: '16px',
+                  lineHeight: '24px',
+                  letterSpacing: '-0.16px',
+                  color: '#A8A8A8'
+                }}
+              >
+                Dashboard & call logs
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* How it works */}
-      <section id="how" className="bg-neutral-900/30 py-24 border-y border-neutral-800/50">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-              How it works
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl">
+      <section id="how" className="bg-neutral-950 py-24">
+        <div className="mx-auto" style={{ width: '1528px', paddingLeft: '100px', paddingRight: '100px' }}>
+          <div className="mx-auto flex flex-col items-center" style={{ width: '706px', gap: '15px', marginBottom: '56px' }}>
+            <h2 
+              className="text-white text-center"
+              style={{
+                fontFamily: 'Arial',
+                fontWeight: 400,
+                fontSize: '52px',
+                lineHeight: '60px',
+                letterSpacing: '-3.12px'
+              }}
+            >
               Three simple steps to your business line
             </h2>
+            <p 
+              className="text-white text-center"
+              style={{
+                fontFamily: 'Arial',
+                fontWeight: 400,
+                fontSize: '16px',
+                lineHeight: '24px',
+                letterSpacing: '-0.16px'
+              }}
+            >
+              Get started with your Nigerian business number in minutes. Our streamlined process makes it easy to set up your professional phone line without any technical hassle.
+            </p>
           </div>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {steps.map((s, i) => (
