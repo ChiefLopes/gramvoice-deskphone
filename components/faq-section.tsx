@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronRight, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
@@ -34,106 +34,63 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="bg-neutral-950 py-24">
-      <div 
-        className="mx-auto"
-        style={{
-          width: '1746px',
-          minHeight: '978px'
-        }}
-      >
+    <section className="bg-neutral-950 px-5 py-16 sm:px-8 lg:py-24">
+      <div className="mx-auto w-full max-w-[980px]">
         {/* Heading */}
-        <h2 
-          className="text-white text-center mx-auto"
+        <h2
+          className="mx-auto max-w-[436px] text-center text-white"
           style={{
             fontFamily: 'Arial',
             fontWeight: 400,
-            fontSize: '52px',
-            lineHeight: '60px',
-            letterSpacing: '-3.12px',
-            width: '435.45px',
-            marginTop: '96px',
-            marginLeft: '655.38px'
+            fontSize: 'clamp(28px, 4.5vw, 52px)',
+            lineHeight: '1.15',
+            letterSpacing: '-0.03em',
           }}
         >
           Frequently Asked Questions
         </h2>
 
         {/* Questions Container */}
-        <div 
-          style={{
-            width: '980px',
-            marginTop: '50px',
-            marginLeft: '383px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px'
-          }}
-        >
+        <div className="mt-10 flex flex-col gap-4 lg:mt-[50px]">
           {faqs.map((faq, index) => {
             const isExpanded = expandedIndex === index;
-            
+
             return (
-              <div 
+              <div
                 key={index}
                 onClick={() => toggleExpand(index)}
-                className="cursor-pointer transition-all duration-300"
-                style={{
-                  width: '980px',
-                  height: isExpanded ? '170px' : '82px',
-                  borderRadius: '7px',
-                  border: '1px solid #FFFFFF1A',
-                  position: 'relative',
-                  overflow: 'hidden'
-                }}
+                className="w-full cursor-pointer rounded-[7px] border border-white/10 transition-all duration-300"
               >
-                {/* Question */}
-                <h3 
-                  className="text-white"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '24px',
-                    lineHeight: '36px',
-                    letterSpacing: '-0.16px',
-                    position: 'absolute',
-                    top: '23px',
-                    left: '41px',
-                    paddingRight: '80px'
-                  }}
-                >
-                  {faq.question}
-                </h3>
+                <div className="flex items-start justify-between gap-4 px-5 py-5 sm:px-10">
+                  <h3
+                    className="text-white"
+                    style={{
+                      fontFamily: 'Arial',
+                      fontWeight: 400,
+                      fontSize: 'clamp(17px, 2.2vw, 24px)',
+                      lineHeight: '1.4',
+                      letterSpacing: '-0.16px',
+                    }}
+                  >
+                    {faq.question}
+                  </h3>
 
-                {/* Chevron Icon - Top Right */}
-                <div 
-                  className="absolute"
-                  style={{
-                    top: '28.5px',
-                    left: '925px',
-                    width: '24px',
-                    height: '25px',
-                    transform: isExpanded ? 'rotate(-180deg)' : 'rotate(0deg)',
-                    transition: 'transform 0.3s ease'
-                  }}
-                >
-                  <ChevronDown className="text-white" size={24} />
+                  <ChevronDown
+                    className="mt-1 shrink-0 text-white transition-transform duration-300"
+                    size={22}
+                    style={{ transform: isExpanded ? 'rotate(-180deg)' : 'rotate(0deg)' }}
+                  />
                 </div>
 
-                {/* Answer */}
                 {isExpanded && (
-                  <p 
-                    className="text-white/70"
+                  <p
+                    className="px-5 pb-6 text-white/70 sm:px-10"
                     style={{
                       fontFamily: 'Arial',
                       fontWeight: 400,
                       fontSize: '16px',
                       lineHeight: '24px',
                       letterSpacing: '-0.16px',
-                      position: 'absolute',
-                      top: '75px',
-                      left: '111px',
-                      right: '40px'
                     }}
                   >
                     {faq.answer}

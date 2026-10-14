@@ -1,16 +1,17 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import FAQSection from "@/components/faq-section";
 import {
   Phone,
   CreditCard,
   Settings,
-  BarChart3,
   ArrowRight,
-  CheckCircle2,
-  Zap,
   Calendar,
+  Menu,
+  X,
 } from "lucide-react";
 
 const steps = [
@@ -31,21 +32,26 @@ const steps = [
   },
 ];
 
-const features = [
+const walkthrough = [
   {
-    icon: BarChart3,
-    title: "Call Logs",
-    body: "Track all incoming, outgoing, and missed calls with full details.",
+    step: "Step 1",
+    title: "Choose your number",
+    body: "Browse available Nigerian DID numbers and pick one that fits your business.",
   },
   {
-    icon: Phone,
-    title: "Connection Status",
-    body: "Real-time dashboard shows your phone registration status.",
+    step: "Step 2",
+    title: "Complete payment",
+    body: "Simple checkout — your SIP account is created instantly after payment.",
   },
   {
-    icon: Zap,
-    title: "Instant Activation",
-    body: "No waiting. Start receiving calls as soon as you connect.",
+    step: "Step 3",
+    title: "Configure & connect",
+    body: "Get your SIP credentials and setup instructions. Works with any deskphone or softphone app.",
+  },
+  {
+    step: "Step 4",
+    title: "Start making calls",
+    body: "Connect your device and start making and receiving business calls with your new number.",
   },
 ];
 
@@ -56,159 +62,207 @@ const perks = [
   "Dashboard & call logs",
 ];
 
+const blogPosts = [
+  {
+    image: "/blog1.png",
+    title: "Why Your Business Needs a Smarter and More Efficient Way to Handle Calls.",
+  },
+  {
+    image: "/blog2.png",
+    title: "Work Smarter and Stay Connected with a Deskphone Built for Modern Businesses.",
+  },
+  {
+    image: "/blog3.png",
+    title: "How Small Businesses Can Deliver Better Customer Experiences Through Smarter Communication.",
+  },
+];
+
+const navLinks = [
+  { href: "#features", label: "Features" },
+  { href: "#how", label: "How it works" },
+  { href: "#about", label: "About" },
+  { href: "#blogs", label: "Blogs" },
+  { href: "#contact", label: "Contact Us" },
+];
+
 export default function LandingPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <main className="min-h-screen overflow-x-clip font-sans" style={{ backgroundColor: '#000' }}>
+    <main className="min-h-screen overflow-x-clip bg-black font-sans">
       {/* Nav */}
       <header className="absolute top-0 z-50 w-full">
-        <div className="mx-auto flex max-w-[1732px] items-center justify-between px-[101px] py-[50px]">
+        <div className="mx-auto flex max-w-[1732px] items-center justify-between px-5 py-6 sm:px-8 lg:px-[101px] lg:py-[50px]">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
+          <Link href="/" className="flex shrink-0 items-center">
             <Image
               src="/nav-logo.png"
               alt="Gramvoice"
               width={220}
               height={45}
-              className="h-[45px] w-[220px]"
+              className="h-9 w-auto lg:h-[45px] lg:w-[220px]"
               priority
             />
           </Link>
-          
+
           {/* Center Nav Links */}
-          <nav className="flex items-center gap-[25px] text-white" style={{ fontFamily: 'Arial', fontSize: '16px', lineHeight: '24px', letterSpacing: '-0.16px' }}>
-            <a href="#features" className="transition-colors hover:text-[#FF9C4B]">
-              Features
-            </a>
-            <a href="#how" className="transition-colors hover:text-[#FF9C4B]">
-              How it works
-            </a>
-            <a href="#about" className="transition-colors hover:text-[#FF9C4B]">
-              About
-            </a>
-            <a href="#blogs" className="transition-colors hover:text-[#FF9C4B]">
-              Blogs
-            </a>
-            <a href="#contact" className="transition-colors hover:text-[#FF9C4B]">
-              Contact Us
-            </a>
+          <nav
+            className="hidden items-center gap-[25px] text-white lg:flex"
+            style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+          >
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className="transition-colors hover:text-[#FF9C4B]">
+                {link.label}
+              </a>
+            ))}
           </nav>
 
-          {/* Right buttons */}
-          <div className="flex items-center gap-[30px]">
+          {/* Right buttons (desktop) */}
+          <div className="hidden items-center gap-[30px] lg:flex">
             <Link href="/login">
-              <button className="text-white transition-colors hover:text-[#FF9C4B]" style={{ fontFamily: 'Arial', fontSize: '16px' }}>
+              <button
+                className="text-white transition-colors hover:text-[#FF9C4B]"
+                style={{ fontFamily: "Arial", fontSize: "16px" }}
+              >
                 Log in
               </button>
             </Link>
             <Link href="/register">
-              <button 
+              <button
                 className="h-[46px] w-[130px] rounded-[100px] bg-white text-black font-semibold transition-all hover:bg-[#FF9C4B] hover:text-white"
-                style={{ fontFamily: 'Arial', fontSize: '16px' }}
+                style={{ fontFamily: "Arial", fontSize: "16px" }}
               >
                 Get Started
               </button>
             </Link>
           </div>
+
+          {/* Mobile menu toggle */}
+          <button
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((o) => !o)}
+            className="flex h-10 w-10 items-center justify-center rounded-full text-white lg:hidden"
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
+
+        {/* Mobile menu panel */}
+        {menuOpen && (
+          <div className="mx-5 mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-neutral-950/95 p-5 backdrop-blur-xl sm:mx-8 lg:hidden">
+            <nav className="flex flex-col gap-4 py-2" style={{ fontFamily: "Arial", fontSize: "16px" }}>
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="text-white/90 transition-colors hover:text-[#FF9C4B]"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+            <div className="mt-2 flex flex-col gap-3 border-t border-white/10 pt-4">
+              <Link href="/login" onClick={() => setMenuOpen(false)}>
+                <button className="w-full rounded-full border border-white/20 py-3 text-white" style={{ fontFamily: "Arial", fontSize: "16px" }}>
+                  Log in
+                </button>
+              </Link>
+              <Link href="/register" onClick={() => setMenuOpen(false)}>
+                <button
+                  className="w-full rounded-full bg-[#FF9C4B] py-3 font-semibold text-white"
+                  style={{ fontFamily: "Arial", fontSize: "16px" }}
+                >
+                  Get Started
+                </button>
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* Hero */}
-      <section className="relative h-screen w-full min-h-[1040px]">
+      <section className="relative flex min-h-[640px] w-full items-center pt-28 sm:min-h-[760px] lg:min-h-[1040px] lg:pt-0">
         {/* Background Image */}
         <div className="absolute inset-0">
-          <Image
-            src="/heroimg.png"
-            alt="Hero Background"
-            fill
-            priority
-            className="object-cover"
-          />
+          <Image src="/heroimg.png" alt="Hero Background" fill priority className="object-cover" />
         </div>
 
         {/* Content */}
-        <div className="relative flex h-full items-center justify-center">
-          <div className="text-center max-w-[800px] mx-auto px-6" style={{ marginTop: '315px' }}>
+        <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-6">
+          <div className="mx-auto max-w-[800px] text-center lg:mt-[160px]">
             {/* Badge */}
             <div className="mb-6 flex justify-center">
-              <span 
+              <span
                 className="inline-flex items-center text-white font-semibold"
                 style={{
-                  width: '310px',
-                  height: '46px',
-                  gap: '10px',
-                  borderRadius: '20px',
-                  paddingTop: '11px',
-                  paddingRight: '17px',
-                  paddingBottom: '11px',
-                  paddingLeft: '17px',
-                  backgroundColor: '#FFFFFF1A',
-                  backdropFilter: 'blur(10px)',
-                  WebkitBackdropFilter: 'blur(10px)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  fontFamily: 'Arial',
-                  fontSize: '14px'
+                  gap: "10px",
+                  borderRadius: "20px",
+                  padding: "10px 16px",
+                  backgroundColor: "#FFFFFF1A",
+                  backdropFilter: "blur(10px)",
+                  WebkitBackdropFilter: "blur(10px)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  fontFamily: "Arial",
+                  fontSize: "clamp(12px, 2.5vw, 14px)",
                 }}
               >
-                <span 
+                <span
                   className="bg-[#FF9C4B]"
-                  style={{
-                    width: '7px',
-                    height: '7px',
-                    borderRadius: '20px',
-                    flexShrink: 0
-                  }}
+                  style={{ width: "7px", height: "7px", borderRadius: "20px", flexShrink: 0 }}
                 />
-                Instant Activations in Within Minutes.
+                <span className="text-center">Instant Activations in Within Minutes.</span>
               </span>
             </div>
 
             {/* Main Heading */}
-            <h1 
-              className="text-white mb-6 mx-auto"
+            <h1
+              className="mx-auto mb-6 text-white"
               style={{
-                fontFamily: 'Arial',
+                fontFamily: "Arial",
                 fontWeight: 700,
-                fontSize: '72px',
-                lineHeight: '82px',
-                letterSpacing: '-3.72px',
-                textAlign: 'center',
-                maxWidth: '750px'
+                fontSize: "clamp(32px, 7vw, 72px)",
+                lineHeight: "1.1",
+                letterSpacing: "-0.03em",
+                textAlign: "center",
+                maxWidth: "750px",
               }}
             >
               Your Business phone line, ready in minutes
             </h1>
 
             {/* Paragraph */}
-            <p 
-              className="text-white/80 mb-8 mx-auto"
+            <p
+              className="mx-auto mb-8 text-white/80"
               style={{
-                fontFamily: 'Arial',
+                fontFamily: "Arial",
                 fontWeight: 400,
-                fontSize: '18px',
-                lineHeight: '28px',
-                letterSpacing: '-0.16px',
-                textAlign: 'center',
-                maxWidth: '720px'
+                fontSize: "clamp(15px, 2.2vw, 18px)",
+                lineHeight: "1.5",
+                letterSpacing: "-0.16px",
+                textAlign: "center",
+                maxWidth: "720px",
               }}
             >
-              Buy a Nigerian number, get instant SIP credentials, and start taking calls. Use any deskphone or softphone app. Simple dashboard for call logs and status.
+              Buy a Nigerian number, get instant SIP credentials, and start taking calls. Use any deskphone or
+              softphone app. Simple dashboard for call logs and status.
             </p>
 
             {/* Buttons */}
-            <div className="flex items-center justify-center gap-[17px]">
-              <Link href="/register">
-                <button 
-                  className="h-[64px] w-[260px] rounded-[100px] bg-[#FF9C4B] text-white font-semibold transition-all hover:bg-white hover:text-black flex items-center justify-center gap-2"
-                  style={{ fontFamily: 'Arial', fontSize: '18px' }}
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-[17px]">
+              <Link href="/register" className="w-full sm:w-auto">
+                <button
+                  className="flex h-[58px] w-full items-center justify-center gap-2 rounded-[100px] bg-[#FF9C4B] font-semibold text-white transition-all hover:bg-white hover:text-black sm:h-[64px] sm:w-[260px]"
+                  style={{ fontFamily: "Arial", fontSize: "16px" }}
                 >
                   Get your Number
                   <ArrowRight className="h-5 w-5" />
                 </button>
               </Link>
-              <Link href="/login">
-                <button 
-                  className="h-[64px] w-[200px] rounded-[100px] bg-white text-black font-semibold transition-all hover:bg-[#FF9C4B] hover:text-white"
-                  style={{ fontFamily: 'Arial', fontSize: '18px' }}
+              <Link href="/login" className="w-full sm:w-auto">
+                <button
+                  className="h-[58px] w-full rounded-[100px] bg-white font-semibold text-black transition-all hover:bg-[#FF9C4B] hover:text-white sm:h-[64px] sm:w-[200px]"
+                  style={{ fontFamily: "Arial", fontSize: "16px" }}
                 >
                   Log in Now
                 </button>
@@ -219,313 +273,112 @@ export default function LandingPage() {
       </section>
 
       {/* Business Tagline Section */}
-      <section className="py-16" style={{ backgroundColor: '#000' }}>
-        <div className="mx-auto flex flex-col items-center" style={{ width: '960px', gap: '20px' }}>
+      <section className="bg-black px-5 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto flex w-full max-w-[960px] flex-col items-center gap-5">
           {/* Main Text */}
-          <h2 
-            className="text-white text-center"
-            style={{
-              fontFamily: 'Arial',
-              fontWeight: 400,
-              fontSize: '18px',
-              lineHeight: '24px',
-              letterSpacing: '-0.16px',
-              width: '100%'
-            }}
+          <h2
+            className="w-full text-center text-white"
+            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "18px", lineHeight: "24px", letterSpacing: "-0.16px" }}
           >
             Business calling, made simple
           </h2>
 
-          {/* Check Items - All in One Line */}
-          <div 
-            className="flex items-center justify-center"
-            style={{
-              width: '100%',
-              gap: '17px'
-            }}
-          >
-            <div className="flex items-center gap-2">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14"/>
-                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14"/>
-                <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              <span 
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px',
-                  color: '#A8A8A8'
-                }}
-              >
-                Nigerian business numbers
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14"/>
-                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14"/>
-                <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              <span 
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px',
-                  color: '#A8A8A8'
-                }}
-              >
-                Instant SIP credentials
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14"/>
-                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14"/>
-                <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              <span 
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px',
-                  color: '#A8A8A8'
-                }}
-              >
-                Works with any SIP device
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14"/>
-                <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14"/>
-                <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-              <span 
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px',
-                  color: '#A8A8A8'
-                }}
-              >
-                Dashboard & call logs
-              </span>
-            </div>
+          {/* Check Items */}
+          <div className="flex w-full flex-wrap items-center justify-center gap-x-[17px] gap-y-3">
+            {perks.map((perk) => (
+              <div key={perk} className="flex items-center gap-2">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+                  <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14" />
+                  <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14" />
+                  <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "15px", lineHeight: "24px", letterSpacing: "-0.16px", color: "#A8A8A8" }}
+                >
+                  {perk}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* How it works */}
-      <section id="how" className="py-24" style={{ backgroundColor: '#000' }}>
-        <div className="mx-auto" style={{ maxWidth: '1728px', paddingLeft: '100px', paddingRight: '100px' }}>
+      <section id="how" className="bg-black py-16 lg:py-24">
+        <div className="mx-auto w-full max-w-[1728px] px-5 sm:px-8 lg:px-[100px]">
           {/* Header Section */}
-          <div className="mx-auto flex flex-col items-center" style={{ width: '706px', gap: '15px', marginBottom: '56px' }}>
-            <h2 
-              className="text-white text-center"
-              style={{
-                fontFamily: 'Arial',
-                fontWeight: 400,
-                fontSize: '52px',
-                lineHeight: '60px',
-                letterSpacing: '-3.12px'
-              }}
+          <div className="mx-auto mb-10 flex w-full max-w-[706px] flex-col items-center gap-4 lg:mb-14">
+            <h2
+              className="text-center text-white"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
             >
               Everything you need for seamless business calls
             </h2>
-            <p 
-              className="text-white text-center"
-              style={{
-                fontFamily: 'Arial',
-                fontWeight: 400,
-                fontSize: '16px',
-                lineHeight: '24px',
-                letterSpacing: '-0.16px'
-              }}
+            <p
+              className="text-center text-white"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
             >
-              GramVoice Deskphone makes business communication simple with reliable internet calling, crystal-clear conversations, and the tools you need to stay connected with your customers and team.
+              GramVoice Deskphone makes business communication simple with reliable internet calling,
+              crystal-clear conversations, and the tools you need to stay connected with your customers and team.
             </p>
           </div>
 
           {/* Main Card with Image */}
-          <div 
-            className="relative overflow-hidden flex items-end mx-auto"
-            style={{
-              width: '1528px',
-              height: '559px',
-              borderRadius: '24px',
-              backgroundColor: '#0D0D10'
-            }}
+          <div
+            className="mx-auto flex w-full max-w-[1528px] flex-col overflow-hidden rounded-[24px] bg-[#0D0D10] lg:flex-row lg:items-end"
+            style={{ minHeight: "559px" }}
           >
-            {/* Text Content - Left Side */}
-            <div 
-              style={{
-                width: '416px',
-                position: 'absolute',
-                top: '120px',
-                left: '70px',
-                gap: '30px',
-                display: 'flex',
-                flexDirection: 'column'
-              }}
-            >
-              {/* Badge */}
+            {/* Text Content */}
+            <div className="order-2 flex w-full flex-col gap-6 px-6 py-10 sm:px-10 lg:order-1 lg:w-[416px] lg:gap-[30px] lg:py-0 lg:pb-[70px] lg:pl-[70px] lg:pt-[120px]">
               <div>
-                <span 
-                  className="inline-flex items-center justify-center text-white font-semibold"
-                  style={{
-                    width: '155px',
-                    height: '30px',
-                    gap: '10px',
-                    borderRadius: '100px',
-                    paddingTop: '4px',
-                    paddingRight: '14px',
-                    paddingBottom: '4px',
-                    paddingLeft: '14px',
-                    backgroundColor: '#FF9C4B',
-                    fontFamily: 'Arial',
-                    fontSize: '12px'
-                  }}
+                <span
+                  className="inline-flex items-center justify-center rounded-[100px] bg-[#FF9C4B] px-[14px] py-1 font-semibold text-white"
+                  style={{ fontFamily: "Arial", fontSize: "12px" }}
                 >
                   Overview of Interface
                 </span>
               </div>
-
-              {/* Main Heading */}
-              <h3 
+              <h3
                 className="text-white"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '48px',
-                  lineHeight: '50px',
-                  letterSpacing: '-1px',
-                  width: '416px',
-                  height: '150px'
-                }}
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(26px, 3.5vw, 48px)", lineHeight: "1.1", letterSpacing: "-1px" }}
               >
                 Your entire communication overview.
               </h3>
-
-              {/* Paragraph */}
-              <p 
+              <p
                 className="text-white/80"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '18px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px',
-                  width: '416px',
-                  height: '96px'
-                }}
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
-                Get a clear view of your calls, contacts, and communication activity—all in one place. Track your progress and manage your business communications effortlessly from your dashboard.
+                Get a clear view of your calls, contacts, and communication activity—all in one place. Track your
+                progress and manage your business communications effortlessly from your dashboard.
               </p>
             </div>
 
-            {/* Image - Right Side, positioned as square */}
-            <div 
-              className="absolute"
-              style={{
-                width: '724px',
-                height: '570px',
-                top: '47px',
-                left: '824px',
-                borderRadius: '18.77px',
-                border: '10px solid rgba(255, 255, 255, 0.05)',
-                overflow: 'hidden'
-              }}
+            {/* Image */}
+            <div
+              className="relative order-1 mx-auto mt-10 aspect-[724/570] w-[calc(100%-48px)] overflow-hidden rounded-[18.77px] border-[6px] border-white/5 sm:w-[calc(100%-80px)] lg:order-2 lg:mx-0 lg:mb-[47px] lg:mr-[50px] lg:mt-[47px] lg:w-[724px] lg:border-[10px]"
             >
-              <Image
-                src="/overview.png"
-                alt="Dashboard Overview"
-                fill
-                className="object-cover"
-              />
+              <Image src="/overview.png" alt="Dashboard Overview" fill className="object-cover" />
             </div>
           </div>
 
           {/* Smaller Cards Row */}
-          <div 
-            className="flex mx-auto mt-[56px]"
-            style={{
-              width: '1528px',
-              height: '253px',
-              gap: '10px'
-            }}
-          >
-            {steps.map((s, i) => (
-              <div
-                key={s.title}
-                className="relative"
-                style={{
-                  width: '501px',
-                  height: '253px',
-                  borderRadius: '16px',
-                  backgroundColor: '#0D0D10',
-                  padding: '0'
-                }}
-              >
-                <div 
-                  style={{
-                    position: 'absolute',
-                    top: '34.5px',
-                    left: '30px',
-                    width: '421.23px',
-                    height: '180px',
-                    gap: '18px',
-                    display: 'flex',
-                    flexDirection: 'column'
-                  }}
-                >
-                  {/* Icon */}
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF9C4B] to-[#FF9C4B]/80 text-neutral-950 shadow-glow-sm" style={{ flexShrink: 0 }}>
+          <div className="mx-auto mt-6 grid w-full max-w-[1528px] grid-cols-1 gap-3 sm:grid-cols-3 lg:mt-[56px] lg:gap-[10px]">
+            {steps.map((s) => (
+              <div key={s.title} className="rounded-2xl bg-[#0D0D10] p-7 lg:p-[30px]">
+                <div className="flex flex-col gap-4 lg:gap-[18px]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF9C4B] to-[#FF9C4B]/80 text-neutral-950 shadow-glow-sm">
                     <s.icon className="h-6 w-6" />
                   </div>
-
-                  {/* Text Content */}
-                  <div 
-                    style={{
-                      width: '421.23px',
-                      height: '99px',
-                      gap: '16px',
-                      display: 'flex',
-                      flexDirection: 'column'
-                    }}
-                  >
-                    {/* Heading */}
-                    <h3 
+                  <div className="flex flex-col gap-3 lg:gap-4">
+                    <h3
                       className="text-white"
-                      style={{
-                        fontFamily: 'Arial',
-                        fontWeight: 400,
-                        fontSize: '24px',
-                        lineHeight: '36px',
-                        letterSpacing: '-0.16px'
-                      }}
+                      style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "22px", lineHeight: "1.4", letterSpacing: "-0.16px" }}
                     >
                       {s.title}
                     </h3>
-
-                    {/* Paragraph */}
-                    <p 
+                    <p
                       className="text-white/70"
-                      style={{
-                        fontFamily: 'Arial',
-                        fontWeight: 400,
-                        fontSize: '17px',
-                        lineHeight: '24px',
-                        letterSpacing: '-0.16px'
-                      }}
+                      style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "1.4", letterSpacing: "-0.16px" }}
                     >
                       {s.body}
                     </p>
@@ -538,623 +391,182 @@ export default function LandingPage() {
       </section>
 
       {/* Steps Section */}
-      <section className="py-24" style={{ backgroundColor: '#000' }}>
-        <div className="mx-auto" style={{ maxWidth: '1728px', paddingLeft: '164px', paddingRight: '164px' }}>
+      <section className="bg-black py-16 lg:py-24">
+        <div className="mx-auto w-full max-w-[1728px] px-5 sm:px-8 lg:px-[164px]">
           {/* Header */}
-          <div 
-            className="mx-auto flex flex-col items-center"
-            style={{
-              width: '839.95px',
-              gap: '14px',
-              marginBottom: '50px'
-            }}
-          >
-            <h2 
-              className="text-white text-center mx-auto"
-              style={{
-                fontFamily: 'Arial',
-                fontWeight: 400,
-                fontSize: '52px',
-                lineHeight: '60px',
-                letterSpacing: '-3.12px',
-                width: '514px',
-                height: '133px'
-              }}
+          <div className="mx-auto mb-10 flex w-full max-w-[520px] flex-col items-center gap-3 lg:mb-[50px]">
+            <h2
+              className="mx-auto text-center text-white"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
             >
               Your Business Number Is Just 4 Steps Away
             </h2>
-            <p 
-              className="text-white/80 text-center mx-auto"
-              style={{
-                fontFamily: 'Arial',
-                fontWeight: 400,
-                fontSize: '16px',
-                lineHeight: '24px',
-                letterSpacing: '-0.16px',
-                width: '458px',
-                height: '47px'
-              }}
+            <p
+              className="mx-auto max-w-[458px] text-center text-white/80"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
             >
-              From choosing your Nigerian business number to making your first call, get your SIP account up and running in minutes.
+              From choosing your Nigerian business number to making your first call, get your SIP account up and
+              running in minutes.
             </p>
           </div>
 
-          {/* Steps Container */}
-          <div 
-            className="relative mx-auto"
-            style={{
-              width: '1400px',
-              height: '358px'
-            }}
-          >
-            {/* Steps Row */}
-            <div 
-              className="absolute flex items-end justify-between"
-              style={{
-                width: '100%',
-                bottom: '0'
-              }}
-            >
-              {/* Step 1 - Lowest */}
-              <div style={{ width: '332px', height: '190px', marginBottom: '0', position: 'relative' }}>
-                <div className="mb-4 flex justify-end">
-                  <span 
-                    className="inline-block text-white font-semibold text-center"
-                    style={{
-                      backgroundColor: '#0D0D10',
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      fontFamily: 'Arial',
-                      fontSize: '14px'
-                    }}
+          {/* Steps */}
+          <div className="mx-auto flex w-full max-w-[1400px] flex-col divide-y divide-white/10 lg:flex-row lg:items-end lg:divide-y-0">
+            {walkthrough.map((item, i) => (
+              <div key={item.step} className="flex w-full lg:contents">
+                <div
+                  className={`flex w-full flex-col gap-3 py-6 lg:w-[332px] lg:gap-0 lg:py-0 ${
+                    i === 0 ? "lg:mb-0" : i === 1 ? "lg:mb-[46px]" : i === 2 ? "lg:mb-[112px]" : "lg:mb-[168px]"
+                  }`}
+                >
+                  <div className="flex justify-start lg:mb-4 lg:justify-end">
+                    <span
+                      className="inline-block rounded-lg bg-[#0D0D10] px-4 py-2 font-semibold text-white"
+                      style={{ fontFamily: "Arial", fontSize: "13px" }}
+                    >
+                      {item.step}
+                    </span>
+                  </div>
+                  <h3
+                    className="mb-1 text-white lg:mb-2"
+                    style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "24px", lineHeight: "1.2", letterSpacing: "0px" }}
                   >
-                    Step 1
-                  </span>
-                </div>
-                <h3 
-                  className="text-white mb-2"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '30px',
-                    lineHeight: '32.4px',
-                    letterSpacing: '0px'
-                  }}
-                >
-                  Choose your number
-                </h3>
-                <p 
-                  className="text-white/70"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '15px',
-                    lineHeight: '22.4px',
-                    letterSpacing: '0px'
-                  }}
-                >
-                  Browse available Nigerian DID numbers and pick one that fits your business.
-                </p>
-              </div>
-
-              {/* Separator 1 */}
-              <div 
-                style={{
-                  width: '2px',
-                  height: '190px',
-                  background: 'linear-gradient(180deg, #67676A 0%, rgba(255, 145, 15, 0.5) 100%)',
-                  marginBottom: '0'
-                }}
-              />
-
-              {/* Step 2 - 46px higher */}
-              <div style={{ width: '332px', height: '190px', marginBottom: '46px', position: 'relative' }}>
-                <div className="mb-4 flex justify-end">
-                  <span 
-                    className="inline-block text-white font-semibold text-center"
-                    style={{
-                      backgroundColor: '#0D0D10',
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      fontFamily: 'Arial',
-                      fontSize: '14px'
-                    }}
+                    {item.title}
+                  </h3>
+                  <p
+                    className="text-white/70"
+                    style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "15px", lineHeight: "1.5", letterSpacing: "0px" }}
                   >
-                    Step 2
-                  </span>
+                    {item.body}
+                  </p>
                 </div>
-                <h3 
-                  className="text-white mb-2"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '30px',
-                    lineHeight: '32.4px',
-                    letterSpacing: '0px'
-                  }}
-                >
-                  Complete payment
-                </h3>
-                <p 
-                  className="text-white/70"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '15px',
-                    lineHeight: '22.4px',
-                    letterSpacing: '0px'
-                  }}
-                >
-                  Simple checkout — your SIP account is created instantly after payment.
-                </p>
-              </div>
-
-              {/* Separator 2 */}
-              <div 
-                style={{
-                  width: '2px',
-                  height: '190px',
-                  background: 'linear-gradient(180deg, #67676A 0%, rgba(255, 145, 15, 0.5) 100%)',
-                  marginBottom: '46px'
-                }}
-              />
-
-              {/* Step 3 - 112px higher (46+66) */}
-              <div style={{ width: '332px', height: '190px', marginBottom: '112px', position: 'relative' }}>
-                <div className="mb-4 flex justify-end">
-                  <span 
-                    className="inline-block text-white font-semibold text-center"
+                {i < walkthrough.length - 1 && (
+                  <div
+                    className="mx-6 hidden shrink-0 lg:block"
                     style={{
-                      backgroundColor: '#0D0D10',
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      fontFamily: 'Arial',
-                      fontSize: '14px'
+                      width: "2px",
+                      background: "linear-gradient(180deg, #67676A 0%, rgba(255, 145, 15, 0.5) 100%)",
+                      height: i === 0 ? "190px" : i === 1 ? "190px" : "190px",
+                      marginBottom: i === 0 ? "0" : i === 1 ? "46px" : "112px",
                     }}
-                  >
-                    Step 3
-                  </span>
-                </div>
-                <h3 
-                  className="text-white mb-2"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '30px',
-                    lineHeight: '32.4px',
-                    letterSpacing: '0px'
-                  }}
-                >
-                  Configure & connect
-                </h3>
-                <p 
-                  className="text-white/70"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '15px',
-                    lineHeight: '22.4px',
-                    letterSpacing: '0px'
-                  }}
-                >
-                  Get your SIP credentials and setup instructions. Works with any deskphone or softphone app.
-                </p>
+                  />
+                )}
               </div>
-
-              {/* Separator 3 */}
-              <div 
-                style={{
-                  width: '2px',
-                  height: '190px',
-                  background: 'linear-gradient(180deg, #67676A 0%, rgba(255, 145, 15, 0.5) 100%)',
-                  marginBottom: '112px'
-                }}
-              />
-
-              {/* Step 4 - Highest (168px higher = 46+66+56) */}
-              <div style={{ width: '332px', height: '190px', marginBottom: '168px', position: 'relative' }}>
-                <div className="mb-4 flex justify-end">
-                  <span 
-                    className="inline-block text-white font-semibold text-center"
-                    style={{
-                      backgroundColor: '#0D0D10',
-                      padding: '8px 16px',
-                      borderRadius: '8px',
-                      fontFamily: 'Arial',
-                      fontSize: '14px'
-                    }}
-                  >
-                    Step 4
-                  </span>
-                </div>
-                <h3 
-                  className="text-white mb-2"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '30px',
-                    lineHeight: '32.4px',
-                    letterSpacing: '0px'
-                  }}
-                >
-                  Start making calls
-                </h3>
-                <p 
-                  className="text-white/70"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '15px',
-                    lineHeight: '22.4px',
-                    letterSpacing: '0px'
-                  }}
-                >
-                  Connect your device and start making and receiving business calls with your new number.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-24" style={{ backgroundColor: '#000' }}>
-        <div 
-          className="mx-auto flex flex-col"
-          style={{
-            maxWidth: '1728px',
-            paddingLeft: '100px',
-            paddingRight: '100px',
-            gap: '74px'
-          }}
-        >
+      <section className="bg-black py-16 lg:py-24">
+        <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-10 px-5 sm:px-8 lg:gap-[74px] lg:px-[100px]">
           {/* Main Heading */}
-          <h2 
-            className="text-white text-center mx-auto"
-            style={{
-              fontFamily: 'Arial',
-              fontWeight: 400,
-              fontSize: '52px',
-              lineHeight: '60px',
-              letterSpacing: '-3.12px',
-              width: '1528px',
-              height: '133px'
-            }}
+          <h2
+            className="mx-auto max-w-[1528px] text-center text-white"
+            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
           >
-            Supported by many<br />businesses in Nigeria
+            Supported by many
+            <br />
+            businesses in Nigeria
           </h2>
 
           {/* Content Layout */}
-          <div 
-            className="flex gap-[30px]"
-            style={{
-              width: '1528px'
-            }}
-          >
+          <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-6 lg:flex-row lg:gap-[30px]">
             {/* Left Side - Review and Stats */}
-            <div 
-              className="flex flex-col gap-[30px]"
-              style={{
-                width: '803px'
-              }}
-            >
+            <div className="flex w-full flex-col gap-6 lg:w-[803px] lg:gap-[30px]">
               {/* Review Card */}
-              <div 
-                className="relative"
-                style={{
-                  width: '803px',
-                  height: '442px',
-                  borderRadius: '24px',
-                  backgroundColor: '#0D0D10',
-                  boxShadow: '0px 24px 24px 0px #0000004D',
-                  backdropFilter: 'blur(14px)'
-                }}
+              <div
+                className="relative flex flex-col gap-10 rounded-[24px] bg-[#0D0D10] px-6 py-10 sm:px-10 lg:min-h-[442px] lg:justify-center"
+                style={{ boxShadow: "0px 24px 24px 0px #0000004D", backdropFilter: "blur(14px)" }}
               >
-                {/* Review Text */}
-                <p 
-                  className="text-white absolute"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '24px',
-                    lineHeight: '36px',
-                    letterSpacing: '-0.16px',
-                    width: '671px',
-                    height: '144px',
-                    top: '121px',
-                    left: '60px'
-                  }}
+                <p
+                  className="text-white"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(18px, 2.2vw, 24px)", lineHeight: "1.5", letterSpacing: "-0.16px" }}
                 >
-                  “Since we started using the deskphone, staying connected with our customers has become much easier. The setup was straightforward, call quality has been reliable, and it has helped us handle our business communications more professionally.”
+                  “Since we started using the deskphone, staying connected with our customers has become much
+                  easier. The setup was straightforward, call quality has been reliable, and it has helped us
+                  handle our business communications more professionally.”
                 </p>
 
-                {/* Reviewer Info */}
-                <div 
-                  className="absolute"
-                  style={{
-                    top: '325px',
-                    left: '60px',
-                    width: '167px',
-                    height: '75px'
-                  }}
-                >
-                  <h4 
-                    className="text-white"
-                    style={{
-                      fontFamily: 'Arial',
-                      fontWeight: 400,
-                      fontSize: '24px',
-                      lineHeight: '36px',
-                      letterSpacing: '-0.16px'
-                    }}
-                  >
-                    Emekar Okafor
-                  </h4>
-                  <p 
-                    className="text-white/70"
-                    style={{
-                      fontFamily: 'Arial',
-                      fontWeight: 400,
-                      fontSize: '14px',
-                      lineHeight: '18px',
-                      letterSpacing: '-0.28px',
-                      width: '167px',
-                      height: '39px'
-                    }}
-                  >
-                   CEO, Crestline Ventures · Uyo, Akwa Ibom
-                  </p>
-                </div>
-
-                {/* Company Logo */}
-                <div 
-                  className="absolute flex items-center justify-center"
-                  style={{
-                    width: '131px',
-                    height: '46.79px',
-                    top: '330.5px',
-                    left: '612px'
-                  }}
-                >
-                  <span className="text-white/50 text-sm font-semibold">CRESTLIN</span>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h4
+                      className="text-white"
+                      style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "22px", lineHeight: "1.4", letterSpacing: "-0.16px" }}
+                    >
+                      Emekar Okafor
+                    </h4>
+                    <p
+                      className="text-white/70"
+                      style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "14px", lineHeight: "18px", letterSpacing: "-0.28px" }}
+                    >
+                      CEO, Crestline Ventures · Uyo, Akwa Ibom
+                    </p>
+                  </div>
+                  <span className="text-sm font-semibold text-white/50">CRESTLIN</span>
                 </div>
               </div>
 
               {/* Stats Cards Row */}
-              <div className="flex gap-[30px]" style={{ width: '803px' }}>
-                {/* Stats Card - 500+ */}
-                <div 
-                  className="relative"
-                  style={{
-                    width: '386.5px',
-                    height: '216px',
-                    borderRadius: '24px',
-                    backgroundColor: '#0D0D10'
-                  }}
-                >
-                  {/* Badge */}
-                  <div 
-                    className="absolute flex items-center justify-center"
-                    style={{
-                      width: '169px',
-                      height: '30px',
-                      top: '35px',
-                      left: '194px',
-                      borderRadius: '100px',
-                      backgroundColor: '#FAF6F3'
-                    }}
+              <div className="flex w-full flex-col gap-4 sm:flex-row lg:gap-[30px]">
+                {[
+                  { badge: "Businesses served", stat: "500+", caption: "Active business accounts" },
+                  { badge: "Uptime guarantee", stat: "99.9%", caption: "Reliable service availability" },
+                ].map((card) => (
+                  <div
+                    key={card.badge}
+                    className="relative flex w-full flex-col items-center gap-4 rounded-[24px] bg-[#0D0D10] px-6 py-8 lg:min-h-[216px]"
                   >
-                    <span 
-                      className="text-black font-semibold"
-                      style={{
-                        fontFamily: 'Arial',
-                        fontSize: '12px'
-                      }}
+                    <span
+                      className="inline-flex items-center justify-center rounded-[100px] bg-[#FAF6F3] px-[14px] py-[6px] font-semibold text-black"
+                      style={{ fontFamily: "Arial", fontSize: "12px" }}
                     >
-                      Businesses served
+                      {card.badge}
                     </span>
+                    <div className="text-center">
+                      <h3
+                        className="text-white"
+                        style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "44px", lineHeight: "1.15", letterSpacing: "-0.03em" }}
+                      >
+                        {card.stat}
+                      </h3>
+                      <p
+                        className="text-white/70"
+                        style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "14px", lineHeight: "24px", letterSpacing: "-0.28px" }}
+                      >
+                        {card.caption}
+                      </p>
+                    </div>
                   </div>
-
-                  {/* Stat Number */}
-                  <div 
-                    className="absolute"
-                    style={{
-                      left: '62.63px',
-                      top: '78px'
-                    }}
-                  >
-                    <h3 
-                      className="text-white"
-                      style={{
-                        fontFamily: 'Arial',
-                        fontWeight: 400,
-                        fontSize: '52px',
-                        lineHeight: '60px',
-                        letterSpacing: '-3.12px'
-                      }}
-                    >
-                      500+
-                    </h3>
-                    <p 
-                      className="text-white/70"
-                      style={{
-                        fontFamily: 'Arial',
-                        fontWeight: 400,
-                        fontSize: '14px',
-                        lineHeight: '24px',
-                        letterSpacing: '-0.28px'
-                      }}
-                    >
-                      Active business accounts
-                    </p>
-                  </div>
-                </div>
-
-                {/* Stats Card - 99.9% */}
-                <div 
-                  className="relative"
-                  style={{
-                    width: '386.5px',
-                    height: '216px',
-                    borderRadius: '24px',
-                    backgroundColor: '#0D0D10'
-                  }}
-                >
-                  {/* Badge */}
-                  <div 
-                    className="absolute flex items-center justify-center"
-                    style={{
-                      width: '169px',
-                      height: '30px',
-                      top: '35px',
-                      left: '194px',
-                      borderRadius: '100px',
-                      backgroundColor: '#FAF6F3'
-                    }}
-                  >
-                    <span 
-                      className="text-black font-semibold"
-                      style={{
-                        fontFamily: 'Arial',
-                        fontSize: '12px'
-                      }}
-                    >
-                      Uptime guarantee
-                    </span>
-                  </div>
-
-                  {/* Stat Number */}
-                  <div 
-                    className="absolute"
-                    style={{
-                      left: '62.63px',
-                      top: '78px'
-                    }}
-                  >
-                    <h3 
-                      className="text-white"
-                      style={{
-                        fontFamily: 'Arial',
-                        fontWeight: 400,
-                        fontSize: '52px',
-                        lineHeight: '60px',
-                        letterSpacing: '-3.12px'
-                      }}
-                    >
-                      99.9%
-                    </h3>
-                    <p 
-                      className="text-white/70"
-                      style={{
-                        fontFamily: 'Arial',
-                        fontWeight: 400,
-                        fontSize: '14px',
-                        lineHeight: '24px',
-                        letterSpacing: '-0.28px'
-                      }}
-                    >
-                      Reliable service availability
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
             {/* Right Side - Image */}
-            <div 
-              className="relative overflow-hidden"
-              style={{
-                width: '695px',
-                height: '688px',
-                borderRadius: '24px',
-                border: '0.5px solid rgba(255, 255, 255, 0.1)'
-              }}
-            >
-              <Image
-                src="/fly.png"
-                alt="Communication"
-                fill
-                className="object-cover"
-              />
+            <div className="relative aspect-[695/688] w-full overflow-hidden rounded-[24px] border-[0.5px] border-white/10 lg:w-[695px]">
+              <Image src="/fly.png" alt="Communication" fill className="object-cover" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Pricing CTA Section */}
-      <section className="py-24" style={{ backgroundColor: '#000' }}>
-        <div 
-          className="mx-auto"
-          style={{
-            maxWidth: '1728px',
-            paddingLeft: '100px',
-            paddingRight: '100px'
-          }}
-        >
-          <div 
-            className="relative"
-            style={{
-              width: '1528px',
-              height: '869px',
-              borderRadius: '24px',
-              backgroundColor: '#0D0D10',
-              overflow: 'hidden'
-            }}
-          >
+      <section className="bg-black py-16 lg:py-24">
+        <div className="mx-auto w-full max-w-[1728px] px-5 sm:px-8 lg:px-[100px]">
+          <div className="mx-auto flex w-full max-w-[1528px] flex-col items-center gap-10 overflow-hidden rounded-[24px] bg-[#0D0D10] px-6 py-12 sm:px-10 lg:gap-0 lg:py-[100px]">
             {/* Text Content */}
-            <div 
-              className="absolute"
-              style={{
-                width: '690px',
-                top: '100px',
-                left: '418px',
-                gap: '20px',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center'
-              }}
-            >
-              <h2 
-                className="text-white text-center"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '56px',
-                  lineHeight: '53px',
-                  letterSpacing: '-2.52px'
-                }}
+            <div className="mx-auto flex w-full max-w-[690px] flex-col items-center gap-5">
+              <h2
+                className="text-center text-white"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: "1.2", letterSpacing: "-0.03em" }}
               >
                 Get a Business deskphone for as low as <span className="text-[#FF9C4B]">₦25,000.00</span>/month
               </h2>
             </div>
 
             {/* Overview Image */}
-            <div 
-              className="absolute"
-              style={{
-                width: '1269px',
-                height: '570px',
-                top: '322px',
-                left: '128px',
-                borderRadius: '18.77px',
-                border: '10px solid #16171966',
-                backdropFilter: 'blur(369.75px)',
-                boxShadow: `
-                  0px 670.06px 670.06px 0px #00000042,
-                  0px 1509.05px 906.55px 0px #00000026,
-                  0px 2684px 1073.6px 0px #0000000A,
-                  0px 4193.05px 1174.95px 0px #00000003,
-                  0px 7.51px 7.51px 0px #00000040
-                `,
-                overflow: 'hidden'
-              }}
-            >
-              <Image
-                src="/overview.png"
-                alt="Dashboard Overview"
-                fill
-                className="object-cover"
-              />
+            <div className="relative mt-10 aspect-[1269/570] w-full max-w-[1269px] overflow-hidden rounded-[18.77px] border-[6px] border-[#16171966] lg:mt-[76px] lg:border-[10px]">
+              <Image src="/overview.png" alt="Dashboard Overview" fill className="object-cover" />
             </div>
           </div>
         </div>
@@ -1164,65 +576,30 @@ export default function LandingPage() {
       <FAQSection />
 
       {/* Blog Section */}
-      <section className="py-24" style={{ backgroundColor: '#000' }} id="blogs">
-        <div 
-          className="mx-auto flex flex-col"
-          style={{
-            maxWidth: '1728px',
-            paddingLeft: '99px',
-            paddingRight: '97px',
-            gap: '50px'
-          }}
-        >
+      <section className="bg-black py-16 lg:py-24" id="blogs">
+        <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-8 px-5 sm:px-8 lg:gap-[50px] lg:px-[99px]">
           {/* Header with Title and Button */}
-          <div 
-            className="flex items-start justify-between"
-            style={{
-              width: '1531.92px',
-              height: '127px'
-            }}
-          >
-            {/* Left - Title and Description */}
-            <div>
-              <h2 
+          <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-[630px]">
+              <h2
                 className="text-white"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '52px',
-                  lineHeight: '60px',
-                  letterSpacing: '-3.12px',
-                  width: '630.5px',
-                  height: '60px'
-                }}
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
               >
                 Recent blog updates
               </h2>
-              <p 
-                className="text-white/70 mt-3"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
+              <p
+                className="mt-3 text-white/70"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
-                Discover how GramVoice Deskphone helps businesses simplify communication, manage customer calls, and create a more professional calling experience.
+                Discover how GramVoice Deskphone helps businesses simplify communication, manage customer calls,
+                and create a more professional calling experience.
               </p>
             </div>
 
-            {/* Right - Button */}
-            <Link href="/blogs">
-              <button 
-                className="bg-white text-black font-semibold transition-all hover:bg-[#FF9C4B] hover:text-white"
-                style={{
-                  width: '226px',
-                  height: '58px',
-                  borderRadius: '100px',
-                  fontFamily: 'Arial',
-                  fontSize: '16px'
-                }}
+            <Link href="/blogs" className="w-full sm:w-auto">
+              <button
+                className="h-[58px] w-full rounded-[100px] bg-white font-semibold text-black transition-all hover:bg-[#FF9C4B] hover:text-white sm:w-[226px]"
+                style={{ fontFamily: "Arial", fontSize: "16px" }}
               >
                 See All Blogs
               </button>
@@ -1230,692 +607,219 @@ export default function LandingPage() {
           </div>
 
           {/* Blog Posts Grid */}
-          <div 
-            className="flex"
-            style={{
-              width: '1530px',
-              height: '476px',
-              gap: '51px'
-            }}
-          >
-            {/* Blog Post 1 */}
-            <div 
-              className="relative"
-              style={{
-                width: '476px',
-                height: '476px'
-              }}
-            >
-              {/* Image */}
-              <div 
-                className="absolute overflow-hidden"
-                style={{
-                  width: '449px',
-                  height: '314px',
-                  top: '19px',
-                  left: '13px',
-                  borderRadius: '12px'
-                }}
-              >
-                <Image
-                  src="/blog1.png"
-                  alt="Blog post"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Date Tag */}
-              <div 
-                className="absolute flex items-center justify-center gap-1"
-                style={{
-                  width: '135px',
-                  height: '28px',
-                  top: '372px',
-                  left: '13px',
-                  borderRadius: '100px',
-                  backgroundColor: '#0C0C0F'
-                }}
-              >
-                <Calendar className="h-3 w-3 text-white/70" />
-                <span 
-                  className="text-white/70 text-sm"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontSize: '12px'
-                  }}
+          <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[51px]">
+            {blogPosts.map((post) => (
+              <div key={post.title} className="flex flex-col gap-4">
+                <div className="relative aspect-[449/314] w-full overflow-hidden rounded-xl">
+                  <Image src={post.image} alt="Blog post" fill className="object-cover" />
+                </div>
+                <div
+                  className="inline-flex w-fit items-center gap-1 rounded-[100px] bg-[#0C0C0F] px-4 py-2"
                 >
-                  Oct 10, 2026
-                </span>
-              </div>
-
-              {/* Title */}
-              <h3 
-                className="text-white absolute"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '20px',
-                  lineHeight: '30px',
-                  letterSpacing: '-0.4px',
-                  width: '426px',
-                  height: '58px',
-                  top: '417px',
-                  left: '13px'
-                }}
-              >
-                Why Your Business Needs a Smarter and More Efficient Way to Handle Calls.
-              </h3>
-            </div>
-
-            {/* Blog Post 2 */}
-            <div 
-              className="relative"
-              style={{
-                width: '476px',
-                height: '476px'
-              }}
-            >
-              {/* Image */}
-              <div 
-                className="absolute overflow-hidden"
-                style={{
-                  width: '449px',
-                  height: '314px',
-                  top: '19px',
-                  left: '13px',
-                  borderRadius: '12px'
-                }}
-              >
-                <Image
-                  src="/blog2.png"
-                  alt="Blog post"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Date Tag */}
-              <div 
-                className="absolute flex items-center justify-center gap-1"
-                style={{
-                  width: '135px',
-                  height: '28px',
-                  top: '372px',
-                  left: '13px',
-                  borderRadius: '100px',
-                  backgroundColor: '#0C0C0F'
-                }}
-              >
-                <Calendar className="h-3 w-3 text-white/70" />
-                <span 
-                  className="text-white/70 text-sm"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontSize: '12px'
-                  }}
+                  <Calendar className="h-3 w-3 text-white/70" />
+                  <span className="text-sm text-white/70" style={{ fontFamily: "Arial", fontSize: "12px" }}>
+                    Oct 10, 2026
+                  </span>
+                </div>
+                <h3
+                  className="text-white"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "20px", lineHeight: "1.5", letterSpacing: "-0.4px" }}
                 >
-                  Oct 10, 2026
-                </span>
+                  {post.title}
+                </h3>
               </div>
-
-              {/* Title */}
-              <h3 
-                className="text-white absolute"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '20px',
-                  lineHeight: '30px',
-                  letterSpacing: '-0.4px',
-                  width: '426px',
-                  height: '58px',
-                  top: '417px',
-                  left: '13px'
-                }}
-              >
-                Work Smarter and Stay Connected with a Deskphone Built for Modern Businesses.
-              </h3>
-            </div>
-
-            {/* Blog Post 3 */}
-            <div 
-              className="relative"
-              style={{
-                width: '476px',
-                height: '476px'
-              }}
-            >
-              {/* Image */}
-              <div 
-                className="absolute overflow-hidden"
-                style={{
-                  width: '449px',
-                  height: '314px',
-                  top: '19px',
-                  left: '13px',
-                  borderRadius: '12px'
-                }}
-              >
-                <Image
-                  src="/blog3.png"
-                  alt="Blog post"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              {/* Date Tag */}
-              <div 
-                className="absolute flex items-center justify-center gap-1"
-                style={{
-                  width: '135px',
-                  height: '28px',
-                  top: '372px',
-                  left: '13px',
-                  borderRadius: '100px',
-                  backgroundColor: '#0C0C0F'
-                }}
-              >
-                <Calendar className="h-3 w-3 text-white/70" />
-                <span 
-                  className="text-white/70 text-sm"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontSize: '12px'
-                  }}
-                >
-                  Oct 10, 2026
-                </span>
-              </div>
-
-              {/* Title */}
-              <h3 
-                className="text-white absolute"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '20px',
-                  lineHeight: '30px',
-                  letterSpacing: '-0.4px',
-                  width: '426px',
-                  height: '58px',
-                  top: '417px',
-                  left: '13px'
-                }}
-              >
-                How Small Businesses Can Deliver Better Customer Experiences Through Smarter Communication.
-              </h3>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section 
-        className="relative w-full overflow-hidden"
-        style={{
-          height: '549px',
-          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-          marginTop: '96px'
-        }}
-      >
+      <section className="relative w-full overflow-hidden border-t border-white/10 py-16 lg:py-0" style={{ marginTop: "48px" }}>
         {/* Background Image */}
         <div className="absolute inset-0">
-          <Image
-            src="/cta.png"
-            alt="CTA Background"
-            fill
-            className="object-cover"
-          />
+          <Image src="/cta.png" alt="CTA Background" fill className="object-cover" />
         </div>
 
         {/* Animated Stars */}
         <div className="absolute inset-0">
-          {/* Generate multiple stars */}
           {[...Array(50)].map((_, i) => (
             <div
               key={i}
-              className="absolute rounded-full bg-white animate-pulse"
+              className="absolute animate-pulse rounded-full bg-white"
               style={{
-                width: Math.random() * 3 + 1 + 'px',
-                height: Math.random() * 3 + 1 + 'px',
-                top: Math.random() * 100 + '%',
-                left: Math.random() * 100 + '%',
+                width: Math.random() * 3 + 1 + "px",
+                height: Math.random() * 3 + 1 + "px",
+                top: Math.random() * 100 + "%",
+                left: Math.random() * 100 + "%",
                 opacity: Math.random() * 0.7 + 0.3,
-                animationDelay: Math.random() * 3 + 's',
-                animationDuration: Math.random() * 3 + 2 + 's',
+                animationDelay: Math.random() * 3 + "s",
+                animationDuration: Math.random() * 3 + 2 + "s",
               }}
             />
           ))}
         </div>
 
-        {/* Content Container - Centered */}
-        <div className="relative h-full flex items-center justify-center">
-          <div className="relative" style={{ width: '1737px', height: '549px' }}>
-            {/* Main Heading */}
-            <h2 
-              className="text-white text-center absolute"
-              style={{
-                fontFamily: 'Arial',
-                fontWeight: 400,
-                fontSize: '62px',
-                lineHeight: '70px',
-                letterSpacing: '-3.72px',
-                width: '582.2px',
-                height: '157px',
-                top: '61px',
-                left: '577.42px'
-              }}
-            >
-              Ready for your business phone line?
-            </h2>
+        {/* Content Container */}
+        <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center gap-6 px-5 py-16 text-center sm:px-8 lg:py-[80px]">
+          <h2
+            className="text-white"
+            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(32px, 6vw, 62px)", lineHeight: "1.1", letterSpacing: "-0.03em" }}
+          >
+            Ready for your business phone line?
+          </h2>
 
-            {/* Paragraph */}
-            <p 
-              className="text-white/80 text-center absolute"
-              style={{
-                fontFamily: 'Arial',
-                fontWeight: 400,
-                fontSize: '16px',
-                lineHeight: '24px',
-                letterSpacing: '-0.16px',
-                width: '648px',
-                height: '47px',
-                top: '230px',
-                left: '545px'
-              }}
-            >
-              Get your Nigerian number and SIP credentials in minutes, with no hardware required. Set up your business phone system effortlessly and start making and receiving calls from anywhere.
-            </p>
+          <p
+            className="max-w-[648px] text-white/80"
+            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+          >
+            Get your Nigerian number and SIP credentials in minutes, with no hardware required. Set up your
+            business phone system effortlessly and start making and receiving calls from anywhere.
+          </p>
 
-            {/* Button */}
-            <Link href="/register">
-              <button 
-                className="absolute bg-[#FF9C4B] text-white font-semibold transition-all hover:bg-white hover:text-black"
-                style={{
-                  width: '232.81px',
-                  height: '58px',
-                  top: '318px',
-                  left: '752.01px',
-                  borderRadius: '7px',
-                  fontFamily: 'Arial',
-                  fontSize: '16px'
-                }}
-              >
-                Get Started Now
-              </button>
-            </Link>
-
-            {/* List Items */}
-            <div 
-              className="absolute flex items-center"
-              style={{
-                width: '582.1px',
-                height: '30px',
-                top: '431px',
-                left: '577px',
-                gap: '20px'
-              }}
+          <Link href="/register" className="w-full sm:w-auto">
+            <button
+              className="h-[58px] w-full rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-all hover:bg-white hover:text-black sm:w-[233px]"
+              style={{ fontFamily: "Arial", fontSize: "16px" }}
             >
-              {/* Item 1 */}
-              <div className="flex items-center gap-2">
-                <span 
-                  className="text-[#FF9C4B]"
-                  style={{
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    backgroundColor: '#FF9C4B',
-                    display: 'inline-block'
-                  }}
-                />
-                <span 
+              Get Started Now
+            </button>
+          </Link>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+            {["Nigerian Business Number", "SIP Credentials", "Dashboard & Call Logs"].map((item) => (
+              <div key={item} className="flex items-center gap-2">
+                <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#FF9C4B]" />
+                <span
                   className="text-white"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '18px',
-                    lineHeight: '30px',
-                    letterSpacing: '-0.6px',
-                    width: '204px',
-                    height: '30px'
-                  }}
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "1.5", letterSpacing: "-0.6px" }}
                 >
-                  Nigerian Business Number
+                  {item}
                 </span>
               </div>
-
-              {/* Item 2 */}
-              <div className="flex items-center gap-2">
-                <span 
-                  className="text-[#FF9C4B]"
-                  style={{
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    backgroundColor: '#FF9C4B',
-                    display: 'inline-block'
-                  }}
-                />
-                <span 
-                  className="text-white"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '18px',
-                    lineHeight: '30px',
-                    letterSpacing: '-0.6px',
-                    height: '30px'
-                  }}
-                >
-                  SIP Credentials
-                </span>
-              </div>
-
-              {/* Item 3 */}
-              <div className="flex items-center gap-2">
-                <span 
-                  className="text-[#FF9C4B]"
-                  style={{
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '50%',
-                    backgroundColor: '#FF9C4B',
-                    display: 'inline-block'
-                  }}
-                />
-                <span 
-                  className="text-white"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '18px',
-                    lineHeight: '30px',
-                    letterSpacing: '-0.6px',
-                    height: '30px'
-                  }}
-                >
-                  Dashboard & Call Logs
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      
-
       {/* Footer */}
-      <footer className="border-t border-neutral-800/50 py-16" style={{ backgroundColor: '#000' }}>
-        <div 
-          className="relative mx-auto"
-          style={{
-            width: '1528px',
-            height: '227px',
-            paddingLeft: '0',
-            paddingRight: '0'
-          }}
-        >
+      <footer className="border-t border-neutral-800/50 bg-black py-16">
+        <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-12 px-5 sm:px-8 lg:flex-row lg:justify-between lg:gap-8 lg:px-0">
           {/* Left Side - Contact Info */}
-          <div 
-            className="absolute flex flex-col"
-            style={{
-              width: '314px',
-              height: '198px',
-              top: '0',
-              left: '0',
-              gap: '20px'
-            }}
-          >
-            {/* Logo */}
-            <div style={{ width: '118px', height: '34px' }}>
-              <Image
-                src="/nav-logo.png"
-                alt="Gramvoice"
-                width={118}
-                height={34}
-                className="object-contain"
-                style={{ width: '118px', height: '34px' }}
-              />
-            </div>
+          <div className="flex w-full max-w-[314px] flex-col gap-5">
+            <Image src="/nav-logo.png" alt="Gramvoice" width={118} height={34} className="h-[34px] w-auto object-contain" />
 
-            {/* Tagline */}
-            <p 
+            <p
               className="text-white/70"
-              style={{
-                fontFamily: 'Arial',
-                fontWeight: 400,
-                fontSize: '16px',
-                lineHeight: '24px',
-                letterSpacing: '-0.16px'
-              }}
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
             >
               Your business deserves its own phone line.
             </p>
 
-            {/* Social Icons */}
             <div className="flex items-center gap-4">
-              <a href="#" className="text-white/70 hover:text-[#FF9C4B] transition-colors">
+              <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
               </a>
-              <a href="#" className="text-white/70 hover:text-[#FF9C4B] transition-colors">
+              <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
                 </svg>
               </a>
-              <a href="#" className="text-white/70 hover:text-[#FF9C4B] transition-colors">
+              <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
                 </svg>
               </a>
-              <a href="#" className="text-white/70 hover:text-[#FF9C4B] transition-colors">
+              <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                 </svg>
               </a>
             </div>
 
-            {/* Copyright */}
-            <p 
+            <p
               className="text-white/50"
-              style={{
-                fontFamily: 'Arial',
-                fontWeight: 400,
-                fontSize: '16px',
-                lineHeight: '24px',
-                letterSpacing: '-0.16px'
-              }}
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
             >
               © 2026 GramVoice Deskphone. All rights reserved.
             </p>
           </div>
 
           {/* Right Side - Quick Links */}
-          <div 
-            className="absolute flex"
-            style={{
-              width: '745px',
-              height: '224px',
-              top: '2px',
-              left: '785px',
-              gap: '139px'
-            }}
-          >
-            {/* Quick Link Column */}
+          <div className="flex w-full flex-col flex-wrap gap-10 sm:flex-row sm:gap-[70px] lg:w-auto lg:gap-[139px]">
             <div className="flex flex-col gap-4">
-              <h3 
+              <h3
                 className="text-white font-semibold"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Quick Link
               </h3>
-              <a 
-                href="#" 
-                className="text-white/70 hover:text-[#FF9C4B] transition-colors"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
-              >
-                Home
-              </a>
-              <a 
-                href="#features" 
-                className="text-white/70 hover:text-[#FF9C4B] transition-colors"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
-              >
-                Features
-              </a>
-              <a 
-                href="#about" 
-                className="text-white/70 hover:text-[#FF9C4B] transition-colors"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
-              >
-                About
-              </a>
-              <a 
-                href="#blogs" 
-                className="text-white/70 hover:text-[#FF9C4B] transition-colors"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
-              >
-                Blog
-              </a>
-              <a 
-                href="#contact" 
-                className="text-white/70 hover:text-[#FF9C4B] transition-colors"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
-              >
-                Contact Us
-              </a>
+              {[
+                { href: "/", label: "Home" },
+                { href: "#features", label: "Features" },
+                { href: "#about", label: "About" },
+                { href: "#blogs", label: "Blog" },
+                { href: "#contact", label: "Contact Us" },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-white/70 transition-colors hover:text-[#FF9C4B]"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+                >
+                  {link.label}
+                </a>
+              ))}
             </div>
 
-            {/* Legal Column */}
             <div className="flex flex-col gap-4">
-              <h3 
+              <h3
                 className="text-white font-semibold"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Legal
               </h3>
-              <a 
-                href="#" 
-                className="text-white/70 hover:text-[#FF9C4B] transition-colors"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
+              <a
+                href="#"
+                className="text-white/70 transition-colors hover:text-[#FF9C4B]"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Terms & Condition
               </a>
-              <a 
-                href="#" 
-                className="text-white/70 hover:text-[#FF9C4B] transition-colors"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
+              <a
+                href="#"
+                className="text-white/70 transition-colors hover:text-[#FF9C4B]"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Privacy Policy
               </a>
             </div>
 
-            {/* Our Office Column */}
             <div className="flex flex-col gap-4">
-              <h3 
+              <h3
                 className="text-white font-semibold"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Our Office
               </h3>
-              <p 
-                className="text-white/70"
-                style={{
-                  fontFamily: 'Arial',
-                  fontWeight: 400,
-                  fontSize: '16px',
-                  lineHeight: '24px',
-                  letterSpacing: '-0.16px'
-                }}
+              <p
+                className="max-w-[260px] text-white/70"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 10b Ikot Abasi street, Uyo, Akwa Ibom State
               </p>
-              <div className="flex flex-col gap-2 mt-2">
-                <h4 
+              <div className="mt-2 flex flex-col gap-2">
+                <h4
                   className="text-white font-semibold"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '16px',
-                    lineHeight: '24px',
-                    letterSpacing: '-0.16px'
-                  }}
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
                 >
                   Our Phone
                 </h4>
-                <a 
+                <a
                   href="tel:+2347234569418"
-                  className="text-white/70 hover:text-[#FF9C4B] transition-colors"
-                  style={{
-                    fontFamily: 'Arial',
-                    fontWeight: 400,
-                    fontSize: '16px',
-                    lineHeight: '24px',
-                    letterSpacing: '-0.16px'
-                  }}
+                  className="text-white/70 transition-colors hover:text-[#FF9C4B]"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
                 >
                   +117 2345 69418
                 </a>
