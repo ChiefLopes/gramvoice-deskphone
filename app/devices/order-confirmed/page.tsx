@@ -1,0 +1,182 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import SiteHeader from "@/components/landing/site-header";
+import { formatNaira, loadFinalOrder, type ConfirmedOrder } from "@/lib/device-order";
+
+export default function OrderConfirmedPage() {
+  const [confirmed, setConfirmed] = useState<ConfirmedOrder | null | undefined>(undefined);
+
+  useEffect(() => {
+    setConfirmed(loadFinalOrder());
+  }, []);
+
+  const handleDownloadReceipt = () => {
+    if (!confirmed) return;
+    const lines = [
+      `GramVoice Deskphone — Receipt`,
+      `Order number: ${confirmed.orderNumber}`,
+      `Date: ${new Date(confirmed.createdAt).toLocaleString()}`,
+      ``,
+      `Billed to: ${confirmed.customer.companyName}`,
+      confirmed.customer.contactName,
+      confirmed.customer.email,
+      confirmed.customer.phone,
+      `Delivery: ${confirmed.customer.deliveryAddress}`,
+      ``,
+      ...confirmed.summary.lines.map((l) => `${l.label} — ${formatNaira(l.amount)}`),
+      ``,
+      `Total paid today: ${formatNaira(confirmed.summary.oneTimeTotal)}`,
+      confirmed.summary.monthlyTotal > 0 ? `Recurring monthly: ${formatNaira(confirmed.summary.monthlyTotal)}` : "",
+    ].filter(Boolean);
+
+    const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${confirmed.orderNumber}-receipt.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <main className="min-h-screen overflow-x-clip bg-black font-sans">
+      <SiteHeader />
+
+      <section className="px-5 pb-24 pt-32 sm:px-8 lg:pt-[220px]">
+        {confirmed === undefined ? null : confirmed === null ? (
+          <div className="mx-auto flex w-full max-w-[600px] flex-col items-center gap-6 text-center">
+            <h1 className="text-white" style={{ fontFamily: "Arial", fontSize: "clamp(28px, 4vw, 40px)", letterSpacing: "-1px" }}>
+              No recent order found
+            </h1>
+            <p className="text-white/70" style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "1.5" }}>
+              We couldn't find an order to show. If you just completed checkout, try refreshing — otherwise head
+              back to the device lineup to start a new order.
+            </p>
+            <Link
+              href="/devices"
+              className="flex h-[52px] items-center justify-center rounded-[7px] bg-[#FF9C4B] px-8 font-semibold text-white transition-colors hover:bg-white hover:text-black"
+              style={{ fontFamily: "Arial", fontSize: "16px" }}
+            >
+              Browse devices
+            </Link>
+          </div>
+        ) : (
+          <div className="mx-auto flex w-full max-w-[812px] flex-col items-center gap-9">
+            <div className="relative h-[180px] w-[320px] sm:h-[220px] sm:w-[390px] lg:h-[298px] lg:w-[530px]">
+              <Image src="/order-confirmed-astronaut.png" alt="" fill className="object-contain" priority />
+            </div>
+
+            <div className="flex flex-col items-center gap-2 text-center">
+              <h1
+                className="font-bold text-white"
+                style={{ fontFamily: "Arial", fontSize: "clamp(28px, 5vw, 40px)", letterSpacing: "-1px" }}
+              >
+                Your deskphones are on the way.
+              </h1>
+              <p className="max-w-[601px] text-white/70" style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "1.5" }}>
+                Thanks{confirmed.customer.contactName ? `, ${confirmed.customer.contactName}` : ""}. We've emailed
+                a receipt{confirmed.customer.email ? ` to ${confirmed.customer.email}` : ""}. Your order will be
+                delivered to {confirmed.customer.deliveryAddress}.
+              </p>
+            </div>
+
+            {/* Order card */}
+            <div className="flex w-full flex-col gap-5 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:p-9">
+              <div className="flex items-center justify-between" style={{ fontFamily: "Arial" }}>
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-white/70" style={{ fontSize: "16px" }}>
+                    Order number
+                  </span>
+                  <span className="text-white" style={{ fontSize: "clamp(18px, 2.5vw, 24px)" }}>
+                    {confirmed.orderNumber}
+                  </span>
+                </div>
+                <div className="flex flex-col items-end gap-1.5">
+                  <span className="text-white/70" style={{ fontSize: "16px" }}>
+                    Status
+                  </span>
+                  <span className="text-[#FF9C4B]" style={{ fontSize: "18px" }}>
+                    Confirmed
+                  </span>
+                </div>
+              </div>
+
+              <div className="h-px w-full bg-white/10" />
+
+              <div className="flex flex-col gap-2.5" style={{ fontFamily: "Arial", fontSize: "15px", letterSpacing: "-0.28px" }}>
+                {confirmed.summary.lines.map((line) => (
+                  <div key={line.label} className="flex items-center justify-between gap-4">
+                    <span className="text-white/60">{line.label}</span>
+                    <span className="shrink-0 text-white/90">{formatNaira(line.amount)}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="h-px w-full bg-white/10" />
+
+              <div className="flex items-center justify-between text-white" style={{ fontFamily: "Arial", fontSize: "18px" }}>
+                <span>Total paid today</span>
+                <span>{formatNaira(confirmed.summary.oneTimeTotal)}</span>
+              </div>
+
+              {confirmed.summary.monthlyTotal > 0 && (
+                <div
+                  className="flex items-center justify-between rounded-[6px] bg-[#161719] px-5 py-4"
+                  style={{ fontFamily: "Arial", fontSize: "18px" }}
+                >
+                  <span className="text-white">Recurring monthly</span>
+                  <span className="font-bold text-[#FF9C4B]">{formatNaira(confirmed.summary.monthlyTotal)}</span>
+                </div>
+              )}
+            </div>
+
+            {/* Info cards */}
+            <div className="flex w-full flex-col gap-6 sm:flex-row">
+              <div className="flex w-full flex-col gap-2 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6">
+                <h3 className="text-white" style={{ fontFamily: "Arial", fontSize: "22px", letterSpacing: "-1px" }}>
+                  What happens next
+                </h3>
+                <p className="text-white/70" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.6" }}>
+                  Your devices ship within 1–2 business days. You'll receive tracking by email once dispatched.
+                </p>
+              </div>
+              <div className="flex w-full flex-col gap-2 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6">
+                <h3 className="text-white" style={{ fontFamily: "Arial", fontSize: "22px", letterSpacing: "-1px" }}>
+                  Need help?
+                </h3>
+                <p className="text-white/70" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.6" }}>
+                  Our support team is available 24/7. Reply to your confirmation email or visit the support
+                  center.
+                </p>
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-10">
+              <button
+                type="button"
+                onClick={handleDownloadReceipt}
+                className="flex h-[58px] w-full items-center justify-center rounded-[7px] bg-white font-semibold text-[#0D0D10] transition-colors hover:bg-white/90 sm:w-[233px]"
+                style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.54px" }}
+              >
+                Download Receipt
+              </button>
+              <Link
+                href="/"
+                className="group flex h-[58px] w-full items-center justify-center gap-2 rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-white hover:text-black sm:w-[233px]"
+                style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.54px" }}
+              >
+                Back to home
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}

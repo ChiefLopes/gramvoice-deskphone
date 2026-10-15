@@ -1,12 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input, Label } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth-context";
-import { Logo } from "@/components/branding/logo";
+import AuthLayout from "@/components/auth/auth-layout";
+import {
+  AuthError,
+  AuthField,
+  AuthHeading,
+  AuthInput,
+  AuthPasswordInput,
+  AuthSubmit,
+} from "@/components/auth/auth-fields";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,7 +22,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
     setBusy(true);
@@ -31,63 +37,62 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-neutral-950 px-4">
-      <div className="w-full max-w-md animate-fade-in-up">
-        <div className="mb-8 text-center">
-          <Link href="/" className="mb-6 inline-flex">
-            <Logo className="h-8" priority />
-          </Link>
-          <h1 className="text-2xl font-bold text-neutral-50">Welcome back</h1>
-          <p className="mt-1 text-sm text-neutral-400">
-            Log in to manage your phone line
-          </p>
+    <AuthLayout panelImage="/auth-login.png">
+      <form onSubmit={onSubmit} className="flex w-full flex-col gap-[30px]">
+        <div className="flex flex-col gap-5">
+          <AuthHeading>Back again? Let&rsquo;s get to work</AuthHeading>
+
+          <div className="flex flex-col gap-[25px]">
+            <AuthField label="Email *" htmlFor="email">
+              <AuthInput
+                id="email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="johndoe@gmail.com"
+              />
+            </AuthField>
+
+            <AuthField
+              label="Password *"
+              htmlFor="password"
+              trailing={
+                <Link
+                  href="/forgot-password"
+                  className="text-[#FF9C4B] transition-opacity hover:opacity-80"
+                  style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px" }}
+                >
+                  Forgot Password?
+                </Link>
+              }
+            >
+              <AuthPasswordInput
+                id="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Min. 8 characters"
+              />
+            </AuthField>
+          </div>
         </div>
 
-        <form
-          className="rounded-2xl border border-neutral-800 bg-neutral-900/50 p-6 shadow-card backdrop-blur-sm"
-          onSubmit={onSubmit}
-        >
-          <div className="mb-4">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@company.com"
-            />
-          </div>
-          <div className="mb-6">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-            />
-          </div>
+        {error && <AuthError>{error}</AuthError>}
 
-          {error && (
-            <p className="mb-4 rounded-lg bg-red-950/50 border border-red-900/50 px-3 py-2 text-sm text-red-400">
-              {error}
-            </p>
-          )}
+        <div className="flex flex-col items-center gap-5">
+          <AuthSubmit busy={busy}>{busy ? "Logging in…" : "Login"}</AuthSubmit>
 
-          <Button type="submit" size="lg" className="w-full" disabled={busy}>
-            {busy ? "Logging in…" : "Log in"}
-          </Button>
-
-          <p className="mt-4 text-center text-sm text-neutral-400">
-            New here?{" "}
-            <Link href="/register" className="font-medium text-brand hover:underline">
-              Create an account
+          <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
+            <span className="text-white/70">New here? </span>
+            <Link href="/register" className="text-white hover:underline">
+              Create an Account
             </Link>
           </p>
-        </form>
-      </div>
-    </main>
+        </div>
+      </form>
+    </AuthLayout>
   );
 }

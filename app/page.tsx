@@ -1,14 +1,19 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
+import FAQSection from "@/components/faq-section";
+import SiteHeader from "@/components/landing/site-header";
+import CTASection from "@/components/landing/cta-section";
+import { blogPosts } from "@/lib/blog-posts";
 import {
   Phone,
   CreditCard,
   Settings,
-  BarChart3,
-  ArrowRight,
-  CheckCircle2,
-  Zap,
+  Calendar,
+  MapPin,
 } from "lucide-react";
 
 const steps = [
@@ -29,21 +34,26 @@ const steps = [
   },
 ];
 
-const features = [
+const walkthrough = [
   {
-    icon: BarChart3,
-    title: "Call Logs",
-    body: "Track all incoming, outgoing, and missed calls with full details.",
+    step: "Step 1",
+    title: "Choose your number",
+    body: "Browse available Nigerian DID numbers and pick one that fits your business.",
   },
   {
-    icon: Phone,
-    title: "Connection Status",
-    body: "Real-time dashboard shows your phone registration status.",
+    step: "Step 2",
+    title: "Complete payment",
+    body: "Simple checkout — your SIP account is created instantly after payment.",
   },
   {
-    icon: Zap,
-    title: "Instant Activation",
-    body: "No waiting. Start receiving calls as soon as you connect.",
+    step: "Step 3",
+    title: "Configure & connect",
+    body: "Get your SIP credentials and setup instructions. Works with any deskphone or softphone app.",
+  },
+  {
+    step: "Step 4",
+    title: "Start making calls",
+    body: "Connect your device and start making and receiving business calls with your new number.",
   },
 ];
 
@@ -55,249 +65,616 @@ const perks = [
 ];
 
 export default function LandingPage() {
+  const router = useRouter();
+  const [address, setAddress] = useState("");
+
+  const handleAvailabilitySubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const params = address.trim() ? `?address=${encodeURIComponent(address.trim())}` : "";
+    router.push(`/register${params}`);
+  };
+
   return (
-    <main className="min-h-screen overflow-x-clip bg-neutral-950 font-sans">
+    <main className="min-h-screen overflow-x-clip bg-black font-sans">
       {/* Nav */}
-      <header className="sticky top-0 z-50 border-b border-neutral-800/50 bg-neutral-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2">
-            <Image
-              src="/logo.png"
-              alt="GramVoice"
-              width={140}
-              height={24}
-              className="h-7 w-auto brightness-110"
-              priority
-            />
-          </Link>
-          <nav className="hidden items-center gap-8 text-sm font-medium text-neutral-400 md:flex">
-            <a href="#how" className="transition-colors hover:text-brand">
-              How it works
-            </a>
-            <a href="#features" className="transition-colors hover:text-brand">
-              Features
-            </a>
-          </nav>
-          <div className="flex items-center gap-3">
-            <Link href="/login">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-neutral-300 hover:bg-neutral-800/50 hover:text-brand"
-              >
-                Log in
-              </Button>
-            </Link>
-            <Link href="/register">
-              <Button size="sm" className="bg-brand hover:bg-brand/90 text-neutral-950 font-semibold">
-                Get started
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
-      <section className="relative">
-        {/* Brand glow */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 right-[-10%] h-[560px] w-[560px] rounded-full bg-brand/20 blur-[120px]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-[-15%] top-40 h-[420px] w-[420px] rounded-full bg-brand/15 blur-[100px]"
-        />
+      <section className="relative flex h-[100svh] min-h-[640px] w-full items-center pt-28 lg:pt-0">
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <Image src="/heroimg.png" alt="Hero Background" fill priority className="object-cover" />
+        </div>
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 pb-24 pt-20 lg:grid-cols-2 lg:pt-32">
-          <div className="text-center lg:text-left">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft border border-brand/20 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-brand">
-              <Zap className="h-3.5 w-3.5" /> INSTANT ACTIVATION
-            </span>
-            <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-neutral-50 sm:text-5xl xl:text-6xl">
-              Your business phone line,{" "}
-              <span className="bg-gradient-to-r from-brand via-brand/90 to-brand/70 bg-clip-text text-transparent">
-                ready in minutes
+        {/* Content */}
+        <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-6">
+          <div className="mx-auto max-w-[800px] text-center lg:mt-[260px]">
+            {/* Badge */}
+            <div className="mb-6 flex justify-center">
+              <span
+                className="inline-flex items-center text-white font-semibold"
+                style={{
+                  gap: "10px",
+                  borderRadius: "20px",
+                  padding: "10px 16px",
+                  backgroundColor: "#FFFFFF1A",
+                  backdropFilter: "blur(10px)",
+                  WebkitBackdropFilter: "blur(10px)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  fontFamily: "Arial",
+                  fontSize: "clamp(12px, 2.5vw, 14px)",
+                }}
+              >
+                <span
+                  className="bg-[#FF9C4B]"
+                  style={{ width: "7px", height: "7px", borderRadius: "20px", flexShrink: 0 }}
+                />
+                <span className="text-center">Instant Activations in Within Minutes.</span>
               </span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-neutral-400 lg:mx-0">
-              Buy a Nigerian number, get instant SIP credentials, and start taking calls. 
-              Use any deskphone or softphone app. Simple dashboard for call logs and status.
-            </p>
-            <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <Link href="/register" className="w-full sm:w-auto">
-                <Button size="lg" className="w-full bg-brand hover:bg-brand/90 text-neutral-950 font-semibold shadow-glow-sm sm:w-auto">
-                  Get your number
-                  <ArrowRight className="ml-1 h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/login" className="w-full sm:w-auto">
-                <Button variant="outline" size="lg" className="w-full border-neutral-700 bg-transparent text-neutral-300 hover:bg-neutral-800/50 hover:text-brand sm:w-auto">
-                  Log in
-                </Button>
-              </Link>
             </div>
-            <ul className="mt-8 grid grid-cols-1 gap-x-6 gap-y-2.5 text-sm text-neutral-400 sm:grid-cols-2">
-              {perks.map((p) => (
-                <li key={p} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-brand" />
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          {/* Hero visual */}
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div
-              aria-hidden
-              className="absolute inset-x-8 bottom-0 top-10 rounded-[3rem] bg-brand/20 blur-3xl"
-            />
-            <Image
-              src="/ipphone_lg.png"
-              alt="GramVoice Deskphone"
-              width={999}
-              height={1024}
-              priority
-              className="relative mx-auto w-full max-w-sm drop-shadow-2xl lg:max-w-md opacity-90"
-            />
-            {/* Floating status card */}
-            <div className="absolute -bottom-2 left-0 hidden rounded-2xl border border-neutral-800 bg-neutral-900/95 px-4 py-3 shadow-card backdrop-blur sm:block">
-              <p className="text-xs text-neutral-500">Connection Status</p>
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-neutral-100">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-                SIP Registered
-              </p>
-            </div>
+            {/* Main Heading */}
+            <h1
+              className="mx-auto mb-6 text-white"
+              style={{
+                fontFamily: "Arial",
+                fontWeight: 700,
+                fontSize: "clamp(32px, 7vw, 72px)",
+                lineHeight: "1.1",
+                letterSpacing: "-0.03em",
+                textAlign: "center",
+                maxWidth: "750px",
+              }}
+            >
+              Your Business phone line, ready in minutes
+            </h1>
+
+            {/* Paragraph */}
+            <p
+              className="mx-auto mb-8 text-white/80"
+              style={{
+                fontFamily: "Arial",
+                fontWeight: 400,
+                fontSize: "clamp(15px, 2.2vw, 18px)",
+                lineHeight: "1.5",
+                letterSpacing: "-0.16px",
+                textAlign: "center",
+                maxWidth: "720px",
+              }}
+            >
+              Buy a Nigerian number, get instant SIP credentials, and start taking calls. Use any deskphone or
+              softphone app. Simple dashboard for call logs and status.
+            </p>
+
+            {/* Availability search */}
+            <form
+              onSubmit={handleAvailabilitySubmit}
+              className="mx-auto flex w-full max-w-[690px] flex-col items-stretch gap-3 rounded-2xl border-[0.5px] border-white/10 bg-[#0D0D10] p-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-[20px] sm:p-0"
+              style={{ minHeight: "72px" }}
+            >
+              <div className="flex flex-1 items-center gap-2 px-4 py-2 sm:py-0">
+                <MapPin className="h-5 w-5 shrink-0 text-white/50" />
+                <input
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Enter Business delivery address"
+                  className="w-full bg-transparent text-white placeholder-white/50 outline-none"
+                  style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.16px" }}
+                />
+              </div>
+              <button
+                type="submit"
+                className="flex shrink-0 items-center justify-center rounded-[10px] bg-[#FF9C4B] font-normal text-white transition-colors hover:bg-white hover:text-black sm:mr-[10px]"
+                style={{
+                  width: "131px",
+                  height: "48px",
+                  fontFamily: "Arial",
+                  fontSize: "16px",
+                  lineHeight: "28px",
+                  letterSpacing: "-0.54px",
+                }}
+              >
+                Get Availability
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Business Tagline Section */}
+      <section className="bg-black px-5 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto flex w-full max-w-[960px] flex-col items-center gap-5">
+          {/* Main Text */}
+          <h2
+            className="w-full text-center text-white"
+            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "18px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+          >
+            Business calling, made simple
+          </h2>
+
+          {/* Check Items */}
+          <div className="flex w-full flex-wrap items-center justify-center gap-x-[17px] gap-y-3">
+            {perks.map((perk) => (
+              <div key={perk} className="flex items-center gap-2">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+                  <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="4 4" strokeDashoffset="14" />
+                  <circle cx="10" cy="10" r="9" stroke="#A8A8A8" strokeWidth="1.5" strokeDasharray="14 14" />
+                  <path d="M6 10L9 13L14 8" stroke="#A8A8A8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "15px", lineHeight: "24px", letterSpacing: "-0.16px", color: "#A8A8A8" }}
+                >
+                  {perk}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* How it works */}
-      <section id="how" className="bg-neutral-900/30 py-24 border-y border-neutral-800/50">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-              How it works
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl">
-              Three simple steps to your business line
+      <section id="how" className="bg-black py-16 lg:py-24">
+        <div className="mx-auto w-full max-w-[1728px] px-5 sm:px-8 lg:px-[100px]">
+          {/* Header Section */}
+          <div className="mx-auto mb-10 flex w-full max-w-[706px] flex-col items-center gap-4 lg:mb-14">
+            <h2
+              className="text-center text-white"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
+            >
+              Everything you need for seamless business calls
             </h2>
+            <p
+              className="text-center text-white"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+            >
+              GramVoice Deskphone makes business communication simple with reliable internet calling,
+              crystal-clear conversations, and the tools you need to stay connected with your customers and team.
+            </p>
           </div>
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <div
-                key={s.title}
-                className="group relative rounded-3xl border border-neutral-800 bg-neutral-900/50 p-8 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-glow-sm backdrop-blur-sm"
-              >
-                <span className="absolute right-6 top-6 text-5xl font-bold text-neutral-800 transition-colors group-hover:text-neutral-700">
-                  {i + 1}
+
+          {/* Main Card with Image */}
+          <div
+            className="mx-auto flex w-full max-w-[1528px] flex-col overflow-hidden rounded-[24px] bg-[#0D0D10] lg:flex-row lg:items-end"
+            style={{ minHeight: "559px" }}
+          >
+            {/* Text Content */}
+            <div className="order-2 flex w-full flex-col gap-6 px-6 py-10 sm:px-10 lg:order-1 lg:w-[416px] lg:gap-[30px] lg:py-0 lg:pb-[70px] lg:pl-[70px] lg:pt-[120px]">
+              <div>
+                <span
+                  className="inline-flex items-center justify-center rounded-[100px] bg-[#FF9C4B] px-[14px] py-1 font-semibold text-white"
+                  style={{ fontFamily: "Arial", fontSize: "12px" }}
+                >
+                  Overview of Interface
                 </span>
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-brand/80 text-neutral-950 shadow-glow-sm">
-                  <s.icon className="h-6 w-6" />
+              </div>
+              <h3
+                className="text-white"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(26px, 3.5vw, 48px)", lineHeight: "1.1", letterSpacing: "-1px" }}
+              >
+                Your entire communication overview.
+              </h3>
+              <p
+                className="text-white/80"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+              >
+                Get a clear view of your calls, contacts, and communication activity—all in one place. Track your
+                progress and manage your business communications effortlessly from your dashboard.
+              </p>
+            </div>
+
+            {/* Image */}
+            <div
+              className="relative order-1 mx-auto mt-10 aspect-[724/570] w-[calc(100%-48px)] overflow-hidden rounded-[18.77px] border-[6px] border-white/5 sm:w-[calc(100%-80px)] lg:order-2 lg:mx-0 lg:mb-[47px] lg:mr-[50px] lg:mt-[47px] lg:w-[724px] lg:border-[10px]"
+            >
+              <Image src="/overview.png" alt="Dashboard Overview" fill className="object-cover" />
+            </div>
+          </div>
+
+          {/* Smaller Cards Row */}
+          <div className="mx-auto mt-6 grid w-full max-w-[1528px] grid-cols-1 gap-3 sm:grid-cols-3 lg:mt-[56px] lg:gap-[10px]">
+            {steps.map((s) => (
+              <div key={s.title} className="rounded-2xl bg-[#0D0D10] p-7 lg:p-[30px]">
+                <div className="flex flex-col gap-4 lg:gap-[18px]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF9C4B] to-[#FF9C4B]/80 text-neutral-950 shadow-glow-sm">
+                    <s.icon className="h-6 w-6" />
+                  </div>
+                  <div className="flex flex-col gap-3 lg:gap-4">
+                    <h3
+                      className="text-white"
+                      style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "22px", lineHeight: "1.4", letterSpacing: "-0.16px" }}
+                    >
+                      {s.title}
+                    </h3>
+                    <p
+                      className="text-white/70"
+                      style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "1.4", letterSpacing: "-0.16px" }}
+                    >
+                      {s.body}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-lg font-semibold text-neutral-100">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-neutral-400">{s.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section id="features" className="py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-              Features
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-neutral-50 sm:text-4xl">
-              Everything you need in one dashboard
+      {/* Steps Section */}
+      <section className="bg-black py-16 lg:py-24">
+        <div className="mx-auto w-full max-w-[1728px] px-5 sm:px-8 lg:px-[164px]">
+          {/* Header */}
+          <div className="mx-auto mb-10 flex w-full max-w-[520px] flex-col items-center gap-3 lg:mb-[50px]">
+            <h2
+              className="mx-auto text-center text-white"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
+            >
+              Your Business Number Is Just 4 Steps Away
             </h2>
-            <p className="mt-4 text-neutral-400">
-              Monitor your connection and track every call from a clean interface.
+            <p
+              className="mx-auto max-w-[458px] text-center text-white/80"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+            >
+              From choosing your Nigerian business number to making your first call, get your SIP account up and
+              running in minutes.
             </p>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
-              <div
-                key={f.title}
-                className="rounded-3xl border border-neutral-800 bg-neutral-900/50 p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-glow-sm backdrop-blur-sm"
-              >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft border border-brand/20 text-brand">
-                  <f.icon className="h-5 w-5" />
+
+          {/* Steps */}
+          <div className="mx-auto flex w-full max-w-[1400px] flex-col divide-y divide-white/10 lg:flex-row lg:items-end lg:divide-y-0">
+            {walkthrough.map((item, i) => (
+              <div key={item.step} className="flex w-full lg:contents">
+                <div
+                  className={`flex w-full flex-col gap-3 py-6 lg:w-[332px] lg:gap-0 lg:py-0 ${
+                    i === 0 ? "lg:mb-0" : i === 1 ? "lg:mb-[46px]" : i === 2 ? "lg:mb-[112px]" : "lg:mb-[168px]"
+                  }`}
+                >
+                  <div className="flex justify-start lg:mb-4 lg:justify-end">
+                    <span
+                      className="inline-block rounded-lg bg-[#0D0D10] px-4 py-2 font-semibold text-white"
+                      style={{ fontFamily: "Arial", fontSize: "13px" }}
+                    >
+                      {item.step}
+                    </span>
+                  </div>
+                  <h3
+                    className="mb-1 text-white lg:mb-2"
+                    style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "24px", lineHeight: "1.2", letterSpacing: "0px" }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className="text-white/70"
+                    style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "15px", lineHeight: "1.5", letterSpacing: "0px" }}
+                  >
+                    {item.body}
+                  </p>
                 </div>
-                <h3 className="font-semibold text-neutral-100">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">
-                  {f.body}
-                </p>
+                {i < walkthrough.length - 1 && (
+                  <div
+                    className="mx-6 hidden shrink-0 lg:block"
+                    style={{
+                      width: "2px",
+                      background: "linear-gradient(180deg, #67676A 0%, rgba(255, 145, 15, 0.5) 100%)",
+                      height: i === 0 ? "190px" : i === 1 ? "190px" : "190px",
+                      marginBottom: i === 0 ? "0" : i === 1 ? "46px" : "112px",
+                    }}
+                  />
+                )}
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-6 py-24">
-        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand via-brand/95 to-brand/90 px-8 py-16 text-center shadow-glow sm:px-16">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-black/10 blur-3xl"
-          />
-          <h2 className="relative text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl">
-            Ready for your business phone line?
+      {/* Testimonials Section */}
+      <section className="bg-black py-16 lg:py-24">
+        <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-10 px-5 sm:px-8 lg:gap-[74px] lg:px-[100px]">
+          {/* Main Heading */}
+          <h2
+            className="mx-auto max-w-[1528px] text-center text-white"
+            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
+          >
+            Supported by many
+            <br />
+            businesses in Nigeria
           </h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-lg text-neutral-950/80">
-            Get your Nigerian number and SIP credentials in minutes. No hardware required.
-          </p>
-          <div className="relative mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/register" className="w-full sm:w-auto">
-              <Button
-                size="lg"
-                className="w-full bg-neutral-950 text-neutral-50 hover:bg-neutral-900 sm:w-auto"
+
+          {/* Content Layout */}
+          <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-6 lg:flex-row lg:gap-[30px]">
+            {/* Left Side - Review and Stats */}
+            <div className="flex w-full flex-col gap-6 lg:w-[803px] lg:gap-[30px]">
+              {/* Review Card */}
+              <div
+                className="relative flex flex-col gap-10 rounded-[24px] bg-[#0D0D10] px-6 py-10 sm:px-10 lg:min-h-[442px] lg:justify-center"
+                style={{ boxShadow: "0px 24px 24px 0px #0000004D", backdropFilter: "blur(14px)" }}
               >
-                Create your account
-                <ArrowRight className="ml-1 h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="/login" className="w-full sm:w-auto">
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full border-neutral-950/30 bg-transparent text-neutral-950 hover:bg-neutral-950/10 sm:w-auto"
-              >
-                Log in
-              </Button>
-            </Link>
+                <p
+                  className="text-white"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(18px, 2.2vw, 24px)", lineHeight: "1.5", letterSpacing: "-0.16px" }}
+                >
+                  “Since we started using the deskphone, staying connected with our customers has become much
+                  easier. The setup was straightforward, call quality has been reliable, and it has helped us
+                  handle our business communications more professionally.”
+                </p>
+
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <h4
+                      className="text-white"
+                      style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "22px", lineHeight: "1.4", letterSpacing: "-0.16px" }}
+                    >
+                      Emekar Okafor
+                    </h4>
+                    <p
+                      className="text-white/70"
+                      style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "14px", lineHeight: "18px", letterSpacing: "-0.28px" }}
+                    >
+                      CEO, Crestline Ventures · Uyo, Akwa Ibom
+                    </p>
+                  </div>
+                  <span className="text-sm font-semibold text-white/50">CRESTLIN</span>
+                </div>
+              </div>
+
+              {/* Stats Cards Row */}
+              <div className="flex w-full flex-col gap-4 sm:flex-row lg:gap-[30px]">
+                {[
+                  { badge: "Businesses served", stat: "500+", caption: "Active business accounts" },
+                  { badge: "Uptime guarantee", stat: "99.9%", caption: "Reliable service availability" },
+                ].map((card) => (
+                  <div
+                    key={card.badge}
+                    className="relative flex w-full flex-col items-center gap-4 rounded-[24px] bg-[#0D0D10] px-6 py-8 lg:min-h-[216px]"
+                  >
+                    <span
+                      className="inline-flex items-center justify-center rounded-[100px] bg-[#FAF6F3] px-[14px] py-[6px] font-semibold text-black"
+                      style={{ fontFamily: "Arial", fontSize: "12px" }}
+                    >
+                      {card.badge}
+                    </span>
+                    <div className="text-center">
+                      <h3
+                        className="text-white"
+                        style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "44px", lineHeight: "1.15", letterSpacing: "-0.03em" }}
+                      >
+                        {card.stat}
+                      </h3>
+                      <p
+                        className="text-white/70"
+                        style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "14px", lineHeight: "24px", letterSpacing: "-0.28px" }}
+                      >
+                        {card.caption}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Side - Image */}
+            <div className="relative aspect-[695/688] w-full overflow-hidden rounded-[24px] border-[0.5px] border-white/10 lg:w-[695px]">
+              <Image src="/fly.png" alt="Communication" fill className="object-cover" />
+            </div>
           </div>
         </div>
       </section>
+
+      {/* Pricing CTA Section */}
+      <section className="bg-black py-16 lg:py-24">
+        <div className="mx-auto w-full max-w-[1728px] px-5 sm:px-8 lg:px-[100px]">
+          <div className="mx-auto flex w-full max-w-[1528px] flex-col items-center gap-10 overflow-hidden rounded-[24px] bg-[#0D0D10] px-6 py-12 sm:px-10 lg:gap-0 lg:py-[100px]">
+            {/* Text Content */}
+            <div className="mx-auto flex w-full max-w-[690px] flex-col items-center gap-5">
+              <h2
+                className="text-center text-white"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: "1.2", letterSpacing: "-0.03em" }}
+              >
+                Get a Business deskphone for as low as <span className="text-[#FF9C4B]">₦25,000.00</span>/month
+              </h2>
+            </div>
+
+            {/* Overview Image */}
+            <div className="relative mt-10 aspect-[1269/570] w-full max-w-[1269px] overflow-hidden rounded-[18.77px] border-[6px] border-[#16171966] lg:mt-[76px] lg:border-[10px]">
+              <Image src="/overview.png" alt="Dashboard Overview" fill className="object-cover" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <FAQSection />
+
+      {/* Blog Section */}
+      <section className="bg-black py-16 lg:py-24" id="blogs">
+        <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-8 px-5 sm:px-8 lg:gap-[50px] lg:px-[99px]">
+          {/* Header with Title and Button */}
+          <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-[630px]">
+              <h2
+                className="text-white"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
+              >
+                Recent blog updates
+              </h2>
+              <p
+                className="mt-3 text-white/70"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+              >
+                Discover how GramVoice Deskphone helps businesses simplify communication, manage customer calls,
+                and create a more professional calling experience.
+              </p>
+            </div>
+
+            <Link href="/blogs" className="w-full sm:w-auto">
+              <button
+                className="h-[58px] w-full rounded-[100px] bg-white font-semibold text-black transition-all hover:bg-[#FF9C4B] hover:text-white sm:w-[226px]"
+                style={{ fontFamily: "Arial", fontSize: "16px" }}
+              >
+                See All Blogs
+              </button>
+            </Link>
+          </div>
+
+          {/* Blog Posts Grid */}
+          <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[51px]">
+            {blogPosts.slice(0, 3).map((post) => (
+              <Link key={post.slug} href={`/blogs/${post.slug}`} className="group flex flex-col gap-4">
+                <div className="relative aspect-[449/314] w-full overflow-hidden rounded-xl">
+                  <Image
+                    src={post.image}
+                    alt=""
+                    fill
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 449px"
+                  />
+                </div>
+                <div
+                  className="inline-flex w-fit items-center gap-1 rounded-[100px] bg-[#0C0C0F] px-4 py-2"
+                >
+                  <Calendar className="h-3 w-3 text-white/70" />
+                  <span className="text-sm text-white/70" style={{ fontFamily: "Arial", fontSize: "12px" }}>
+                    {post.date}
+                  </span>
+                </div>
+                <h3
+                  className="text-white transition-colors group-hover:text-[#FF9C4B]"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "20px", lineHeight: "1.5", letterSpacing: "-0.4px" }}
+                >
+                  {post.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTASection />
 
       {/* Footer */}
-      <footer className="border-t border-neutral-800/50 bg-neutral-950 py-12">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
-          <Image
-            src="/logo.png"
-            alt="GramVoice"
-            width={120}
-            height={21}
-            className="h-6 w-auto brightness-110 opacity-90"
-          />
-          <p className="text-sm text-neutral-500">
-            © {new Date().getFullYear()} GramVoice Deskphone. All rights
-            reserved.
-          </p>
-          <div className="flex gap-6 text-sm text-neutral-500">
-            <a href="#how" className="transition-colors hover:text-brand">
-              How it works
-            </a>
-            <a href="#features" className="transition-colors hover:text-brand">
-              Features
-            </a>
+      <footer className="border-t border-neutral-800/50 bg-black py-16">
+        <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-12 px-5 sm:px-8 lg:flex-row lg:justify-between lg:gap-8 lg:px-0">
+          {/* Left Side - Contact Info */}
+          <div className="flex w-full max-w-[314px] flex-col gap-5">
+            <Image src="/nav-logo.png" alt="Gramvoice" width={118} height={34} className="h-[34px] w-auto object-contain" />
+
+            <p
+              className="text-white/70"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+            >
+              Your business deserves its own phone line.
+            </p>
+
+            <div className="flex items-center gap-4">
+              <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z" />
+                </svg>
+              </a>
+              <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                </svg>
+              </a>
+              <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
+            </div>
+
+            <p
+              className="text-white/50"
+              style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+            >
+              © 2026 GramVoice Deskphone. All rights reserved.
+            </p>
+          </div>
+
+          {/* Right Side - Quick Links */}
+          <div className="flex w-full flex-col flex-wrap gap-10 sm:flex-row sm:gap-[70px] lg:w-auto lg:gap-[139px]">
+            <div className="flex flex-col gap-4">
+              <h3
+                className="text-white font-semibold"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+              >
+                Quick Link
+              </h3>
+              {[
+                { href: "/", label: "Home" },
+                { href: "#features", label: "Features" },
+                { href: "/about", label: "About" },
+                { href: "#blogs", label: "Blog" },
+                { href: "/contact", label: "Contact Us" },
+              ].map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="text-white/70 transition-colors hover:text-[#FF9C4B]"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <h3
+                className="text-white font-semibold"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+              >
+                Legal
+              </h3>
+              <a
+                href="#"
+                className="text-white/70 transition-colors hover:text-[#FF9C4B]"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+              >
+                Terms & Condition
+              </a>
+              <a
+                href="#"
+                className="text-white/70 transition-colors hover:text-[#FF9C4B]"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+              >
+                Privacy Policy
+              </a>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <h3
+                className="text-white font-semibold"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+              >
+                Our Office
+              </h3>
+              <p
+                className="max-w-[260px] text-white/70"
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+              >
+                10b Ikot Abasi street, Uyo, Akwa Ibom State
+              </p>
+              <div className="mt-2 flex flex-col gap-2">
+                <h4
+                  className="text-white font-semibold"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+                >
+                  Our Phone
+                </h4>
+                <a
+                  href="tel:+2347234569418"
+                  className="text-white/70 transition-colors hover:text-[#FF9C4B]"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+                >
+                  +117 2345 69418
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </footer>

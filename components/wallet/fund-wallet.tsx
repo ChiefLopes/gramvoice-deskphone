@@ -16,11 +16,11 @@ import type { Wallet } from "@/lib/types";
 const smallPresets = [2000, 5000, 10000];
 
 /**
- * Top-up dialog. One flow: enter an amount, get redirected to Paystack's
- * hosted checkout, which offers card, bank transfer, USSD etc. itself — so
- * there is no need to duplicate that choice here. Settled by the provider
- * webhook / return-URL verification rather than here — the balance updates
- * when the money actually lands, never optimistically.
+ * Top-up dialog. One flow: enter an amount, get redirected to Etegram's
+ * hosted checkout, which generates a one-time virtual account for a bank
+ * transfer of that exact amount. Settled by the provider webhook /
+ * return-URL verification rather than here — the balance updates when the
+ * money actually lands, never optimistically.
  */
 export function FundWalletDialog({
   wallet,
@@ -132,7 +132,7 @@ export function FundWalletDialog({
           >
             {checkout.isPending ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" /> Redirecting to Paystack…
+                <Loader2 className="h-4 w-4 animate-spin" /> Redirecting…
               </>
             ) : (
               `Pay ${numeric ? formatNGN(numeric) : ""}`.trim()
@@ -140,7 +140,8 @@ export function FundWalletDialog({
           </Button>
 
           <p className="text-center text-xs text-neutral-500">
-            You&apos;ll complete payment securely on Paystack.
+            You&apos;ll get a bank account number to transfer into — funds land
+            in seconds.
           </p>
         </div>
       </div>
