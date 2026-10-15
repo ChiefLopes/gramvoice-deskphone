@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import FAQSection from "@/components/faq-section";
+import SiteHeader from "@/components/landing/site-header";
 import {
   Phone,
   CreditCard,
   Settings,
-  ArrowRight,
   Calendar,
-  Menu,
-  X,
+  MapPin,
 } from "lucide-react";
 
 const steps = [
@@ -77,112 +77,23 @@ const blogPosts = [
   },
 ];
 
-const navLinks = [
-  { href: "#features", label: "Features" },
-  { href: "#how", label: "How it works" },
-  { href: "#about", label: "About" },
-  { href: "#blogs", label: "Blogs" },
-  { href: "#contact", label: "Contact Us" },
-];
-
 export default function LandingPage() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const router = useRouter();
+  const [address, setAddress] = useState("");
+
+  const handleAvailabilitySubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const params = address.trim() ? `?address=${encodeURIComponent(address.trim())}` : "";
+    router.push(`/register${params}`);
+  };
 
   return (
     <main className="min-h-screen overflow-x-clip bg-black font-sans">
       {/* Nav */}
-      <header className="absolute top-0 z-50 w-full">
-        <div className="mx-auto flex max-w-[1732px] items-center justify-between px-5 py-6 sm:px-8 lg:px-[101px] lg:py-[50px]">
-          {/* Logo */}
-          <Link href="/" className="flex shrink-0 items-center">
-            <Image
-              src="/nav-logo.png"
-              alt="Gramvoice"
-              width={220}
-              height={45}
-              className="h-9 w-auto lg:h-[45px] lg:w-[220px]"
-              priority
-            />
-          </Link>
-
-          {/* Center Nav Links */}
-          <nav
-            className="hidden items-center gap-[25px] text-white lg:flex"
-            style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
-          >
-            {navLinks.map((link) => (
-              <a key={link.href} href={link.href} className="transition-colors hover:text-[#FF9C4B]">
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          {/* Right buttons (desktop) */}
-          <div className="hidden items-center gap-[30px] lg:flex">
-            <Link href="/login">
-              <button
-                className="text-white transition-colors hover:text-[#FF9C4B]"
-                style={{ fontFamily: "Arial", fontSize: "16px" }}
-              >
-                Log in
-              </button>
-            </Link>
-            <Link href="/register">
-              <button
-                className="h-[46px] w-[130px] rounded-[100px] bg-white text-black font-semibold transition-all hover:bg-[#FF9C4B] hover:text-white"
-                style={{ fontFamily: "Arial", fontSize: "16px" }}
-              >
-                Get Started
-              </button>
-            </Link>
-          </div>
-
-          {/* Mobile menu toggle */}
-          <button
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMenuOpen((o) => !o)}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-white lg:hidden"
-          >
-            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
-
-        {/* Mobile menu panel */}
-        {menuOpen && (
-          <div className="mx-5 mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-neutral-950/95 p-5 backdrop-blur-xl sm:mx-8 lg:hidden">
-            <nav className="flex flex-col gap-4 py-2" style={{ fontFamily: "Arial", fontSize: "16px" }}>
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-white/90 transition-colors hover:text-[#FF9C4B]"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-            <div className="mt-2 flex flex-col gap-3 border-t border-white/10 pt-4">
-              <Link href="/login" onClick={() => setMenuOpen(false)}>
-                <button className="w-full rounded-full border border-white/20 py-3 text-white" style={{ fontFamily: "Arial", fontSize: "16px" }}>
-                  Log in
-                </button>
-              </Link>
-              <Link href="/register" onClick={() => setMenuOpen(false)}>
-                <button
-                  className="w-full rounded-full bg-[#FF9C4B] py-3 font-semibold text-white"
-                  style={{ fontFamily: "Arial", fontSize: "16px" }}
-                >
-                  Get Started
-                </button>
-              </Link>
-            </div>
-          </div>
-        )}
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
-      <section className="relative flex min-h-[640px] w-full items-center pt-28 sm:min-h-[760px] lg:min-h-[1040px] lg:pt-0">
+      <section className="relative flex h-[100svh] min-h-[640px] w-full items-center pt-28 lg:pt-0">
         {/* Background Image */}
         <div className="absolute inset-0">
           <Image src="/heroimg.png" alt="Hero Background" fill priority className="object-cover" />
@@ -190,7 +101,7 @@ export default function LandingPage() {
 
         {/* Content */}
         <div className="relative mx-auto w-full px-5 sm:px-8 lg:px-6">
-          <div className="mx-auto max-w-[800px] text-center lg:mt-[160px]">
+          <div className="mx-auto max-w-[800px] text-center lg:mt-[260px]">
             {/* Badge */}
             <div className="mb-6 flex justify-center">
               <span
@@ -248,26 +159,38 @@ export default function LandingPage() {
               softphone app. Simple dashboard for call logs and status.
             </p>
 
-            {/* Buttons */}
-            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-[17px]">
-              <Link href="/register" className="w-full sm:w-auto">
-                <button
-                  className="flex h-[58px] w-full items-center justify-center gap-2 rounded-[100px] bg-[#FF9C4B] font-semibold text-white transition-all hover:bg-white hover:text-black sm:h-[64px] sm:w-[260px]"
-                  style={{ fontFamily: "Arial", fontSize: "16px" }}
-                >
-                  Get your Number
-                  <ArrowRight className="h-5 w-5" />
-                </button>
-              </Link>
-              <Link href="/login" className="w-full sm:w-auto">
-                <button
-                  className="h-[58px] w-full rounded-[100px] bg-white font-semibold text-black transition-all hover:bg-[#FF9C4B] hover:text-white sm:h-[64px] sm:w-[200px]"
-                  style={{ fontFamily: "Arial", fontSize: "16px" }}
-                >
-                  Log in Now
-                </button>
-              </Link>
-            </div>
+            {/* Availability search */}
+            <form
+              onSubmit={handleAvailabilitySubmit}
+              className="mx-auto flex w-full max-w-[690px] flex-col items-stretch gap-3 rounded-2xl border-[0.5px] border-white/10 bg-[#0D0D10] p-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-[20px] sm:p-0"
+              style={{ minHeight: "72px" }}
+            >
+              <div className="flex flex-1 items-center gap-2 px-4 py-2 sm:py-0">
+                <MapPin className="h-5 w-5 shrink-0 text-white/50" />
+                <input
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="Enter Business delivery address"
+                  className="w-full bg-transparent text-white placeholder-white/50 outline-none"
+                  style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.16px" }}
+                />
+              </div>
+              <button
+                type="submit"
+                className="flex shrink-0 items-center justify-center rounded-[10px] bg-[#FF9C4B] font-normal text-white transition-colors hover:bg-white hover:text-black sm:mr-[10px]"
+                style={{
+                  width: "131px",
+                  height: "48px",
+                  fontFamily: "Arial",
+                  fontSize: "16px",
+                  lineHeight: "28px",
+                  letterSpacing: "-0.54px",
+                }}
+              >
+                Get Availability
+              </button>
+            </form>
           </div>
         </div>
       </section>
