@@ -76,12 +76,12 @@ export default function SiteFooter() {
             <h3 className="font-semibold text-white" style={textStyle}>
               Legal
             </h3>
-            <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]" style={textStyle}>
+            <Link href="/terms" className="text-white/70 transition-colors hover:text-[#FF9C4B]" style={textStyle}>
               Terms &amp; Condition
-            </a>
-            <a href="#" className="text-white/70 transition-colors hover:text-[#FF9C4B]" style={textStyle}>
+            </Link>
+            <Link href="/privacy" className="text-white/70 transition-colors hover:text-[#FF9C4B]" style={textStyle}>
               Privacy Policy
-            </a>
+            </Link>
           </div>
 
           <div className="flex flex-col gap-4">

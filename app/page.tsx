@@ -630,20 +630,20 @@ export default function LandingPage() {
               >
                 Legal
               </h3>
-              <a
-                href="#"
+              <Link
+                href="/terms"
                 className="text-white/70 transition-colors hover:text-[#FF9C4B]"
                 style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Terms & Condition
-              </a>
-              <a
-                href="#"
+              </Link>
+              <Link
+                href="/privacy"
                 className="text-white/70 transition-colors hover:text-[#FF9C4B]"
                 style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Privacy Policy
-              </a>
+              </Link>
             </div>
 
             <div className="flex flex-col gap-4">

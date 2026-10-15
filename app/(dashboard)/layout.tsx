@@ -1,40 +1,47 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import {
-  LayoutDashboard,
-  Hash,
-  PhoneCall,
-  Settings,
-  LogOut,
-  Plus,
-  Menu,
-  X,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { FileText, Hash, Home, LogOut, Menu, PhoneCall, Settings, Truck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
-import type { Customer } from "@/lib/types";
-import { Logo } from "@/components/branding/logo";
+import { useDashboard } from "@/lib/use-dashboard";
+import type { Customer, DashboardSummary } from "@/lib/types";
 import { Loader3D } from "@/components/ui/loader-3d";
+import { Skeleton } from "@/components/ui/states";
+import { FundWalletDialog } from "@/components/wallet/fund-wallet";
 
 const nav = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Overview", icon: Home },
   { href: "/numbers", label: "My Numbers", icon: Hash },
   { href: "/calls", label: "Call Logs", icon: PhoneCall },
+  { href: "/track", label: "Track Package", icon: Truck },
+  { href: "/manual", label: "Setup Manual", icon: FileText },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function initialsOf(name: string) {
+  return (
+    name
+      .split(" ")
+      .map((p) => p[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "G"
+  );
+}
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, loading, logout } = useAuth();
   const pathname = usePathname();
   const router = useRouter();
   const [navOpen, setNavOpen] = useState(false);
+  const [funding, setFunding] = useState(false);
+
+  // Hooks must run on every render, so the query is gated rather than the call.
+  const summary = useDashboard(!!user && !!user.onboarded);
 
   useEffect(() => {
     if (loading) return;
@@ -66,7 +73,7 @@ export default function DashboardLayout({
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-neutral-950">
+      <div className="flex min-h-screen items-center justify-center bg-[#000001]">
         <Loader3D className="text-2xl" />
       </div>
     );
@@ -76,29 +83,40 @@ export default function DashboardLayout({
   // The onboarding route renders without the shell — there is nothing to
   // navigate to until it is finished.
   if (!user.onboarded) {
-    return <div className="min-h-screen bg-neutral-950">{children}</div>;
+    return <div className="min-h-screen bg-[#000001]">{children}</div>;
   }
 
+  const sidebarProps = {
+    pathname,
+    summary: summary.data,
+    summaryLoading: summary.isLoading,
+    onTopUp: () => setFunding(true),
+  };
+
   return (
-    <div className="flex min-h-screen bg-neutral-950">
+    <div className="min-h-screen bg-[#000001] font-[Arial,Helvetica,sans-serif]">
       {/* Desktop sidebar — always visible from lg up. */}
-      <aside className="fixed inset-y-0 left-0 hidden w-60 flex-col border-r border-neutral-800/70 bg-neutral-900/40 lg:flex">
-        <SidebarContent user={user} pathname={pathname} onLogout={logout} />
+      <aside className="fixed inset-y-0 left-0 hidden w-[278px] flex-col px-[30px] pb-[22px] pt-10 lg:flex">
+        <Link href="/dashboard" className="mb-[50px] flex w-fit items-center">
+          <Image src="/nav-logo.png" alt="Gramvoice" width={220} height={45} className="h-[45px] w-auto" priority />
+        </Link>
+        <SidebarContent {...sidebarProps} />
       </aside>
 
-      {/* Mobile top bar: hamburger + logo, nothing else competing for room. */}
-      <div className="fixed inset-x-0 top-0 z-20 flex items-center gap-3 border-b border-neutral-800/70 bg-neutral-950/90 px-4 py-3 backdrop-blur lg:hidden">
+      {/* Mobile top bar: hamburger + logo + account, nothing else competing for room. */}
+      <div className="fixed inset-x-0 top-0 z-20 flex items-center gap-3 border-b border-white/10 bg-[#000001]/90 px-4 py-3 backdrop-blur lg:hidden">
         <button
           onClick={() => setNavOpen(true)}
           aria-label="Open menu"
           aria-expanded={navOpen}
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-neutral-800/70"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-neutral-300 transition-colors hover:bg-white/10"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <Link href="/dashboard" className="flex items-center">
-          <Logo variant="icon" className="h-7 w-7" />
+        <Link href="/dashboard" className="flex flex-1 items-center">
+          <Image src="/nav-logo.png" alt="Gramvoice" width={220} height={45} className="h-8 w-auto" priority />
         </Link>
+        <AccountMenu user={user} onLogout={logout} />
       </div>
 
       {/* Mobile nav drawer. */}
@@ -108,112 +126,213 @@ export default function DashboardLayout({
             className="animate-fade-in absolute inset-0 bg-black/70 backdrop-blur-sm"
             onClick={() => setNavOpen(false)}
           />
-          <aside className="animate-slide-in-left absolute inset-y-0 left-0 flex w-[82%] max-w-72 flex-col border-r border-neutral-800/70 bg-neutral-950">
-            <div className="flex items-center justify-between px-5 py-5">
-              <Logo priority />
+          <aside className="animate-slide-in-left absolute inset-y-0 left-0 flex w-[82%] max-w-80 flex-col overflow-y-auto border-r border-white/10 bg-[#000001] px-6 pb-6 pt-5">
+            <div className="mb-6 flex items-center justify-between">
+              <Image src="/nav-logo.png" alt="Gramvoice" width={220} height={45} className="h-9 w-auto" />
               <button
                 onClick={() => setNavOpen(false)}
                 aria-label="Close menu"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-neutral-800/70 hover:text-neutral-200"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-white/10 hover:text-neutral-200"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <SidebarContent user={user} pathname={pathname} onLogout={logout} skipHeader />
+            <SidebarContent {...sidebarProps} />
           </aside>
         </div>
       )}
 
-      <main className="flex-1 px-4 pb-12 pt-20 sm:px-6 lg:ml-60 lg:pt-8">
-        {children}
-      </main>
+      {/* Desktop top bar + content panel. */}
+      <div className="lg:ml-[300px] lg:mr-6 xl:mr-[54px]">
+        <header className="hidden h-[103px] items-center justify-between lg:flex">
+          <OrgBadge user={user} />
+          <AccountMenu user={user} onLogout={logout} />
+        </header>
+
+        <main className="mx-4 mb-6 mt-20 rounded-[20px] bg-[#0d0d10] px-4 py-6 sm:mx-6 sm:px-6 lg:mx-0 lg:mt-0 lg:px-[34px] lg:pb-[58px] lg:pt-[30px]">
+          {children}
+        </main>
+      </div>
+
+      {funding && summary.data && (
+        <FundWalletDialog
+          wallet={summary.data.wallet}
+          onClose={() => {
+            setFunding(false);
+            summary.refetch();
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+/** Company name and email, top-left of the content area. */
+function OrgBadge({ user }: { user: Customer }) {
+  const name = user.organization_name || user.full_name;
+  return (
+    <div className="flex items-center gap-1.5">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[15px] bg-[#34b778] text-[18px] text-white">
+        {name.charAt(0).toUpperCase()}
+      </div>
+      <div className="min-w-0">
+        <p className="truncate text-[18px] leading-5 tracking-[-0.54px] text-white">{name}</p>
+        <p className="truncate text-[10px] leading-[14px] tracking-[0.5px] text-[rgba(210,210,210,0.8)]">
+          {user.email}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** Initials avatar that opens a small menu with the account and sign-out. */
+function AccountMenu({ user, onLogout }: { user: Customer; onLogout: () => void }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-label="Account menu"
+        aria-expanded={open}
+        aria-haspopup="menu"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1c1c1c] text-[14px] font-bold text-[#d2d2d2] transition-colors hover:bg-[#2a2a2a]"
+      >
+        {initialsOf(user.full_name)}
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 top-12 z-40 w-64 rounded-xl border border-white/10 bg-[#0d0d10] p-2 shadow-2xl"
+        >
+          <div className="px-3 py-2">
+            <p className="truncate text-sm font-medium text-white">{user.full_name}</p>
+            <p className="truncate text-xs text-neutral-500">{user.email}</p>
+          </div>
+          <div className="my-1 h-px bg-white/10" />
+          <Link
+            href="/settings"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-neutral-300 transition-colors hover:bg-white/5 hover:text-white"
+          >
+            <Settings className="h-4 w-4" />
+            Settings
+          </Link>
+          <button
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              onLogout();
+              router.replace("/login");
+            }}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-neutral-300 transition-colors hover:bg-white/5 hover:text-red-400"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign out
+          </button>
+        </div>
+      )}
     </div>
   );
 }
 
 /**
- * The nav list, "Buy Number" CTA and account footer — identical markup for
- * the desktop sidebar and the mobile drawer, so the two can never drift.
+ * "Buy Number" CTA, nav list and credit balance — identical markup for the
+ * desktop sidebar and the mobile drawer, so the two can never drift.
  */
 function SidebarContent({
-  user,
   pathname,
-  onLogout,
-  skipHeader,
+  summary,
+  summaryLoading,
+  onTopUp,
 }: {
-  user: Customer;
   pathname: string;
-  onLogout: () => void;
-  skipHeader?: boolean;
+  summary?: DashboardSummary;
+  summaryLoading: boolean;
+  onTopUp: () => void;
 }) {
-  const router = useRouter();
-  const initials = user.full_name
-    .split(" ")
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
+  const totalNumbers = summary?.stats.total_numbers ?? 0;
 
   return (
     <>
-      {!skipHeader && (
-        <Link href="/dashboard" className="flex items-center px-5 py-6">
-          <Logo priority />
-        </Link>
-      )}
+      <Link
+        href="/store"
+        className="flex items-center justify-center rounded-[10px] bg-[#FF9C4B] px-4 py-3 text-[18px] leading-6 tracking-[-0.5px] text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-white hover:text-black"
+      >
+        Buy Number
+      </Link>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2">
+      <nav className="mt-[30px] flex flex-col gap-3">
         {nav.map((item) => {
-          const active =
-            pathname === item.href || pathname.startsWith(item.href + "/");
+          const active = pathname === item.href || pathname.startsWith(item.href + "/");
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                "flex items-center justify-between rounded-[8px] px-4 py-2 text-[14px] tracking-[-0.16px] transition-colors",
                 active
-                  ? "bg-brand-soft text-brand"
-                  : "text-neutral-400 hover:bg-neutral-800/50 hover:text-neutral-200"
+                  ? "h-11 bg-[#1c1c1c] text-white/90"
+                  : "text-[rgba(210,210,210,0.8)] hover:bg-[#1c1c1c]/60 hover:text-white"
               )}
             >
-              <item.icon className="h-[18px] w-[18px]" />
-              {item.label}
+              <span className="flex items-center gap-[10px]">
+                <item.icon className="h-5 w-5" />
+                {item.label}
+              </span>
+              {item.href === "/numbers" && totalNumbers > 0 && (
+                <span className="flex h-[25px] min-w-[25px] items-center justify-center rounded-[8px] bg-[#1c1c1c] px-1.5 text-[10px] text-[#d2d2d2]">
+                  {totalNumbers}
+                </span>
+              )}
             </Link>
           );
         })}
-
-        <Link
-          href="/store"
-          className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand px-3 py-2.5 text-sm font-semibold text-neutral-950 transition-colors hover:bg-brand/90"
-        >
-          <Plus className="h-4 w-4" />
-          Buy Number
-        </Link>
       </nav>
 
-      <div className="border-t border-neutral-800/70 p-3">
-        <div className="flex items-center gap-3 rounded-xl px-3 py-2">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-800 text-xs font-semibold text-neutral-300">
-            {initials || "G"}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-neutral-200">
-              {user.full_name}
+      <div className="mt-8 flex flex-1 items-end lg:mt-auto">
+        <div className="flex w-full flex-col gap-1 rounded-[16px] bg-[#0e0e11] px-5 pb-5 pt-[19px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
+          <p className="text-[12px] uppercase leading-[13.5px] text-white/50">Credit balance</p>
+          {summaryLoading || !summary ? (
+            <Skeleton className="mb-4 mt-2 h-8 w-36" />
+          ) : (
+            <p className="mb-4 pt-2 text-[24px] font-bold leading-8 text-white">
+              {summary.wallet.currency || "NGN"}{" "}
+              {summary.wallet.balance.toLocaleString("en-NG", {
+                minimumFractionDigits: Number.isInteger(summary.wallet.balance) ? 0 : 2,
+                maximumFractionDigits: 2,
+              })}
             </p>
-            <p className="truncate text-xs text-neutral-500">{user.email}</p>
-          </div>
+          )}
+          <button
+            onClick={onTopUp}
+            disabled={!summary}
+            className="rounded-[10px] bg-white py-[10px] text-center text-[12px] font-bold leading-4 text-[#0d0d10] transition-colors hover:bg-[#FF9C4B] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Top Up Account
+          </button>
         </div>
-        <button
-          onClick={() => {
-            onLogout();
-            router.replace("/login");
-          }}
-          className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-neutral-400 transition-colors hover:bg-neutral-800/50 hover:text-red-400"
-        >
-          <LogOut className="h-[18px] w-[18px]" />
-          Sign out
-        </button>
       </div>
     </>
   );
