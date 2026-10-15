@@ -3,7 +3,12 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
-const faqs = [
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+const defaultFaqs: FaqItem[] = [
   {
     question: 'What is a DID number?',
     answer: 'A DID (Direct Inward Dialing) number is a virtual phone number that allows you to receive calls directly without a physical phone line. It routes calls over the internet to your device.'
@@ -26,19 +31,31 @@ const faqs = [
   }
 ];
 
-export default function FAQSection() {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(1);
+export default function FAQSection({
+  items = defaultFaqs,
+  heading = 'Frequently Asked Questions',
+  headingClassName = 'mx-auto max-w-[436px] text-center',
+  defaultExpandedIndex = 1,
+  containerClassName = 'mx-auto w-full max-w-[980px]',
+}: {
+  items?: FaqItem[];
+  heading?: string;
+  headingClassName?: string;
+  defaultExpandedIndex?: number | null;
+  containerClassName?: string;
+} = {}) {
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(defaultExpandedIndex);
 
   const toggleExpand = (index: number) => {
     setExpandedIndex(expandedIndex === index ? null : index);
   };
 
   return (
-    <section className="bg-neutral-950 px-5 py-16 sm:px-8 lg:py-24">
-      <div className="mx-auto w-full max-w-[980px]">
+    <section className="bg-black px-5 py-16 sm:px-8 lg:py-24">
+      <div className={containerClassName}>
         {/* Heading */}
         <h2
-          className="mx-auto max-w-[436px] text-center text-white"
+          className={`text-white ${headingClassName}`}
           style={{
             fontFamily: 'Arial',
             fontWeight: 400,
@@ -47,12 +64,12 @@ export default function FAQSection() {
             letterSpacing: '-0.03em',
           }}
         >
-          Frequently Asked Questions
+          {heading}
         </h2>
 
         {/* Questions Container */}
         <div className="mt-10 flex flex-col gap-4 lg:mt-[50px]">
-          {faqs.map((faq, index) => {
+          {items.map((faq, index) => {
             const isExpanded = expandedIndex === index;
 
             return (

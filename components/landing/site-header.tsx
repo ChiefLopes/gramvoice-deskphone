@@ -5,13 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
+// Hash targets are anchored to "/" so the nav works from every page, not just
+// the landing page.
 const navLinks = [
-  { href: "#features", label: "Features" },
-  { href: "#how", label: "How it works" },
+  { href: "/#features", label: "Features" },
+  { href: "/#how", label: "How it works" },
   { href: "/devices", label: "Devices" },
-  { href: "#about", label: "About" },
-  { href: "#blogs", label: "Blogs" },
-  { href: "#contact", label: "Contact Us" },
+  { href: "/about", label: "About" },
+  { href: "/#blogs", label: "Blogs" },
+  { href: "/#contact", label: "Contact Us" },
 ];
 
 export default function SiteHeader() {
@@ -37,17 +39,11 @@ export default function SiteHeader() {
           className="hidden items-center gap-[25px] text-white lg:flex"
           style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
         >
-          {navLinks.map((link) =>
-            link.href.startsWith("/") ? (
-              <Link key={link.href} href={link.href} className="transition-colors hover:text-[#FF9C4B]">
-                {link.label}
-              </Link>
-            ) : (
-              <a key={link.href} href={link.href} className="transition-colors hover:text-[#FF9C4B]">
-                {link.label}
-              </a>
-            )
-          )}
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="transition-colors hover:text-[#FF9C4B]">
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
         {/* Right buttons (desktop) */}
@@ -84,27 +80,16 @@ export default function SiteHeader() {
       {menuOpen && (
         <div className="mx-5 mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-neutral-950/95 p-5 backdrop-blur-xl sm:mx-8 lg:hidden">
           <nav className="flex flex-col gap-4 py-2" style={{ fontFamily: "Arial", fontSize: "16px" }}>
-            {navLinks.map((link) =>
-              link.href.startsWith("/") ? (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-white/90 transition-colors hover:text-[#FF9C4B]"
-                >
-                  {link.label}
-                </Link>
-              ) : (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="text-white/90 transition-colors hover:text-[#FF9C4B]"
-                >
-                  {link.label}
-                </a>
-              )
-            )}
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                className="text-white/90 transition-colors hover:text-[#FF9C4B]"
+              >
+                {link.label}
+              </Link>
+            ))}
           </nav>
           <div className="mt-2 flex flex-col gap-3 border-t border-white/10 pt-4">
             <Link href="/login" onClick={() => setMenuOpen(false)}>

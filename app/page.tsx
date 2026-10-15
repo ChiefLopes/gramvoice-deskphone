@@ -681,7 +681,7 @@ export default function LandingPage() {
               {[
                 { href: "/", label: "Home" },
                 { href: "#features", label: "Features" },
-                { href: "#about", label: "About" },
+                { href: "/about", label: "About" },
                 { href: "#blogs", label: "Blog" },
                 { href: "#contact", label: "Contact Us" },
               ].map((link) => (

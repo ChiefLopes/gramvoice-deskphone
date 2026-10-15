@@ -256,7 +256,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
       }`}
     >
       <span
-        className={`absolute top-[5px] h-[36px] w-[36px] rounded-full bg-white transition-transform ${
+        className={`absolute left-0 top-[5px] h-[36px] w-[36px] rounded-full bg-white transition-transform ${
           checked ? "translate-x-[60px]" : "translate-x-[5px]"
         }`}
       />
