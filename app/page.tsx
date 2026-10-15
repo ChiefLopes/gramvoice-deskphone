@@ -6,6 +6,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import FAQSection from "@/components/faq-section";
 import SiteHeader from "@/components/landing/site-header";
+import CTASection from "@/components/landing/cta-section";
+import { blogPosts } from "@/lib/blog-posts";
 import {
   Phone,
   CreditCard,
@@ -60,21 +62,6 @@ const perks = [
   "Instant SIP credentials",
   "Works with any SIP device",
   "Dashboard & call logs",
-];
-
-const blogPosts = [
-  {
-    image: "/blog1.png",
-    title: "Why Your Business Needs a Smarter and More Efficient Way to Handle Calls.",
-  },
-  {
-    image: "/blog2.png",
-    title: "Work Smarter and Stay Connected with a Deskphone Built for Modern Businesses.",
-  },
-  {
-    image: "/blog3.png",
-    title: "How Small Businesses Can Deliver Better Customer Experiences Through Smarter Communication.",
-  },
 ];
 
 export default function LandingPage() {
@@ -531,98 +518,38 @@ export default function LandingPage() {
 
           {/* Blog Posts Grid */}
           <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[51px]">
-            {blogPosts.map((post) => (
-              <div key={post.title} className="flex flex-col gap-4">
+            {blogPosts.slice(0, 3).map((post) => (
+              <Link key={post.slug} href={`/blogs/${post.slug}`} className="group flex flex-col gap-4">
                 <div className="relative aspect-[449/314] w-full overflow-hidden rounded-xl">
-                  <Image src={post.image} alt="Blog post" fill className="object-cover" />
+                  <Image
+                    src={post.image}
+                    alt=""
+                    fill
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 449px"
+                  />
                 </div>
                 <div
                   className="inline-flex w-fit items-center gap-1 rounded-[100px] bg-[#0C0C0F] px-4 py-2"
                 >
                   <Calendar className="h-3 w-3 text-white/70" />
                   <span className="text-sm text-white/70" style={{ fontFamily: "Arial", fontSize: "12px" }}>
-                    Oct 10, 2026
+                    {post.date}
                   </span>
                 </div>
                 <h3
-                  className="text-white"
+                  className="text-white transition-colors group-hover:text-[#FF9C4B]"
                   style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "20px", lineHeight: "1.5", letterSpacing: "-0.4px" }}
                 >
                   {post.title}
                 </h3>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="relative w-full overflow-hidden border-t border-white/10 py-16 lg:py-0" style={{ marginTop: "48px" }}>
-        {/* Background Image */}
-        <div className="absolute inset-0">
-          <Image src="/cta.png" alt="CTA Background" fill className="object-cover" />
-        </div>
-
-        {/* Animated Stars */}
-        <div className="absolute inset-0">
-          {[...Array(50)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute animate-pulse rounded-full bg-white"
-              style={{
-                width: Math.random() * 3 + 1 + "px",
-                height: Math.random() * 3 + 1 + "px",
-                top: Math.random() * 100 + "%",
-                left: Math.random() * 100 + "%",
-                opacity: Math.random() * 0.7 + 0.3,
-                animationDelay: Math.random() * 3 + "s",
-                animationDuration: Math.random() * 3 + 2 + "s",
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Content Container */}
-        <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center gap-6 px-5 py-16 text-center sm:px-8 lg:py-[80px]">
-          <h2
-            className="text-white"
-            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(32px, 6vw, 62px)", lineHeight: "1.1", letterSpacing: "-0.03em" }}
-          >
-            Ready for your business phone line?
-          </h2>
-
-          <p
-            className="max-w-[648px] text-white/80"
-            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
-          >
-            Get your Nigerian number and SIP credentials in minutes, with no hardware required. Set up your
-            business phone system effortlessly and start making and receiving calls from anywhere.
-          </p>
-
-          <Link href="/register" className="w-full sm:w-auto">
-            <button
-              className="h-[58px] w-full rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-all hover:bg-white hover:text-black sm:w-[233px]"
-              style={{ fontFamily: "Arial", fontSize: "16px" }}
-            >
-              Get Started Now
-            </button>
-          </Link>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-            {["Nigerian Business Number", "SIP Credentials", "Dashboard & Call Logs"].map((item) => (
-              <div key={item} className="flex items-center gap-2">
-                <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#FF9C4B]" />
-                <span
-                  className="text-white"
-                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "1.5", letterSpacing: "-0.6px" }}
-                >
-                  {item}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CTASection />
 
       {/* Footer */}
       <footer className="border-t border-neutral-800/50 bg-black py-16">
@@ -683,7 +610,7 @@ export default function LandingPage() {
                 { href: "#features", label: "Features" },
                 { href: "/about", label: "About" },
                 { href: "#blogs", label: "Blog" },
-                { href: "#contact", label: "Contact Us" },
+                { href: "/contact", label: "Contact Us" },
               ].map((link) => (
                 <a
                   key={link.label}

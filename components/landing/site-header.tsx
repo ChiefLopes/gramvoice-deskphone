@@ -12,8 +12,8 @@ const navLinks = [
   { href: "/#how", label: "How it works" },
   { href: "/devices", label: "Devices" },
   { href: "/about", label: "About" },
-  { href: "/#blogs", label: "Blogs" },
-  { href: "/#contact", label: "Contact Us" },
+  { href: "/blogs", label: "Blogs" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export default function SiteHeader() {

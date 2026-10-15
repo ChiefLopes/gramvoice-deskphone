@@ -12,8 +12,8 @@ const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/#features", label: "Features" },
   { href: "/about", label: "About" },
-  { href: "/#blogs", label: "Blog" },
-  { href: "/#contact", label: "Contact Us" },
+  { href: "/blogs", label: "Blog" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 const textStyle = {
