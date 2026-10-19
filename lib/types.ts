@@ -102,11 +102,22 @@ export interface Subscription {
 }
 
 /** One row of the My Numbers page. */
+/** A line's calling plan. `type` is null until the customer chooses one. */
+export interface LinePlan {
+  type: "monthly" | "payg" | null;
+  auto_renew: boolean;
+  /** Monthly Unlimited only. */
+  expires_at?: string;
+  started_at?: string;
+  active?: boolean;
+}
+
 export interface OwnedNumber {
   phone: Phone;
   did_number: string;
   status: string;
   subscription?: Subscription;
+  plan?: LinePlan;
 }
 
 export interface DashboardNumber {

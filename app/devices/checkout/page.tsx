@@ -1,19 +1,25 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
+import Link from "next/link";
+import { useRates } from "@/lib/use-rates";
 import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import SiteHeader from "@/components/landing/site-header";
 import OrderSummaryCard from "@/components/devices/order-summary";
+import { FundWalletDialog } from "@/components/wallet/fund-wallet";
+import { api, ApiError, ERR_INSUFFICIENT_FUNDS } from "@/lib/api";
+import { useAuth } from "@/lib/auth-context";
 import {
   clearOrder,
   computeOrderSummary,
   formatNaira,
-  generateOrderNumber,
   loadOrder,
-  saveFinalOrder,
   type CustomerInfo,
   type OrderState,
 } from "@/lib/device-order";
+import { ERR_PRICE_CHANGED, placeDeviceOrder } from "@/lib/device-orders";
+import type { InsufficientFunds, Wallet } from "@/lib/types";
 
 const EMPTY_CUSTOMER: CustomerInfo = {
   companyName: "",
@@ -25,10 +31,42 @@ const EMPTY_CUSTOMER: CustomerInfo = {
 
 export default function CheckoutPage() {
   const router = useRouter();
+  const { rates } = useRates();
   const [order, setOrder] = useState<OrderState | null>(null);
   const [customer, setCustomer] = useState<CustomerInfo>(EMPTY_CUSTOMER);
   const [agreed, setAgreed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [shortfall, setShortfall] = useState<number | null>(null);
+  const { user, loading: authLoading } = useAuth();
+  // One reference per checkout attempt: if a request is retried or the button
+  // double-clicked, the server resolves it to the same order instead of charging twice.
+  const clientRef = useRef<string>("");
+  if (!clientRef.current) clientRef.current = crypto.randomUUID();
+
+  const wallet = useQuery({
+    queryKey: ["wallet"],
+    queryFn: () => api.get<Wallet>("/api/wallet"),
+    enabled: !!user,
+  });
+
+  // Ordering needs an account (it's paid from the wallet and tracked under it).
+  useEffect(() => {
+    if (!authLoading && !user) router.replace("/login?next=/devices/checkout");
+  }, [authLoading, user, router]);
+
+  // Pre-fill contact details from the account, without overwriting anything typed.
+  useEffect(() => {
+    if (!user) return;
+    setCustomer((c) => ({
+      ...c,
+      companyName: c.companyName || user.organization_name || "",
+      contactName: c.contactName || user.full_name || "",
+      email: c.email || user.email || "",
+      phone: c.phone || user.phone_number || "",
+    }));
+  }, [user]);
 
   useEffect(() => {
     const saved = loadOrder();
@@ -39,9 +77,9 @@ export default function CheckoutPage() {
     setOrder(saved);
   }, [router]);
 
-  if (!order) return null;
+  if (!order || !user) return null;
 
-  const summary = computeOrderSummary(order);
+  const summary = computeOrderSummary(order, rates?.monthly_plan_fee ?? 0);
   const canSubmit = customer.companyName.trim().length > 0 && agreed;
 
   const field = (key: keyof CustomerInfo) => ({
@@ -49,19 +87,27 @@ export default function CheckoutPage() {
     onChange: (e: ChangeEvent<HTMLInputElement>) => setCustomer({ ...customer, [key]: e.target.value }),
   });
 
-  const handleSubmit = () => {
-    setSubmitted(true);
-    if (!canSubmit) return;
+  const balance = wallet.data?.balance ?? 0;
 
-    saveFinalOrder({
-      orderNumber: generateOrderNumber(),
-      order,
-      summary,
-      customer,
-      createdAt: new Date().toISOString(),
-    });
-    clearOrder();
-    router.push("/devices/order-confirmed");
+  const handleSubmit = async () => {
+    setSubmitted(true);
+    setError(null);
+    if (!canSubmit || placing) return;
+    setPlacing(true);
+    try {
+      const placed = await placeDeviceOrder({ order, summary, customer, clientRef: clientRef.current });
+      clearOrder();
+      router.push(`/devices/order-confirmed?order=${encodeURIComponent(placed.order_number)}`);
+    } catch (err) {
+      if (err instanceof ApiError && err.code === ERR_INSUFFICIENT_FUNDS) {
+        setShortfall((err.data as InsufficientFunds)?.shortfall ?? summary.oneTimeTotal - balance);
+      } else if (err instanceof ApiError && err.code === ERR_PRICE_CHANGED) {
+        setError("Prices have changed since you configured this order. Please go back to review the updated total.");
+      } else {
+        setError(err instanceof Error ? err.message : "We couldn't place your order. Please try again.");
+      }
+      setPlacing(false);
+    }
   };
 
   return (
@@ -124,23 +170,36 @@ export default function CheckoutPage() {
                 Payment
               </h2>
 
-              <Field label="Card name">
-                <input placeholder="Name (as it appears on the card)" className={inputClass} />
-              </Field>
-              <Field label="Card number">
-                <input placeholder="Card number" className={inputClass} inputMode="numeric" />
-              </Field>
-              <div className="flex flex-col gap-6 sm:flex-row">
-                <Field label="Expiry" className="sm:w-1/2">
-                  <input placeholder="MM / YY" className={inputClass} />
-                </Field>
-                <Field label="CVC" className="sm:w-1/2">
-                  <input placeholder="CVC" className={inputClass} inputMode="numeric" />
-                </Field>
+              <div
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border-[0.5px] border-white/10 bg-[#161719] p-5"
+                style={{ fontFamily: "Arial" }}
+              >
+                <div>
+                  <p className="text-[13px] text-white/60">Paying from</p>
+                  <p className="text-[18px] text-white">Wallet balance</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-[13px] text-white/60">Available</p>
+                  <p className={`text-[18px] ${balance < summary.oneTimeTotal ? "text-[#FF9C4B]" : "text-white"}`}>
+                    {wallet.isLoading ? "…" : formatNaira(balance)}
+                  </p>
+                </div>
               </div>
-              <p className="text-white/40" style={{ fontFamily: "Arial", fontSize: "13px" }}>
-                This is a prototype checkout — no card data is submitted or charged.
-              </p>
+
+              {!wallet.isLoading && balance < summary.oneTimeTotal && (
+                <div className="flex flex-wrap items-center justify-between gap-3 text-[14px]" style={{ fontFamily: "Arial" }}>
+                  <p className="text-white/70">
+                    You need {formatNaira(summary.oneTimeTotal - balance)} more to place this order.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setShortfall(summary.oneTimeTotal - balance)}
+                    className="rounded-[7px] bg-white px-4 py-2 font-semibold text-[#0D0D10] hover:bg-white/90"
+                  >
+                    Add funds
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Agreement */}
@@ -163,13 +222,20 @@ export default function CheckoutPage() {
               <p className="text-white" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.5" }}>
                 I agree to the GramVoice{" "}
                 <span className="cursor-pointer underline underline-offset-2">Service Agreement</span> and
-                authorize the one-time charge of {formatNaira(summary.oneTimeTotal)}
-                {summary.monthlyTotal > 0 && (
-                  <> plus a recurring monthly charge of {formatNaira(summary.monthlyTotal)} until cancelled</>
-                )}
-                .
+                authorize the one-time charge of {formatNaira(summary.oneTimeTotal)}{" "}
+                from my wallet balance.
               </p>
             </div>
+            {error && (
+              <p className="text-sm text-red-400" style={{ fontFamily: "Arial" }}>
+                {error}{" "}
+                {error.startsWith("Prices") && (
+                  <Link href="/devices" className="underline">
+                    Back to devices
+                  </Link>
+                )}
+              </p>
+            )}
             {submitted && !canSubmit && (
               <p className="text-sm text-red-400" style={{ fontFamily: "Arial" }}>
                 {customer.companyName.trim().length === 0
@@ -180,9 +246,25 @@ export default function CheckoutPage() {
           </div>
 
           {/* Right column */}
-          <OrderSummaryCard summary={summary} ctaLabel="Continue to Checkout" onCtaClick={handleSubmit} />
+          <OrderSummaryCard
+            summary={summary}
+            ctaLabel={placing ? "Placing order…" : "Place order"}
+            onCtaClick={handleSubmit}
+            ctaDisabled={placing}
+          />
         </div>
       </section>
+
+      {shortfall !== null && wallet.data && (
+        <FundWalletDialog
+          wallet={wallet.data}
+          suggested={shortfall || undefined}
+          onClose={() => {
+            setShortfall(null);
+            wallet.refetch();
+          }}
+        />
+      )}
     </main>
   );
 }

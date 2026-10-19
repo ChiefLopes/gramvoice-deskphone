@@ -9,6 +9,7 @@ import PageHeader from "@/components/dashboard/page-header";
 import { StatusBadge } from "@/components/ui/badge";
 import { Skeleton, ErrorState } from "@/components/ui/states";
 import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
+import { EditProfileDialog } from "@/components/settings/edit-profile-dialog";
 import { QueueMessageCard } from "@/components/settings/queue-message-card";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ const section = "rounded-[16px] bg-[#161719]";
 export default function SettingsPage() {
   const { user } = useAuth();
   const [selected, setSelected] = useState(0);
+  const [editing, setEditing] = useState(false);
 
   const numbers = useQuery({
     queryKey: ["numbers"],
@@ -30,6 +32,7 @@ export default function SettingsPage() {
   const line = lines[Math.min(selected, Math.max(lines.length - 1, 0))];
 
   return (
+    <>
     <div className="animate-fade-in-up" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
       <PageHeader
         title="Settings"
@@ -47,7 +50,7 @@ export default function SettingsPage() {
       />
 
       <section className={`${section} mb-8 flex flex-col gap-6 border-[0.3px] border-white/[0.08] p-5 sm:p-7`}>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#242427] text-neutral-300">
             <User className="h-5 w-5" />
           </span>
@@ -55,6 +58,13 @@ export default function SettingsPage() {
             <h2 className="text-[16px] font-semibold text-white">Account Overview</h2>
             <p className="text-[12px] text-neutral-400">Primary workspace ownership &amp; profile information</p>
           </div>
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className="ml-auto rounded-[10px] border border-white/15 px-4 py-2 text-[12px] text-white transition-colors hover:bg-white/5"
+          >
+            Edit Details
+          </button>
         </div>
         <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
           <Detail label="Name" value={user?.full_name} />
@@ -122,6 +132,8 @@ export default function SettingsPage() {
         </div>
       )}
     </div>
+    {editing && <EditProfileDialog onClose={() => setEditing(false)} />}
+    </>
   );
 }
 

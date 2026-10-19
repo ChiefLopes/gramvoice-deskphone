@@ -14,6 +14,12 @@ import {
   AuthSubmit,
 } from "@/components/auth/auth-fields";
 
+/** The page to return to after signing in — same-site paths only, never an off-site URL. */
+function safeNext(): string | null {
+  const next = new URLSearchParams(window.location.search).get("next");
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
@@ -28,7 +34,7 @@ export default function LoginPage() {
     setBusy(true);
     try {
       await login(email, password);
-      router.push("/dashboard");
+      router.push(safeNext() ?? "/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");
     } finally {

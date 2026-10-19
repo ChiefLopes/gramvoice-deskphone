@@ -12,6 +12,7 @@ import type { Customer, DashboardSummary } from "@/lib/types";
 import { Loader3D } from "@/components/ui/loader-3d";
 import { Skeleton } from "@/components/ui/states";
 import { FundWalletDialog } from "@/components/wallet/fund-wallet";
+import { TransactionsDialog } from "@/components/wallet/transactions-dialog";
 
 const nav = [
   { href: "/dashboard", label: "Overview", icon: Home },
@@ -39,6 +40,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const router = useRouter();
   const [navOpen, setNavOpen] = useState(false);
   const [funding, setFunding] = useState(false);
+  const [history, setHistory] = useState(false);
 
   // Hooks must run on every render, so the query is gated rather than the call.
   const summary = useDashboard(!!user && !!user.onboarded);
@@ -91,6 +93,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     summary: summary.data,
     summaryLoading: summary.isLoading,
     onTopUp: () => setFunding(true),
+    onHistory: () => setHistory(true),
   };
 
   return (
@@ -153,6 +156,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           {children}
         </main>
       </div>
+
+      {history && <TransactionsDialog onClose={() => setHistory(false)} />}
 
       {funding && summary.data && (
         <FundWalletDialog
@@ -265,11 +270,13 @@ function SidebarContent({
   summary,
   summaryLoading,
   onTopUp,
+  onHistory,
 }: {
   pathname: string;
   summary?: DashboardSummary;
   summaryLoading: boolean;
   onTopUp: () => void;
+  onHistory: () => void;
 }) {
   const totalNumbers = summary?.stats.total_numbers ?? 0;
 
@@ -331,6 +338,12 @@ function SidebarContent({
             className="rounded-[10px] bg-white py-[10px] text-center text-[12px] font-bold leading-4 text-[#0d0d10] transition-colors hover:bg-[#FF9C4B] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             Top Up Account
+          </button>
+          <button
+            onClick={onHistory}
+            className="mt-2 text-center text-[12px] text-white/50 underline-offset-2 transition-colors hover:text-white hover:underline"
+          >
+            View history
           </button>
         </div>
       </div>

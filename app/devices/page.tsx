@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MapPin, Pencil } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import SiteFooter from "@/components/landing/site-footer";
+import MonthlyFee from "@/components/monthly-fee";
 
 export const metadata = {
   title: "Devices — GramVoice Deskphone",
@@ -22,7 +23,6 @@ const devices = [
       { label: "Footprint", value: "160 × 140 mm" },
     ],
     oneTime: "₦100,000",
-    monthly: "₦25,000/mo",
   },
   {
     id: "medium",
@@ -37,7 +37,6 @@ const devices = [
       { label: "Footprint", value: "210 × 180 mm" },
     ],
     oneTime: "₦200,000",
-    monthly: "₦25,000/mo",
   },
   {
     id: "standard",
@@ -52,7 +51,6 @@ const devices = [
       { label: "Footprint", value: "260 × 210 mm" },
     ],
     oneTime: "₦300,000",
-    monthly: "₦25,000/mo",
   },
 ];
 
@@ -141,8 +139,8 @@ export default function DevicesPage() {
             className="max-w-[650px] text-white/70"
             style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
           >
-            All models include HD audio, Power-over-Ethernet, and a 2-year warranty. Monthly service is billed per
-            device after delivery.
+            All models include HD audio, Power-over-Ethernet, and a 2-year warranty. Choose Monthly Unlimited for
+            each number, or Pay As You Go with no monthly fee.
           </p>
         </div>
       </section>
@@ -194,7 +192,7 @@ export default function DevicesPage() {
                     className="text-right text-white/90"
                     style={{ fontFamily: "Arial", fontSize: "14px", letterSpacing: "-0.28px" }}
                   >
-                    <span className="text-white">{device.monthly}</span>/device
+                    <span className="text-white"><MonthlyFee />/mo</span>/device
                   </span>
                 </div>
               </div>

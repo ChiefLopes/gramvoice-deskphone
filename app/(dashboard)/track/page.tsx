@@ -1,39 +1,53 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import { PackageSearch, RefreshCw, Search } from "lucide-react";
 import PageHeader from "@/components/dashboard/page-header";
 import { JourneyCard, OrderCard, SideColumn } from "@/components/track/shipment-cards";
-import { getShipment, latestOrderNumber, SAMPLE_ORDER_NUMBER, type Shipment } from "@/lib/shipment";
+import { ApiError } from "@/lib/api";
+import { getDeviceOrder, listDeviceOrders } from "@/lib/device-orders";
+import { toShipment } from "@/lib/shipment";
+import { Skeleton } from "@/components/ui/states";
 
 function TrackContent() {
   const router = useRouter();
   const params = useSearchParams();
-  const order = params.get("order") ?? "";
+  const order = (params.get("order") ?? "").trim();
   const [input, setInput] = useState(order);
-  const [shipment, setShipment] = useState<Shipment | null>(null);
-  const [looked, setLooked] = useState(false);
-  const [tick, setTick] = useState(0);
 
-  // With no ?order=, fall back to the order placed on this device, if any.
-  useEffect(() => {
-    if (order) return;
-    const last = latestOrderNumber();
-    if (last) router.replace(`/track?order=${encodeURIComponent(last)}`);
-  }, [order, router]);
+  const orders = useQuery({ queryKey: ["device-orders"], queryFn: listDeviceOrders });
+  const detail = useQuery({
+    queryKey: ["device-order", order.toUpperCase()],
+    queryFn: () => getDeviceOrder(order),
+    enabled: !!order,
+    retry: (count, err) => !(err instanceof ApiError && err.status === 404) && count < 1,
+    // A package moves while the page is open.
+    refetchInterval: 60_000,
+  });
 
+  // With no ?order=, open the customer's most recent order.
+  const latest = orders.data?.orders[0]?.order_number;
   useEffect(() => {
-    setInput(order);
-    setShipment(order ? getShipment(order) : null);
-    setLooked(Boolean(order));
-  }, [order, tick]);
+    if (!order && latest) router.replace(`/track?order=${encodeURIComponent(latest)}`);
+  }, [order, latest, router]);
+
+  useEffect(() => setInput(order), [order]);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     const q = input.trim();
     if (q) router.push(`/track?order=${encodeURIComponent(q)}`);
   };
+
+  const shipment = detail.data ? toShipment(detail.data) : null;
+  const notFound = !!order && detail.isError && detail.error instanceof ApiError && detail.error.status === 404;
+  const failed = !!order && detail.isError && !notFound;
+  const loading = (!!order && detail.isLoading) || (!order && orders.isLoading);
+  const noOrders = !order && !orders.isLoading && !latest;
+  const recent = (orders.data?.orders ?? []).slice(0, 5);
 
   return (
     <div className="animate-fade-in-up">
@@ -43,18 +57,21 @@ function TrackContent() {
         action={
           <button
             type="button"
-            onClick={() => setTick((t) => t + 1)}
+            onClick={() => {
+              orders.refetch();
+              if (order) detail.refetch();
+            }}
             aria-label="Refresh tracking"
             className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2c2c2c] text-neutral-300 transition-colors hover:text-white"
           >
-            <RefreshCw className="h-4 w-4" />
+            <RefreshCw className={`h-4 w-4 ${detail.isFetching ? "animate-spin" : ""}`} />
           </button>
         }
       />
 
       <form
         onSubmit={submit}
-        className="mb-6 flex min-h-[62px] flex-col gap-3 rounded-[12px] bg-[#16171B] p-3 sm:flex-row sm:items-center sm:p-4"
+        className="mb-4 flex min-h-[62px] flex-col gap-3 rounded-[12px] bg-[#16171B] p-3 sm:flex-row sm:items-center sm:p-4"
       >
         <Search className="hidden h-5 w-5 shrink-0 text-neutral-500 sm:block" />
         <input
@@ -72,45 +89,65 @@ function TrackContent() {
         </button>
       </form>
 
-      {shipment ? (
-        <>
-          {shipment.isSample && (
-            <p className="mb-4 rounded-lg border border-[#FF9C4B]/40 bg-[#FF9C4B]/10 px-4 py-2 text-[12px] text-[#FF9C4B]">
-              Sample data for design review (development only). Not a real order.
-            </p>
-          )}
-          <div className="flex flex-col gap-6 xl:flex-row">
-            <div className="flex min-w-0 flex-1 flex-col gap-6">
-              <OrderCard s={shipment} />
-              <JourneyCard s={shipment} />
-            </div>
-            <SideColumn s={shipment} />
+      {recent.length > 1 && (
+        <div className="mb-6 flex flex-wrap gap-2">
+          {recent.map((o) => (
+            <Link
+              key={o.order_number}
+              href={`/track?order=${encodeURIComponent(o.order_number)}`}
+              className={`rounded-lg px-3 py-1.5 text-[12px] transition-colors ${
+                o.order_number.toUpperCase() === order.toUpperCase()
+                  ? "bg-white font-semibold text-black"
+                  : "bg-[#16171B] text-neutral-400 hover:text-white"
+              }`}
+            >
+              {o.order_number}
+            </Link>
+          ))}
+        </div>
+      )}
+
+      {loading ? (
+        <div className="flex flex-col gap-6">
+          <Skeleton className="h-[326px] w-full rounded-[20px]" />
+          <Skeleton className="h-[400px] w-full rounded-[20px]" />
+        </div>
+      ) : shipment ? (
+        <div className="flex flex-col gap-6 xl:flex-row">
+          <div className="flex min-w-0 flex-1 flex-col gap-6">
+            <OrderCard s={shipment} />
+            <JourneyCard s={shipment} />
           </div>
-          {!shipment.carrier && (
-            <p className="mt-4 text-[12px] text-neutral-500">
-              Carrier and live delivery updates will appear here once your order is dispatched.
-            </p>
-          )}
-        </>
+          <SideColumn s={shipment} />
+        </div>
       ) : (
         <div className="flex flex-col items-center gap-3 rounded-[20px] bg-[#16171B] px-6 py-16 text-center">
           <PackageSearch className="h-10 w-10 text-neutral-500" />
           <h2 className="text-[18px] font-bold text-white">
-            {looked ? "We couldn't find that order" : "Enter an order number"}
+            {notFound
+              ? "We couldn't find that order"
+              : failed
+                ? "We couldn't load your order"
+                : noOrders
+                  ? "No deskphone orders yet"
+                  : "Enter an order number"}
           </h2>
           <p className="max-w-md text-[14px] text-neutral-400">
-            {looked
-              ? "Check the number from your order confirmation (it looks like GV-XXXXXX) and try again. Orders can currently only be looked up on the device where they were placed."
-              : "Your order number is in your confirmation, e.g. GV-XXXXXX."}
+            {notFound
+              ? "Check the number from your order confirmation (it looks like GV-XXXXXX). You can only track orders placed on your own account."
+              : failed
+                ? "Something went wrong reaching the server. Please try again in a moment."
+                : noOrders
+                  ? "When you order a deskphone, you can follow it here from dispatch to delivery."
+                  : "Your order number is in your confirmation, e.g. GV-XXXXXX."}
           </p>
-          {process.env.NODE_ENV === "development" && (
-            <button
-              type="button"
-              onClick={() => router.push(`/track?order=${SAMPLE_ORDER_NUMBER}`)}
-              className="mt-2 text-[13px] text-[#FF9C4B] underline"
+          {noOrders && (
+            <Link
+              href="/devices"
+              className="mt-2 inline-flex h-11 items-center rounded-[12px] bg-[#FF9C4B] px-6 text-[14px] font-medium text-white hover:opacity-90"
             >
-              View sample shipment
-            </button>
+              Browse deskphones
+            </Link>
           )}
         </div>
       )}

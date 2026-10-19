@@ -52,7 +52,7 @@ export default function OrderSummaryCard({
           <div className="h-px w-full bg-white/10" />
 
           <div className="flex flex-col gap-1.5" style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.28px" }}>
-            <span className="text-white/60">Recurring monthly</span>
+            <span className="text-white/60">Monthly Unlimited plan (optional)</span>
             {monthlyLines.map((line) => (
               <div key={line.label} className="flex items-center justify-between gap-4">
                 <span className="text-white/60">{line.label}</span>
@@ -67,9 +67,12 @@ export default function OrderSummaryCard({
             className="flex items-center justify-between"
             style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.16px" }}
           >
-            <span className="text-white">Monthly subscription</span>
+            <span className="text-white">Monthly Unlimited</span>
             <span className="font-bold text-[#FF9C4B]">{formatNaira(summary.monthlyTotal)}</span>
           </div>
+          <p className="text-white/50" style={{ fontFamily: "Arial", fontSize: "13px", lineHeight: "1.5" }}>
+            Not charged today. Turn it on per number after you order, or choose Pay As You Go instead.
+          </p>
         </>
       )}
 

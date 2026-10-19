@@ -1,6 +1,6 @@
-// Client-side state for the device purchase flow (configure → checkout →
-// order-confirmed). There is no backend support for device orders yet, so
-// this is held in localStorage only — nothing here is sent to the API.
+// Client-side state for the device purchase flow's cart (configure → checkout).
+// The draft lives in localStorage until checkout places it; the placed order
+// itself is created and read through the API (see lib/device-orders.ts).
 
 export type DeviceId = "compact" | "medium" | "standard";
 
@@ -9,13 +9,12 @@ export interface DeviceCatalogItem {
   name: string;
   image: string;
   oneTime: number;
-  monthly: number;
 }
 
 export const DEVICES: Record<DeviceId, DeviceCatalogItem> = {
-  compact: { id: "compact", name: "GramVoice Compact", image: "/device-compact.png", oneTime: 100000, monthly: 25000 },
-  medium: { id: "medium", name: "GramVoice Medium", image: "/device-medium.png", oneTime: 200000, monthly: 25000 },
-  standard: { id: "standard", name: "GramVoice Standard", image: "/device-standard.png", oneTime: 300000, monthly: 25000 },
+  compact: { id: "compact", name: "GramVoice Compact", image: "/device-compact.png", oneTime: 100000 },
+  medium: { id: "medium", name: "GramVoice Medium", image: "/device-medium.png", oneTime: 200000 },
+  standard: { id: "standard", name: "GramVoice Standard", image: "/device-standard.png", oneTime: 300000 },
 };
 
 export function isDeviceId(value: string | null): value is DeviceId {
@@ -83,7 +82,6 @@ export function defaultOrder(deviceId: DeviceId): OrderState {
 }
 
 const ORDER_KEY = "gv_device_order";
-const FINAL_ORDER_KEY = "gv_last_order";
 
 export function loadOrder(): OrderState | null {
   if (typeof window === "undefined") return null;
@@ -117,7 +115,8 @@ export interface OrderSummary {
   monthlyTotal: number;
 }
 
-export function computeOrderSummary(order: OrderState): OrderSummary {
+/** `monthlyFee` is the Monthly Unlimited fee per line, from the API (see lib/use-rates.ts). */
+export function computeOrderSummary(order: OrderState, monthlyFee: number): OrderSummary {
   const device = DEVICES[order.deviceId];
   const lines: OrderSummaryLine[] = [
     { label: `${device.name} × ${order.quantity}`, amount: device.oneTime * order.quantity },
@@ -136,7 +135,7 @@ export function computeOrderSummary(order: OrderState): OrderSummary {
   lines.push({ label: "Estimated tax", amount: ESTIMATED_TAX });
 
   const monthlyLines: OrderSummaryLine[] = [
-    { label: `Service × ${order.quantity}`, amount: device.monthly * order.quantity },
+    { label: `Monthly Unlimited plan × ${order.quantity}`, amount: monthlyFee * order.quantity },
   ];
   if (order.internet) {
     monthlyLines.push({ label: INTERNET_ADDON.name, amount: INTERNET_ADDON.monthly });
@@ -158,34 +157,4 @@ export interface CustomerInfo {
   phone: string;
   email: string;
   deliveryAddress: string;
-}
-
-export interface ConfirmedOrder {
-  orderNumber: string;
-  order: OrderState;
-  summary: OrderSummary;
-  customer: CustomerInfo;
-  createdAt: string;
-}
-
-export function saveFinalOrder(confirmed: ConfirmedOrder) {
-  if (typeof window === "undefined") return;
-  window.localStorage.setItem(FINAL_ORDER_KEY, JSON.stringify(confirmed));
-}
-
-export function loadFinalOrder(): ConfirmedOrder | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(FINAL_ORDER_KEY);
-    return raw ? (JSON.parse(raw) as ConfirmedOrder) : null;
-  } catch {
-    return null;
-  }
-}
-
-export function generateOrderNumber(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let suffix = "";
-  for (let i = 0; i < 6; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
-  return `GV-${suffix}`;
 }

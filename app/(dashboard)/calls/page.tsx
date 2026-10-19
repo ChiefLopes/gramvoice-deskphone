@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDownLeft, ArrowUpRight, ChevronDown, PhoneCall, Play, RefreshCw, Search } from "lucide-react";
 import { api } from "@/lib/api";
@@ -27,10 +27,27 @@ const filters: { value: Filter; label: string }[] = [
 const isMissed = (c: CallLog) => c.direction === "inbound" && !c.answered;
 
 /** "Missed" is inbound + unanswered, which the API expresses as a separate flag. */
-function callsUrl(filter: Filter, page: number) {
+interface Narrow {
+  search: string;
+  /** yyyy-mm-dd from a date input, in the customer's own timezone. */
+  from: string;
+  to: string;
+}
+
+/** Start of a local calendar day as an instant; `addDays` 1 gives the exclusive end bound. */
+function dayBound(ymd: string, addDays = 0) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(y, m - 1, d + addDays).toISOString();
+}
+
+function callsUrl(filter: Filter, page: number, { search, from, to }: Narrow) {
   const direction = filter === "missed" ? "inbound" : filter;
-  const missed = filter === "missed" ? "&missed=true" : "";
-  return `/api/calls?direction=${direction}${missed}&page=${page}&limit=${PAGE_SIZE}`;
+  const params = new URLSearchParams({ direction, page: String(page), limit: String(PAGE_SIZE) });
+  if (filter === "missed") params.set("missed", "true");
+  if (search) params.set("q", search);
+  if (from) params.set("from", dayBound(from));
+  if (to) params.set("to", dayBound(to, 1)); // inclusive of the whole "to" day
+  return `/api/calls?${params}`;
 }
 
 /** 83 -> "1m 23s", 7 -> "7s". Seconds are padded once there is a minute part. */
@@ -66,11 +83,26 @@ export default function CallLogsPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState("");
+  const [search, setSearch] = useState("");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
 
+  // Search the whole history on the server, once typing pauses.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setSearch(query.trim());
+      setPage(1);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  const narrow: Narrow = { search, from: fromDate, to: toDate };
+  const narrowed = Boolean(search || fromDate || toDate);
+
   const calls = useQuery({
-    queryKey: ["calls", filter, page],
-    queryFn: () => api.get<{ calls: CallLog[]; pagination: Pagination }>(callsUrl(filter, page)),
+    queryKey: ["calls", filter, page, search, fromDate, toDate],
+    queryFn: () => api.get<{ calls: CallLog[]; pagination: Pagination }>(callsUrl(filter, page, narrow)),
     // Keep the old rows on screen while the next page loads, so paging
     // doesn't flash a skeleton every time.
     placeholderData: (previous) => previous,
@@ -90,14 +122,7 @@ export default function CallLogsPage() {
   // never landing on a silent row.
   const recorded = useMemo(() => rows.filter((c) => c.has_recording), [rows]);
 
-  // The API has no search, so this narrows the page that is already loaded.
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return rows;
-    return rows.filter((c) =>
-      [c.caller_number, c.callee_number, c.line_number, c.id].some((v) => v?.toLowerCase().includes(q))
-    );
-  }, [rows, query]);
+  const visible = rows;
 
   const from = meta && meta.total > 0 ? (meta.page - 1) * meta.limit + 1 : 0;
   const to = meta ? Math.min(meta.page * meta.limit, meta.total) : 0;
@@ -125,16 +150,36 @@ export default function CallLogsPage() {
         {/* Search + direction filter */}
         <div className="mb-6 flex flex-wrap gap-3">
           <label className="relative min-w-[200px] flex-1">
-            <span className="sr-only">Search calls on this page</span>
+            <span className="sr-only">Search calls</span>
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a3a3a3]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search this page by number or ID…"
+              placeholder="Search by number or call ID…"
               className="h-10 w-full rounded-[8px] bg-[#161719] py-3 pl-10 pr-4 text-[13px] text-white placeholder-[#a3a3a3] outline-none transition-colors focus:ring-1 focus:ring-[#FF9C4B]/50"
             />
           </label>
+
+          {(["From", "To"] as const).map((label) => {
+            const value = label === "From" ? fromDate : toDate;
+            return (
+              <label key={label} className="flex h-10 items-center gap-2 rounded-[3px] bg-[#161719] px-3 text-[12px] text-[#a3a3a3]">
+                {label}
+                <input
+                  type="date"
+                  value={value}
+                  max={label === "From" && toDate ? toDate : undefined}
+                  min={label === "To" && fromDate ? fromDate : undefined}
+                  onChange={(e) => {
+                    (label === "From" ? setFromDate : setToDate)(e.target.value);
+                    setPage(1);
+                  }}
+                  className="bg-transparent text-[#d2d2d2] outline-none [color-scheme:dark]"
+                />
+              </label>
+            );
+          })}
 
           <label className="relative w-full min-w-[145px] sm:w-[145px]">
             <span className="sr-only">Filter by call type</span>
@@ -170,8 +215,12 @@ export default function CallLogsPage() {
           ) : rows.length === 0 ? (
             <EmptyState
               icon={<PhoneCall className="h-7 w-7" />}
-              title="No calls yet"
-              description="Once your deskphone is connected and starts making or receiving calls, they'll appear here."
+              title={narrowed || filter !== "all" ? "No calls match" : "No calls yet"}
+              description={
+                narrowed || filter !== "all"
+                  ? "Try a different number, date range or call type."
+                  : "Once your deskphone is connected and starts making or receiving calls, they'll appear here."
+              }
             />
           ) : (
             <>
@@ -192,7 +241,7 @@ export default function CallLogsPage() {
                     {visible.length === 0 ? (
                       <tr>
                         <td colSpan={7} className="px-6 py-12 text-center text-[13px] text-[#a3a3a3]">
-                          No calls on this page match &ldquo;{query.trim()}&rdquo;.
+                          No calls match.
                         </td>
                       </tr>
                     ) : (

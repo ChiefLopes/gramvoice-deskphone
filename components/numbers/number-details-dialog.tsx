@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { Loader2, RefreshCw, X } from "lucide-react";
 import { StatusBadge } from "@/components/ui/badge";
 import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
+import PlanSection from "@/components/numbers/plan-section";
 import { formatNGN } from "@/lib/utils";
 import type { OwnedNumber } from "@/lib/types";
 
@@ -26,12 +27,15 @@ export default function NumberDetailsDialog({
   renewing,
   onRenew,
   onClose,
+  onInsufficientFunds,
   closeOnEscape = true,
 }: {
   number: OwnedNumber;
   renewing: boolean;
   onRenew: () => void;
   onClose: () => void;
+  /** Called with the shortfall when a plan purchase is refused for lack of funds. */
+  onInsufficientFunds: (shortfall: number) => void;
   /** Turn off while another dialog is stacked on top, so Escape closes only that one. */
   closeOnEscape?: boolean;
 }) {
@@ -120,6 +124,8 @@ export default function NumberDetailsDialog({
             </p>
           )}
         </div>
+
+        <PlanSection number={n} onInsufficientFunds={onInsufficientFunds} />
 
         {/* Footer */}
         {sub && (

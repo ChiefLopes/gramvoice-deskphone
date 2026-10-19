@@ -172,6 +172,7 @@ export default function MyNumbersPage() {
           number={selected}
           renewing={renewing === selected.phone.id}
           onRenew={() => renew.mutate(selected.phone.id)}
+          onInsufficientFunds={setShortfall}
           onClose={closeDetails}
           closeOnEscape={shortfall === null}
         />

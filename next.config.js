@@ -14,6 +14,9 @@ const apiUrl =
   "http://localhost:8080";
 
 const nextConfig = {
+  // Lets a second dev server (e.g. one pointed at a local backend) run beside
+  // the default one without the two fighting over the same .next folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
   },
