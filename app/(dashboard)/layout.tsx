@@ -13,6 +13,7 @@ import { Loader3D } from "@/components/ui/loader-3d";
 import { Skeleton } from "@/components/ui/states";
 import { FundWalletDialog } from "@/components/wallet/fund-wallet";
 import { TransactionsDialog } from "@/components/wallet/transactions-dialog";
+import NotificationBell from "@/components/notifications/notification-bell";
 
 const nav = [
   { href: "/dashboard", label: "Overview", icon: Home },
@@ -119,7 +120,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <Link href="/dashboard" className="flex flex-1 items-center">
           <Image src="/nav-logo.png" alt="Gramvoice" width={220} height={45} className="h-8 w-auto" priority />
         </Link>
-        <AccountMenu user={user} onLogout={logout} />
+        <div className="flex items-center gap-2">
+          <NotificationBell />
+          <AccountMenu user={user} onLogout={logout} />
+        </div>
       </div>
 
       {/* Mobile nav drawer. */}
@@ -149,7 +153,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="lg:ml-[300px] lg:mr-6 xl:mr-[54px]">
         <header className="hidden h-[103px] items-center justify-between lg:flex">
           <OrgBadge user={user} />
-          <AccountMenu user={user} onLogout={logout} />
+          <div className="flex items-center gap-4">
+            <NotificationBell />
+            <AccountMenu user={user} onLogout={logout} />
+          </div>
         </header>
 
         <main className="mx-4 mb-6 mt-20 rounded-[20px] bg-[#0d0d10] px-4 py-6 sm:mx-6 sm:px-6 lg:mx-0 lg:mt-0 lg:px-[34px] lg:pb-[58px] lg:pt-[30px]">

@@ -187,3 +187,20 @@ export interface QueueMessage {
   upload_filename?: string | null;
   is_customized: boolean;
 }
+
+/** One entry in the dashboard bell. */
+export interface AppNotification {
+  id: string;
+  kind: "order" | "wallet" | "plan" | "number" | "security" | string;
+  title: string;
+  body: string;
+  /** In-app path to open when clicked, or "". */
+  link: string;
+  read: boolean;
+  created_at: string;
+}
+
+export interface NotificationsResponse {
+  notifications: AppNotification[];
+  unread: number;
+}
