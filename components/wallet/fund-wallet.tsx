@@ -16,11 +16,11 @@ import type { Wallet } from "@/lib/types";
 const smallPresets = [2000, 5000, 10000];
 
 /**
- * Top-up dialog. One flow: enter an amount, get redirected to Etegram's
- * hosted checkout, which generates a one-time virtual account for a bank
- * transfer of that exact amount. Settled by the provider webhook /
- * return-URL verification rather than here — the balance updates when the
- * money actually lands, never optimistically.
+ * Top-up dialog. One flow: enter an amount, get redirected to the payment
+ * gateway's hosted checkout (Paystack card checkout, or Etegram's one-time
+ * bank-transfer account — whichever the server reports in funding_methods).
+ * Settled by provider verification on return / the reconciler rather than
+ * here — the balance updates when the money actually lands, never optimistically.
  */
 export function FundWalletDialog({
   wallet,
@@ -140,8 +140,9 @@ export function FundWalletDialog({
           </Button>
 
           <p className="text-center text-xs text-neutral-500">
-            You&apos;ll get a bank account number to transfer into — funds land
-            in seconds.
+            {wallet.funding_methods?.provider === "etegram"
+              ? "You\u2019ll get a bank account number to transfer into \u2014 funds land in seconds."
+              : "You\u2019ll be taken to Paystack\u2019s secure page to pay by card. Your balance updates as soon as the payment is confirmed."}
           </p>
         </div>
       </div>
