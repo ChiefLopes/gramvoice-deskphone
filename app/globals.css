@@ -351,3 +351,13 @@ body {
 .blog-prose table { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 16px; line-height: 24px; display: block; overflow-x: auto; }
 .blog-prose th, .blog-prose td { border: 1px solid rgba(255,255,255,.14); padding: 10px 14px; text-align: left; vertical-align: top; }
 .blog-prose th { background: #0d0d10; color: #fff; font-weight: 600; }
+
+/* Gentle float for the decorative labels on the landing page. */
+@keyframes gv-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.gv-float { animation: gv-float 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .gv-float { animation: none; }
+}

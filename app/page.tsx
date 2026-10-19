@@ -70,6 +70,46 @@ const perks = [
   "Dashboard & call logs",
 ];
 
+/**
+ * A small floating label with a cursor arrow beside it (the "Incoming / Outgoing / Missed"
+ * decoration around the pricing heading). Purely decorative. Offsets are in `em` of the
+ * heading's font size, so the arrangement scales with the heading at any width.
+ */
+function FloatTag({
+  label, left, top, tone, arrow, duration, delay,
+}: {
+  label: string;
+  left: string;
+  top: string;
+  tone: "orange" | "cream" | "peach";
+  /** Which way the cursor tip points. */
+  arrow: "up-left" | "up-right";
+  duration: number;
+  delay: number;
+}) {
+  const bg = { orange: "bg-[#FF9C4B] text-white", cream: "bg-[#FFE2C6] text-[#161719]", peach: "bg-[#FFC48F] text-[#161719]" }[tone];
+  return (
+    <span
+      aria-hidden="true"
+      className="gv-float pointer-events-none absolute hidden lg:block"
+      style={{ left, top, animationDuration: `${duration}s`, animationDelay: `${delay}s` }}
+    >
+      <svg
+        viewBox="0 0 16 16"
+        className={`absolute h-[0.45em] w-[0.45em] ${arrow === "up-right" ? "-top-[0.42em] right-[0.1em] -scale-x-100" : "-left-[0.3em] -top-[0.42em]"}`}
+      >
+        <path d="M1.5 1.5 L14 6.5 L8.6 8.8 L6.4 14 Z" fill="#FF9C4B" stroke="#FF9C4B" strokeWidth="1.2" strokeLinejoin="round" />
+      </svg>
+      <span
+        className={`block whitespace-nowrap rounded-full px-[0.9em] py-[0.38em] font-semibold ${bg}`}
+        style={{ fontFamily: "Arial", fontSize: "max(11px, 0.27em)", lineHeight: 1 }}
+      >
+        {label}
+      </span>
+    </span>
+  );
+}
+
 export default function LandingPage() {
   const router = useRouter();
   const { monthlyFeeLabel } = useRates();
@@ -248,7 +288,7 @@ export default function LandingPage() {
 
           {/* Main Card with Image */}
           <div
-            className="mx-auto flex w-full max-w-[1528px] flex-col overflow-hidden rounded-[24px] bg-[#0D0D10] lg:flex-row lg:items-end"
+            className="relative mx-auto flex w-full max-w-[1528px] flex-col overflow-hidden rounded-[24px] bg-[#0D0D10] lg:flex-row lg:items-end"
             style={{ minHeight: "559px" }}
           >
             {/* Text Content */}
@@ -276,11 +316,19 @@ export default function LandingPage() {
               </p>
             </div>
 
-            {/* Image */}
+            {/* Image. Small screens: the whole dashboard, uncropped. Large screens (the design):
+                the full dashboard sits at the card's right and deliberately runs off its right and
+                bottom edges, clipped by the card — fixed size, left edge at 54.3% of the card, so the crop looks the same at any width. */}
             <div
-              className="relative order-1 mx-auto mt-10 aspect-[724/570] w-[calc(100%-48px)] overflow-hidden rounded-[18.77px] border-[6px] border-white/5 sm:w-[calc(100%-80px)] lg:order-2 lg:mx-0 lg:mb-[47px] lg:mr-[50px] lg:mt-[47px] lg:w-[724px] lg:border-[10px]"
+              className="relative order-1 mx-auto mt-10 aspect-[1728/1112] w-[calc(100%-48px)] overflow-hidden rounded-[18.77px] border-[6px] border-white/5 sm:w-[calc(100%-80px)] lg:absolute lg:left-[54.3%] lg:top-[47px] lg:m-0 lg:w-[867px] lg:border-[10px]"
             >
-              <Image src="/overview.png" alt="Dashboard Overview" fill className="object-cover" />
+              <Image
+                src="/overview.png"
+                alt="Dashboard Overview"
+                fill
+                sizes="(max-width: 1024px) 100vw, 870px"
+                className="object-cover"
+              />
             </div>
           </div>
 
@@ -476,20 +524,30 @@ export default function LandingPage() {
       {/* Pricing CTA Section */}
       <section className="bg-black py-16 lg:py-24">
         <div className="mx-auto w-full max-w-[1728px] px-5 sm:px-8 lg:px-[100px]">
-          <div className="mx-auto flex w-full max-w-[1528px] flex-col items-center gap-10 overflow-hidden rounded-[24px] bg-[#0D0D10] px-6 py-12 sm:px-10 lg:gap-0 lg:py-[100px]">
-            {/* Text Content */}
-            <div className="mx-auto flex w-full max-w-[690px] flex-col items-center gap-5">
+          {/* No bottom padding on purpose: the dashboard image runs off the card's bottom edge. */}
+          <div className="mx-auto flex w-full max-w-[1528px] flex-col items-center gap-10 overflow-hidden rounded-[24px] bg-[#0D0D10] px-6 pt-12 sm:px-10 lg:gap-0 lg:pt-[100px]">
+            {/* Text Content — sized in em (54px at full width) so the floating labels scale with it */}
+            <div className="relative mx-auto w-full max-w-[12.8em]" style={{ fontSize: "clamp(28px, 3.54vw, 54px)" }}>
               <h2
                 className="text-center text-white"
-                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: "1.2", letterSpacing: "-0.03em" }}
+                style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "1em", lineHeight: "1", letterSpacing: "-0.03em" }}
               >
                 Get a Business deskphone for as low as <span className="text-[#FF9C4B]">{monthlyFeeLabel}</span>/month
               </h2>
+              <FloatTag label="Incoming" left="-1.95em" top="0.28em" tone="orange" arrow="up-right" duration={5} delay={0} />
+              <FloatTag label="Outgoing" left="13em" top="1.95em" tone="cream" arrow="up-left" duration={6} delay={-2} />
+              <FloatTag label="Missed" left="5.7em" top="2.7em" tone="peach" arrow="up-left" duration={5.5} delay={-1} />
             </div>
 
-            {/* Overview Image */}
-            <div className="relative mt-10 aspect-[1269/570] w-full max-w-[1269px] overflow-hidden rounded-[18.77px] border-[6px] border-[#16171966] lg:mt-[76px] lg:border-[10px]">
-              <Image src="/overview.png" alt="Dashboard Overview" fill className="object-cover" />
+            {/* Overview Image: shown from the top; the card's bottom edge cuts it off (no bottom border/radius) */}
+            <div className="relative mt-10 aspect-[1269/546] w-full max-w-[1269px] overflow-hidden rounded-t-[18.77px] border-[6px] border-b-0 border-[#16171966] lg:mt-[108px] lg:border-[10px] lg:border-b-0">
+              <Image
+                src="/overview.png"
+                alt="Dashboard Overview"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1269px"
+                className="object-cover object-top"
+              />
             </div>
           </div>
         </div>
