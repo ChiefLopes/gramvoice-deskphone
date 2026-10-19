@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  PhoneForwarded,
   Play,
   Loader2,
   Check,
@@ -13,7 +12,6 @@ import {
   Music,
 } from "lucide-react";
 import { api, tokenStore } from "@/lib/api";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/input";
 import { ErrorState, Skeleton } from "@/components/ui/states";
@@ -119,22 +117,18 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
 
   if (query.isLoading) {
     return (
-      <Card className="mt-5">
-        <CardContent className="p-5">
-          <Skeleton className="h-32 w-full" />
-        </CardContent>
-      </Card>
+      <section className="rounded-[16px] bg-[#161719] p-8">
+        <Skeleton className="h-32 w-full" />
+      </section>
     );
   }
   if (query.isError) {
     return (
-      <Card className="mt-5">
-        <CardContent className="p-5">
-          <ErrorState
-            message={query.error instanceof Error ? query.error.message : undefined}
-          />
-        </CardContent>
-      </Card>
+      <section className="rounded-[16px] bg-[#161719] p-8">
+        <ErrorState
+          message={query.error instanceof Error ? query.error.message : undefined}
+        />
+      </section>
     );
   }
 
@@ -142,33 +136,24 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
   const badge = query.data ? sourceBadge[query.data.source] : null;
 
   return (
-    <Card className="mt-5">
-      <CardContent className="p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-brand/20 bg-brand-soft text-brand">
-              <PhoneForwarded className="h-4 w-4" />
-            </div>
-            <div>
-              <h2 className="text-base font-semibold text-neutral-100">
-                Call Queue Message
-              </h2>
-              <p className="text-xs text-neutral-500">
-                Heard by a caller while this line is busy
-              </p>
-            </div>
+    <section className="rounded-[16px] bg-[#161719] p-5 sm:p-8" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
+      <div>
+        <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 className="text-[18px] font-bold text-white">Call Queue Message</h2>
+            <p className="text-[12px] text-neutral-400">Heard by a caller while this line is busy</p>
           </div>
           {badge && <Badge tone={badge.tone}>{badge.label}</Badge>}
         </div>
 
         {query.data?.source === "upload" && query.data.upload_filename && (
-          <p className="mb-3 flex items-center gap-1.5 text-xs text-neutral-500">
+          <p className="mb-3 flex items-center gap-1.5 text-[12px] text-neutral-400">
             <Music className="h-3.5 w-3.5" />
-            Currently playing: {query.data.upload_filename}
+            Currently playing: <span className="font-semibold text-white">{query.data.upload_filename}</span>
           </p>
         )}
 
-        <div className="mb-4 flex gap-1 border-b border-neutral-800">
+        <div className="mb-4 flex gap-1 border-b border-white/10">
           <TabButton
             active={tab === "type"}
             onClick={() => {
@@ -176,7 +161,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
               setTabTouched(true);
             }}
           >
-            <Type className="h-4 w-4" /> Type a message
+            <Type className="h-3.5 w-3.5" /> Type a message
           </TabButton>
           <TabButton
             active={tab === "upload"}
@@ -185,7 +170,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
               setTabTouched(true);
             }}
           >
-            <Upload className="h-4 w-4" /> Upload audio
+            <Upload className="h-3.5 w-3.5" /> Upload audio
           </TabButton>
         </div>
 
@@ -246,6 +231,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <Button
+                className="h-9 rounded-full bg-[#FF9C4B] px-4 text-[12px] font-semibold text-white hover:bg-[#FF9C4B]/90"
                 onClick={() => save.mutate()}
                 disabled={!text.trim() || text.length > MAX_LEN || save.isPending}
               >
@@ -270,10 +256,10 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
             <label
               htmlFor="queue-upload"
               className={cn(
-                "flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed px-4 py-8 text-center transition-colors",
+                "flex min-h-[160px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed px-4 py-8 text-center transition-colors",
                 file
-                  ? "border-brand/50 bg-brand-soft"
-                  : "border-neutral-700 bg-neutral-800/30 hover:border-neutral-600"
+                  ? "border-[#FF9C4B]/60 bg-[#FF9C4B]/5"
+                  : "border-white/20 bg-transparent hover:border-white/40"
               )}
             >
               <Upload className={cn("h-5 w-5", file ? "text-brand" : "text-neutral-500")} />
@@ -287,7 +273,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
                     Tap to choose a file
                   </span>
                   <span className="text-xs text-neutral-500">
-                    A voice recording or music clip · MP3, WAV, M4A · max 15MB
+                    A voice recording or music clip - MP3, WAV, M4A - max 15MB
                   </span>
                 </>
               )}
@@ -313,6 +299,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <Button
+                className="h-9 rounded-full bg-[#FF9C4B] px-4 text-[12px] font-semibold text-white hover:bg-[#FF9C4B]/90"
                 onClick={() => upload.mutate()}
                 disabled={!file || upload.isPending}
               >
@@ -333,19 +320,19 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
           </>
         )}
 
-        <p className="mt-4 rounded-xl border border-neutral-800 bg-neutral-900/40 p-3 text-xs text-neutral-500">
+        <p className="mt-6 rounded-[12px] border border-white/10 p-4 text-[12px] leading-5 text-neutral-400">
           If someone calls while you&apos;re already on a call, they&apos;ll hear this
           message and hold music instead of getting nothing. If the line
           doesn&apos;t free up within a minute, they&apos;re sent to voicemail.
         </p>
-      </CardContent>
-    </Card>
+      </div>
+    </section>
   );
 }
 
 function PreviewButton({ player }: { player: ReturnType<typeof useAuthedAudio> }) {
   return (
-    <Button variant="outline" onClick={player.toggle} disabled={player.status === "loading"}>
+    <Button variant="outline" className="h-9 rounded-[10px] border-white/10 bg-transparent px-4 text-[12px] text-white hover:bg-white/5" onClick={player.toggle} disabled={player.status === "loading"}>
       {player.status === "loading" ? (
         <Loader2 className="h-4 w-4 animate-spin" />
       ) : player.status === "error" ? (
@@ -372,9 +359,9 @@ function TabButton({
       type="button"
       onClick={onClick}
       className={cn(
-        "flex items-center gap-2 border-b-2 px-1 pb-2.5 text-sm font-medium transition-colors",
+        "flex items-center gap-2 border-b-2 px-1 pb-2.5 text-[12px] font-medium transition-colors",
         active
-          ? "border-brand text-brand"
+          ? "border-[#FF9C4B] text-[#FF9C4B]"
           : "border-transparent text-neutral-400 hover:text-neutral-200"
       )}
     >

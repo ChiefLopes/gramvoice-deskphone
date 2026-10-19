@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
+import { useRates } from "@/lib/use-rates";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Minus, Pencil, Plus, Wifi } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
@@ -21,6 +22,7 @@ import {
 
 function ConfigureContent() {
   const router = useRouter();
+  const { rates, monthlyFeeLabel } = useRates();
   const searchParams = useSearchParams();
   const [order, setOrder] = useState<OrderState | null>(null);
 
@@ -50,7 +52,7 @@ function ConfigureContent() {
   if (!order) return null;
 
   const device = DEVICES[order.deviceId];
-  const summary = computeOrderSummary(order);
+  const summary = computeOrderSummary(order, rates?.monthly_plan_fee ?? 0);
 
   const setQuantity = (quantity: number) => setOrder({ ...order, quantity: Math.max(1, quantity) });
 
@@ -98,7 +100,7 @@ function ConfigureContent() {
                       {device.name}
                     </span>
                     <span className="text-[#d2d2d2]" style={{ fontSize: "18px", lineHeight: "1.2" }}>
-                      {formatNaira(device.oneTime)} one-time · {formatNaira(device.monthly)}/mo service
+                      {formatNaira(device.oneTime)} one-time · {monthlyFeeLabel}/mo Monthly Unlimited plan
                     </span>
                   </div>
                 </div>

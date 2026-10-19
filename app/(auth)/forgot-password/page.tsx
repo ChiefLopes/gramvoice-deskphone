@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import AuthLayout from "@/components/auth/auth-layout";
+import { api } from "@/lib/api";
 import {
   AuthError,
   AuthField,
@@ -13,16 +14,23 @@ import {
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
-  const [notice, setNotice] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    // The backend exposes no password-reset route yet (only /api/auth/
-    // register, login and refresh), so there is nothing to call here. Wire the
-    // request up once that endpoint exists.
-    setNotice(
-      "Password reset isn't available yet. Email gramvoicedeskphone@gmail.com and our team will reset it for you."
-    );
+    setError(null);
+    setBusy(true);
+    try {
+      // The server answers the same way whether or not the email has an account.
+      await api.post("/api/auth/forgot-password", { email: email.trim() });
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -34,7 +42,7 @@ export default function ForgotPasswordPage() {
             className="text-white/70"
             style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "22px", letterSpacing: "-0.16px" }}
           >
-            Enter your email address and we&rsquo;ll send you an OTP to reset your password.
+            Enter your email address and we&rsquo;ll email you a link to reset your password.
           </p>
         </div>
 
@@ -51,10 +59,20 @@ export default function ForgotPasswordPage() {
             />
           </AuthField>
 
-          {notice && <AuthError>{notice}</AuthError>}
+          {error && <AuthError>{error}</AuthError>}
+          {sent && (
+            <p
+              className="rounded-lg border border-emerald-900/50 bg-emerald-950/40 px-3 py-2 text-emerald-300"
+              style={{ fontFamily: "Arial", fontSize: "14px" }}
+              role="status"
+            >
+              If an account exists for that email, we&rsquo;ve sent a link to reset your password. Check your inbox
+              (and spam folder) — the link is valid for one hour.
+            </p>
+          )}
 
           <div className="flex flex-col items-center gap-5">
-            <AuthSubmit>Send Reset OTP</AuthSubmit>
+            <AuthSubmit busy={busy}>{busy ? "Sending…" : sent ? "Send again" : "Send reset link"}</AuthSubmit>
 
             <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
               <span className="text-white/70">Remember your password? </span>

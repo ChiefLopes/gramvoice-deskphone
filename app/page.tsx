@@ -7,7 +7,13 @@ import { useRouter } from "next/navigation";
 import FAQSection from "@/components/faq-section";
 import SiteHeader from "@/components/landing/site-header";
 import CTASection from "@/components/landing/cta-section";
-import { blogPosts } from "@/lib/blog-posts";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
+import { useRates } from "@/lib/use-rates";
+import type { BlogCard } from "@/lib/blog-api";
+
+const formatPostDate = (iso?: string | null) =>
+  iso ? new Date(iso).toLocaleDateString("en-NG", { month: "short", day: "numeric", year: "numeric" }) : "";
 import {
   Phone,
   CreditCard,
@@ -66,6 +72,13 @@ const perks = [
 
 export default function LandingPage() {
   const router = useRouter();
+  const { monthlyFeeLabel } = useRates();
+  const posts = useQuery({
+    queryKey: ["home-blog"],
+    queryFn: () => api.get<{ posts: BlogCard[] }>("/api/blog?limit=3"),
+    staleTime: 60_000,
+  });
+  const recentPosts = posts.data?.posts ?? [];
   const [address, setAddress] = useState("");
 
   const handleAvailabilitySubmit = (e: FormEvent) => {
@@ -470,7 +483,7 @@ export default function LandingPage() {
                 className="text-center text-white"
                 style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: "1.2", letterSpacing: "-0.03em" }}
               >
-                Get a Business deskphone for as low as <span className="text-[#FF9C4B]">₦25,000.00</span>/month
+                Get a Business deskphone for as low as <span className="text-[#FF9C4B]">{monthlyFeeLabel}</span>/month
               </h2>
             </div>
 
@@ -486,6 +499,7 @@ export default function LandingPage() {
       <FAQSection />
 
       {/* Blog Section */}
+      {recentPosts.length > 0 && (
       <section className="bg-black py-16 lg:py-24" id="blogs">
         <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-8 px-5 sm:px-8 lg:gap-[50px] lg:px-[99px]">
           {/* Header with Title and Button */}
@@ -518,23 +532,27 @@ export default function LandingPage() {
 
           {/* Blog Posts Grid */}
           <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[51px]">
-            {blogPosts.slice(0, 3).map((post) => (
+            {recentPosts.map((post) => (
               <Link key={post.slug} href={`/blogs/${post.slug}`} className="group flex flex-col gap-4">
                 <div className="relative aspect-[449/314] w-full overflow-hidden rounded-xl">
-                  <Image
-                    src={post.image}
-                    alt=""
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 449px"
-                  />
+                  {post.cover_image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={post.cover_image}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-[#161719]" />
+                  )}
                 </div>
                 <div
                   className="inline-flex w-fit items-center gap-1 rounded-[100px] bg-[#0C0C0F] px-4 py-2"
                 >
                   <Calendar className="h-3 w-3 text-white/70" />
                   <span className="text-sm text-white/70" style={{ fontFamily: "Arial", fontSize: "12px" }}>
-                    {post.date}
+                    {formatPostDate(post.published_at)}
                   </span>
                 </div>
                 <h3
@@ -548,6 +566,7 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+      )}
 
       <CTASection />
 
@@ -630,20 +649,20 @@ export default function LandingPage() {
               >
                 Legal
               </h3>
-              <a
-                href="#"
+              <Link
+                href="/terms"
                 className="text-white/70 transition-colors hover:text-[#FF9C4B]"
                 style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Terms & Condition
-              </a>
-              <a
-                href="#"
+              </Link>
+              <Link
+                href="/privacy"
                 className="text-white/70 transition-colors hover:text-[#FF9C4B]"
                 style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
               >
                 Privacy Policy
-              </a>
+              </Link>
             </div>
 
             <div className="flex flex-col gap-4">

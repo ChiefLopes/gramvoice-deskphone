@@ -1,18 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
-import { formatNaira, loadFinalOrder, type ConfirmedOrder } from "@/lib/device-order";
+import { formatNaira } from "@/lib/device-order";
+import { getDeviceOrder, type ApiDeviceOrder } from "@/lib/device-orders";
+import { useAuth } from "@/lib/auth-context";
 
-export default function OrderConfirmedPage() {
-  const [confirmed, setConfirmed] = useState<ConfirmedOrder | null | undefined>(undefined);
+/** The fields this page reads, in the shape it was designed around. */
+function toConfirmed(o: ApiDeviceOrder) {
+  return {
+    orderNumber: o.order_number,
+    createdAt: o.created_at,
+    customer: {
+      companyName: o.contact.company,
+      contactName: o.contact.name,
+      email: o.contact.email,
+      phone: o.contact.phone,
+      deliveryAddress: o.shipping_address,
+    },
+    summary: { lines: o.lines, oneTimeTotal: o.one_time_total, monthlyTotal: o.monthly_total },
+  };
+}
 
-  useEffect(() => {
-    setConfirmed(loadFinalOrder());
-  }, []);
+function OrderConfirmed() {
+  const params = useSearchParams();
+  const number = params.get("order") ?? "";
+  const { user, loading: authLoading } = useAuth();
+  const query = useQuery({
+    queryKey: ["device-order", number],
+    queryFn: () => getDeviceOrder(number),
+    enabled: !!number && !!user,
+  });
+  const loading = authLoading || (!!number && !!user && query.isLoading);
+  const confirmed = loading ? undefined : query.data ? toConfirmed(query.data) : null;
 
   const handleDownloadReceipt = () => {
     if (!confirmed) return;
@@ -29,8 +54,9 @@ export default function OrderConfirmedPage() {
       ``,
       ...confirmed.summary.lines.map((l) => `${l.label} — ${formatNaira(l.amount)}`),
       ``,
+      `Paid from wallet balance`,
       `Total paid today: ${formatNaira(confirmed.summary.oneTimeTotal)}`,
-      confirmed.summary.monthlyTotal > 0 ? `Recurring monthly: ${formatNaira(confirmed.summary.monthlyTotal)}` : "",
+      confirmed.summary.monthlyTotal > 0 ? `Monthly Unlimited plan (optional, per number): ${formatNaira(confirmed.summary.monthlyTotal)}` : "",
     ].filter(Boolean);
 
     const blob = new Blob([lines.join("\n")], { type: "text/plain" });
@@ -53,8 +79,8 @@ export default function OrderConfirmedPage() {
               No recent order found
             </h1>
             <p className="text-white/70" style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "1.5" }}>
-              We couldn't find an order to show. If you just completed checkout, try refreshing — otherwise head
-              back to the device lineup to start a new order.
+              We couldn't find that order on your account. Sign in with the account you ordered with, or head back
+              to the device lineup to start a new order.
             </p>
             <Link
               href="/devices"
@@ -78,9 +104,8 @@ export default function OrderConfirmedPage() {
                 Your deskphones are on the way.
               </h1>
               <p className="max-w-[601px] text-white/70" style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "1.5" }}>
-                Thanks{confirmed.customer.contactName ? `, ${confirmed.customer.contactName}` : ""}. We've emailed
-                a receipt{confirmed.customer.email ? ` to ${confirmed.customer.email}` : ""}. Your order will be
-                delivered to {confirmed.customer.deliveryAddress}.
+                Thanks{confirmed.customer.contactName ? `, ${confirmed.customer.contactName}` : ""}. Your order is
+                paid and confirmed. It will be delivered to {confirmed.customer.deliveryAddress}.
               </p>
             </div>
 
@@ -128,7 +153,7 @@ export default function OrderConfirmedPage() {
                   className="flex items-center justify-between rounded-[6px] bg-[#161719] px-5 py-4"
                   style={{ fontFamily: "Arial", fontSize: "18px" }}
                 >
-                  <span className="text-white">Recurring monthly</span>
+                  <span className="text-white">Monthly Unlimited plan (optional)</span>
                   <span className="font-bold text-[#FF9C4B]">{formatNaira(confirmed.summary.monthlyTotal)}</span>
                 </div>
               )}
@@ -141,7 +166,7 @@ export default function OrderConfirmedPage() {
                   What happens next
                 </h3>
                 <p className="text-white/70" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.6" }}>
-                  Your devices ship within 1–2 business days. You'll receive tracking by email once dispatched.
+                  We'll prepare and dispatch your devices. Follow every step of the journey in Track Package on your dashboard.
                 </p>
               </div>
               <div className="flex w-full flex-col gap-2 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6">
@@ -149,8 +174,7 @@ export default function OrderConfirmedPage() {
                   Need help?
                 </h3>
                 <p className="text-white/70" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.6" }}>
-                  Our support team is available 24/7. Reply to your confirmation email or visit the support
-                  center.
+                  Questions about your order? Quote your order number and reach us through the contact page.
                 </p>
               </div>
             </div>
@@ -166,11 +190,11 @@ export default function OrderConfirmedPage() {
                 Download Receipt
               </button>
               <Link
-                href="/"
+                href={`/track?order=${encodeURIComponent(confirmed.orderNumber)}`}
                 className="group flex h-[58px] w-full items-center justify-center gap-2 rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-white hover:text-black sm:w-[233px]"
                 style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.54px" }}
               >
-                Back to home
+                Track your order
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -178,5 +202,13 @@ export default function OrderConfirmedPage() {
         )}
       </section>
     </main>
+  );
+}
+
+export default function OrderConfirmedPage() {
+  return (
+    <Suspense fallback={null}>
+      <OrderConfirmed />
+    </Suspense>
   );
 }

@@ -1,40 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  Hash,
-  Plus,
-  RefreshCw,
-  Loader2,
-  Wallet as WalletIcon,
-  ChevronDown,
-} from "lucide-react";
+import { Hash, Plus } from "lucide-react";
 import { api, ApiError, ERR_INSUFFICIENT_FUNDS } from "@/lib/api";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
-import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
+import NumberDetailsDialog from "@/components/numbers/number-details-dialog";
+import PageHeader from "@/components/dashboard/page-header";
 import { FundWalletDialog } from "@/components/wallet/fund-wallet";
-import { cn, formatNGN, formatDate } from "@/lib/utils";
-import type {
-  InsufficientFunds,
-  OwnedNumber,
-  Wallet as WalletType,
-} from "@/lib/types";
+import type { InsufficientFunds, OwnedNumber, Wallet as WalletType } from "@/lib/types";
 
 export default function MyNumbersPage() {
   const qc = useQueryClient();
   const [shortfall, setShortfall] = useState<number | null>(null);
   const [renewing, setRenewing] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const numbers = useQuery({
     queryKey: ["numbers"],
     queryFn: () => api.get<OwnedNumber[]>("/api/numbers"),
   });
+  // Only needed to pre-fill the top-up dialog when a renewal falls short.
   const wallet = useQuery({
     queryKey: ["wallet"],
     queryFn: () => api.get<WalletType>("/api/wallet"),
@@ -59,69 +48,45 @@ export default function MyNumbersPage() {
     },
   });
 
-  return (
-    <div className="mx-auto max-w-5xl animate-fade-in-up">
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold text-neutral-50">My Numbers</h1>
-          <p className="mt-1 text-sm text-neutral-400">
-            Your lines, their subscriptions and renewal dates
-          </p>
-        </div>
-        <Link href="/store">
-          <Button>
-            <Plus className="h-4 w-4" /> Buy Number
-          </Button>
-        </Link>
-      </header>
+  const closeDetails = useCallback(() => setSelectedId(null), []);
 
-      {wallet.data && (
-        <Card className="mb-5">
-          <CardContent className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-brand/20 bg-brand-soft text-brand">
-                <WalletIcon className="h-4 w-4" />
-              </div>
-              <div>
-                <p className="text-xs text-neutral-500">Wallet balance</p>
-                <p className="font-semibold text-neutral-100">
-                  {formatNGN(wallet.data.balance)}
-                </p>
-              </div>
-            </div>
-            <Button variant="outline" onClick={() => setShortfall(0)}>
-              <Plus className="h-4 w-4" /> Add funds
-            </Button>
-          </CardContent>
-        </Card>
-      )}
+  const rows = numbers.data ?? [];
+  // Derived from the live query, so a renewal refreshes the open dialog too.
+  const selected = rows.find((n) => n.phone.id === selectedId);
+
+  return (
+    <>
+    <div className="animate-fade-in-up">
+      <PageHeader
+        title="My Numbers"
+        subtitle="Your lines, their subscriptions and renewal dates"
+        action={
+          <Link
+            href="/store"
+            className="flex h-12 w-[154px] items-center justify-center gap-1.5 rounded-[10px] bg-[#FF9C4B] px-4 py-3 text-[16px] leading-6 text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-white hover:text-black"
+          >
+            Buy Number
+          </Link>
+        }
+      />
 
       {renew.isError &&
-        !(renew.error instanceof ApiError &&
-          renew.error.code === ERR_INSUFFICIENT_FUNDS) && (
+        !(renew.error instanceof ApiError && renew.error.code === ERR_INSUFFICIENT_FUNDS) && (
           <div className="mb-4">
-            <ErrorState
-              message={
-                renew.error instanceof Error ? renew.error.message : undefined
-              }
-            />
+            <ErrorState message={renew.error instanceof Error ? renew.error.message : undefined} />
           </div>
         )}
 
       {numbers.isLoading ? (
-        <div className="space-y-3">
+        <div className="space-y-3 rounded-[10px] bg-[#161719] p-5">
           {[0, 1].map((i) => (
-            <Skeleton key={i} className="h-32 w-full rounded-2xl" />
+            <Skeleton key={i} className="h-14 w-full" />
           ))}
         </div>
       ) : numbers.isError ? (
-        <ErrorState
-          message={
-            numbers.error instanceof Error ? numbers.error.message : undefined
-          }
-        />
-      ) : (numbers.data?.length ?? 0) === 0 ? (
-        <Card>
+        <ErrorState message={numbers.error instanceof Error ? numbers.error.message : undefined} />
+      ) : rows.length === 0 ? (
+        <div className="rounded-[10px] bg-[#161719]">
           <EmptyState
             icon={<Hash className="h-7 w-7" />}
             title="No numbers yet"
@@ -134,123 +99,86 @@ export default function MyNumbersPage() {
               </Link>
             }
           />
-        </Card>
+        </div>
       ) : (
-        <div className="space-y-3">
-          {numbers.data!.map((n, i) => {
-            const sub = n.subscription;
-            const days = sub?.days_remaining ?? 0;
-            const expiringSoon = days <= 7;
-
-            return (
-              <Card
-                key={n.phone.id}
-                style={{ "--stagger-index": i } as React.CSSProperties}
-                className="stagger-in animate-fade-in-up"
-              >
-                <CardContent className="p-5">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setExpanded((cur) => (cur === n.phone.id ? null : n.phone.id))
-                    }
-                    aria-expanded={expanded === n.phone.id}
-                    className="flex w-full flex-wrap items-start justify-between gap-4 text-left"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <p className="text-lg font-semibold text-neutral-50">
+        <div className="overflow-hidden rounded-[10px] bg-[#161719] shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[720px] text-left">
+              <thead>
+                <tr className="bg-[#2c2c2c] text-[11px] uppercase leading-4 tracking-[0.55px] text-[#a3a3a3]">
+                  <th className="px-6 py-[14px] font-normal">Number</th>
+                  <th className="px-6 py-[14px] font-normal">Extension</th>
+                  <th className="px-6 py-[14px] font-normal">Status</th>
+                  <th className="px-6 py-[14px] font-normal">Duration</th>
+                  <th className="px-6 py-[14px] font-normal">Next Due</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/5">
+                {rows.map((n, i) => {
+                  const sub = n.subscription;
+                  return (
+                    <tr
+                      key={n.phone.id}
+                      style={{ "--stagger-index": i } as React.CSSProperties}
+                      className="stagger-in animate-fade-in-up transition-colors hover:bg-white/[0.02]"
+                    >
+                      <td className="px-6 py-4">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedId(n.phone.id)}
+                          aria-haspopup="dialog"
+                          className="block text-left text-[14px] leading-5 text-white hover:text-[#FF9C4B]"
+                        >
                           +{n.did_number.replace(/^\+/, "")}
-                        </p>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedId(n.phone.id)}
+                          aria-haspopup="dialog"
+                          aria-label={`View details for ${n.did_number}`}
+                          className="mt-1 rounded-[4px] border border-[#2b2e3a] bg-[#1e2027] px-[9px] py-[3px] text-[10px] leading-4 text-[#a3a3a3] transition-colors hover:border-[#FF9C4B]/40 hover:text-white"
+                        >
+                          View
+                        </button>
+                      </td>
+                      <td className="px-6 py-4 text-[14px] text-[rgba(210,210,210,0.8)]">{n.phone.sip_extension}</td>
+                      <td className="px-6 py-4">
                         <StatusBadge status={n.status} />
-                      </div>
-                      <p className="mt-1 text-sm text-neutral-400">
-                        Extension{" "}
-                        <span className="font-mono text-neutral-300">
-                          {n.phone.sip_extension}
-                        </span>
-                        {sub ? ` · ${sub.plan_name}` : ""}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      <div className="text-right">
-                        <p className="text-xs text-neutral-500">Monthly</p>
-                        <p className="font-semibold text-neutral-100">
-                          {formatNGN(sub?.monthly_amount)}
-                        </p>
-                      </div>
-                      <ChevronDown
-                        className={cn(
-                          "h-4 w-4 shrink-0 text-neutral-500 transition-transform duration-200",
-                          expanded === n.phone.id && "rotate-180"
-                        )}
-                      />
-                    </div>
-                  </button>
-
-                  {expanded === n.phone.id && (
-                    <div className="animate-fade-in-up mt-4 border-t border-neutral-800 pt-4">
-                      <p className="mb-3 text-xs text-neutral-500">
-                        SIP credentials — enter these into any deskphone or
-                        softphone
-                      </p>
-                      <SipCredentialsGrid phone={n.phone} didNumber={n.did_number} />
-                    </div>
-                  )}
-
-                  {n.status === "conflict" && (
-                    <p className="mt-4 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2.5 text-sm text-red-400">
-                      This number is not routing calls yet. Our team has been
-                      notified — you will not be charged again until it is live.
-                    </p>
-                  )}
-
-                  {sub && (
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-800 pt-4">
-                      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                        <div>
-                          <p className="text-xs text-neutral-500">Renews</p>
-                          <p className="text-neutral-300">
-                            {formatDate(sub.end_date)}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-neutral-500">Remaining</p>
-                          <p
-                            className={
-                              expiringSoon ? "text-red-400" : "text-neutral-300"
-                            }
-                          >
-                            {days} days
-                          </p>
-                        </div>
-                      </div>
-
-                      <Button
-                        variant={expiringSoon ? "primary" : "outline"}
-                        disabled={renewing === n.phone.id}
-                        onClick={() => renew.mutate(n.phone.id)}
-                      >
-                        {renewing === n.phone.id ? (
-                          <>
-                            <Loader2 className="h-4 w-4 animate-spin" /> Renewing…
-                          </>
-                        ) : (
-                          <>
-                            <RefreshCw className="h-4 w-4" /> Renew 1 month
-                          </>
-                        )}
-                      </Button>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            );
-          })}
+                      </td>
+                      <td className="px-6 py-4 text-[14px] text-[rgba(210,210,210,0.8)]">
+                        {sub ? `${sub.days_remaining ?? 0} days left` : "—"}
+                      </td>
+                      <td className="px-6 py-4 text-[14px] text-[rgba(210,210,210,0.8)]">
+                        {sub?.end_date
+                          ? new Date(sub.end_date).toLocaleDateString("en-NG", {
+                              day: "2-digit",
+                              month: "short",
+                              year: "numeric",
+                            })
+                          : "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
+    </div>
 
+      {selected && (
+        <NumberDetailsDialog
+          number={selected}
+          renewing={renewing === selected.phone.id}
+          onRenew={() => renew.mutate(selected.phone.id)}
+          onInsufficientFunds={setShortfall}
+          onClose={closeDetails}
+          closeOnEscape={shortfall === null}
+        />
+      )}
+
+      {/* Rendered after the details dialog so it stacks on top of it. */}
       {shortfall !== null && wallet.data && (
         <FundWalletDialog
           wallet={wallet.data}
@@ -261,6 +189,6 @@ export default function MyNumbersPage() {
           }}
         />
       )}
-    </div>
+    </>
   );
 }

@@ -4,7 +4,7 @@ import { Calendar } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import SiteFooter from "@/components/landing/site-footer";
 import CTASection from "@/components/landing/cta-section";
-import { blogPosts } from "@/lib/blog-posts";
+import { fetchPosts, formatPostDate } from "@/lib/blog-api";
 
 export const metadata = {
   title: "Blog — GramVoice Deskphone",
@@ -12,7 +12,11 @@ export const metadata = {
     "Ideas, tips, and insights to help you connect with customers and make every business call count.",
 };
 
-export default function BlogsPage() {
+// Always fresh enough: the data fetches revalidate every minute.
+export const revalidate = 60;
+
+export default async function BlogsPage() {
+  const blogPosts = await fetchPosts();
   return (
     <main className="min-h-screen overflow-x-clip bg-black font-sans">
       <SiteHeader />
@@ -51,18 +55,29 @@ export default function BlogsPage() {
 
       {/* Post grid */}
       <section className="px-5 py-16 sm:px-8 lg:px-[99px] lg:py-24">
+        {blogPosts.length === 0 && (
+          <p className="mx-auto max-w-[600px] text-center text-white/60" style={{ fontFamily: "Arial", fontSize: "16px" }}>
+            No articles yet — check back soon.
+          </p>
+        )}
         <div className="mx-auto grid w-full max-w-[1530px] grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[51px] lg:gap-y-[100px]">
           {blogPosts.map((post) => (
             <Link key={post.slug} href={`/blogs/${post.slug}`} className="group flex flex-col gap-4">
               <div className="overflow-hidden rounded-[12px] bg-[#0d0d10] p-3">
                 <div className="relative aspect-[449/314] w-full overflow-hidden rounded-[12px]">
-                  <Image
-                    src={post.image}
-                    alt=""
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 449px"
-                  />
+                  {post.cover_image ? (
+                    // CMS images are plain <img>: they're same-site uploads or editor-supplied URLs,
+                    // not known to next/image's allow-list.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={post.cover_image}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 bg-[#161719]" />
+                  )}
                 </div>
               </div>
 
@@ -72,7 +87,7 @@ export default function BlogsPage() {
                   className="text-white/60"
                   style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "24px", letterSpacing: "-0.28px" }}
                 >
-                  {post.date}
+                  {formatPostDate(post.published_at)}
                 </span>
               </div>
 
