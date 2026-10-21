@@ -11,7 +11,7 @@ import { api } from "@/lib/api";
 import type { OwnedNumber } from "@/lib/types";
 
 const arial = { fontFamily: "Arial, Helvetica, sans-serif" };
-const card = "rounded-[20px] bg-[#16171B] p-6";
+const card = "rounded-[20px] bg-[#16171B] p-4 sm:p-6";
 
 function Badge({ n }: { n: number | string }) {
   return (
@@ -24,8 +24,8 @@ function Badge({ n }: { n: number | string }) {
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
     <section id={id} className={`${card} scroll-mt-6`}>
-      <h2 className="text-[20px] font-bold text-white" style={arial}>{title}</h2>
-      {intro && <p className="mt-1 text-[14px] leading-6 text-neutral-400" style={arial}>{intro}</p>}
+      <h2 className="text-[17px] font-bold text-white sm:text-[20px]" style={arial}>{title}</h2>
+      {intro && <p className="mt-1 text-[12px] leading-5 text-neutral-400 sm:text-[14px] sm:leading-6" style={arial}>{intro}</p>}
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -44,7 +44,7 @@ function Steps({ items }: { items: ReactNode[] }) {
   return (
     <ol className="flex flex-col gap-4">
       {items.map((s, i) => (
-        <li key={i} className="flex gap-3 text-[14px] leading-6 text-neutral-300" style={arial}>
+        <li key={i} className="flex gap-3 text-[12px] leading-5 text-neutral-300 sm:text-[14px] sm:leading-6" style={arial}>
           <Badge n={i + 1} />
           <span className="pt-0.5">{s}</span>
         </li>
@@ -59,23 +59,23 @@ function Steps({ items }: { items: ReactNode[] }) {
 
 function H({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mb-3 text-[24px] font-black uppercase tracking-tight text-black" style={{ fontFamily: "Arial Black, Arial, sans-serif" }}>
+    <h2 className="mb-2 text-[17px] font-black sm:mb-3 sm:text-[24px] uppercase tracking-tight text-black" style={{ fontFamily: "Arial Black, Arial, sans-serif" }}>
       {children}
     </h2>
   );
 }
 
 function Sub({ children }: { children: ReactNode }) {
-  return <h3 className="mb-2 mt-5 text-[17px] font-bold text-black">{children}</h3>;
+  return <h3 className="mb-2 mt-4 text-[14px] font-bold leading-5 text-black sm:mt-5 sm:text-[17px]">{children}</h3>;
 }
 
 function Figure({ src, alt, w, h, className = "" }: { src: string; alt: string; w: number; h: number; className?: string }) {
-  return <Image src={src} alt={alt} width={w} height={h} className={`h-auto w-full ${className}`} sizes="(min-width: 1024px) 520px, 100vw" />;
+  return <Image src={src} alt={alt} width={w} height={h} className={`h-auto w-full ${className}`} sizes="100vw" />;
 }
 
 function Num({ items }: { items: ReactNode[] }) {
   return (
-    <ol className="list-decimal space-y-2.5 pl-6 text-[14px] leading-6 marker:font-normal">
+    <ol className="list-decimal space-y-2 pl-5 text-[12px] leading-5 sm:space-y-2.5 sm:pl-6 sm:text-[14px] sm:leading-6 marker:font-normal">
       {items.map((t, i) => (
         <li key={i}>{t}</li>
       ))}
@@ -85,7 +85,7 @@ function Num({ items }: { items: ReactNode[] }) {
 
 function Page({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-6 rounded-[6px] bg-white p-6 text-black shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:p-8" style={arial}>
+    <div id={id} className="scroll-mt-6 rounded-[6px] bg-white p-4 text-black shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:p-8" style={arial}>
       {children}
     </div>
   );
@@ -93,22 +93,22 @@ function Page({ id, children }: { id?: string; children: ReactNode }) {
 
 function Guide() {
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="flex w-full flex-col gap-6">
       {/* Spread 1: precautions, overview, package */}
       <Page id="box">
         <H>Precautions:</H>
-        <p className="text-[13px] leading-5">
+        <p className="text-[12px] leading-[18px] sm:text-[13px] sm:leading-5">
           <strong>WARNING:</strong> Please DO NOT power cycle the GRP2601/GRP2601P during system boot up or firmware upgrade.
           You may corrupt firmware images and cause the unit to malfunction.
         </p>
-        <p className="mt-3 text-[13px] leading-5">
+        <p className="mt-3 text-[12px] leading-[18px] sm:text-[13px] sm:leading-5">
           <strong>WARNING:</strong> Use only the power adapter included in the GRP2601 package. Using an alternative
           non-qualified power adapter may possibly damage the unit.
         </p>
 
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <H>Overview:</H>
-          <p className="text-[13px] leading-5">
+          <p className="text-[12px] leading-[18px] sm:text-[13px] sm:leading-5">
             Part of the GRP series of Carrier-Grade IP Phones, the GRP2601 is an essential 2-line model designed with
             zero-touch provisioning for mass deployment and easy management. It features a sleek design and a suite of
             next-generation features including 3-way voice conferencing to maximize productivity, EHS support for
@@ -117,7 +117,7 @@ function Guide() {
           </p>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <H>Package contents:</H>
           <Figure src="/manual/package.png" alt="Package contents: phone, handset, stand, Ethernet cable, 5V power adapter, phone cord, quick installation guide" w={1200} h={600} />
         </div>
@@ -126,7 +126,7 @@ function Guide() {
       {/* Spread 2: setup */}
       <Page id="phone">
         <H>Phone setup:</H>
-        <Figure src="/manual/rear.png" alt="Back of the phone: Kensington lock, PC port, power, LAN port, handset port, headset port, wall mount and phone stand" w={1245} h={450} />
+        <Figure src="/manual/rear.png" alt="Back of the phone: Kensington lock, PC port, power, LAN port, handset port, headset port, wall mount and phone stand" w={1245} h={480} />
 
         <Sub>Installing the phone (Wall Mount *sold separately):</Sub>
         <Num
@@ -140,7 +140,7 @@ function Guide() {
         <Figure src="/manual/wall-mount.png" alt="Wall mounting and the handset rest tab" w={1230} h={398} className="mt-3" />
 
         <Sub>Installing the phone (Phone Stand):</Sub>
-        <p className="text-[14px] leading-6">
+        <p className="text-[12px] leading-5 sm:text-[14px] sm:leading-6">
           For installing the phone on the table with the phone stand, attach the phone stand to the bottom of the phone
           where there is a slot for the phone stand. (Upper half, bottom part).
         </p>
@@ -150,7 +150,7 @@ function Guide() {
       {/* Spread 3: connecting + description */}
       <Page id="connect">
         <H>Connecting the phone:</H>
-        <p className="mb-3 text-[14px]">To setup the GRP2601/GRP2601P, follow the steps below:</p>
+        <p className="mb-3 text-[12px] sm:text-[14px]">To setup the GRP2601/GRP2601P, follow the steps below:</p>
         <Num
           items={[
             "Connect the handset and main phone case with the phone cord.",
@@ -160,7 +160,7 @@ function Guide() {
             "Using the phone embedded web server or keypad configuration menu, you can further configure the phone using either a static IP or DHCP.",
           ]}
         />
-        <div className="mt-6">
+        <div className="mt-5 sm:mt-6">
           <H>Phone description:</H>
           <Figure src="/manual/buttons.png" alt="Front of the phone with labelled keys" w={1215} h={600} />
         </div>
@@ -357,7 +357,7 @@ export default function SetupManualPage() {
         ))}
       </nav>
 
-      <div className="flex max-w-[1200px] flex-col gap-6">
+      <div className="flex w-full flex-col gap-6">
         <Guide />
 
         <Section
