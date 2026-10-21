@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import FAQSection from "@/components/faq-section";
+import AddressSearch from "@/components/landing/address-search";
 import SiteHeader from "@/components/landing/site-header";
 import CTASection from "@/components/landing/cta-section";
 import { useQuery } from "@tanstack/react-query";
@@ -19,7 +18,6 @@ import {
   CreditCard,
   Settings,
   Calendar,
-  MapPin,
 } from "lucide-react";
 
 const steps = [
@@ -111,7 +109,6 @@ function FloatTag({
 }
 
 export default function LandingPage() {
-  const router = useRouter();
   const { monthlyFeeLabel } = useRates();
   const posts = useQuery({
     queryKey: ["home-blog"],
@@ -119,13 +116,6 @@ export default function LandingPage() {
     staleTime: 60_000,
   });
   const recentPosts = posts.data?.posts ?? [];
-  const [address, setAddress] = useState("");
-
-  const handleAvailabilitySubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const params = address.trim() ? `?address=${encodeURIComponent(address.trim())}` : "";
-    router.push(`/register${params}`);
-  };
 
   return (
     <main className="min-h-screen overflow-x-clip bg-black font-sans">
@@ -137,6 +127,8 @@ export default function LandingPage() {
         {/* Background Image */}
         <div className="absolute inset-0">
           <Image src="/heroimg.png" alt="Hero Background" fill priority className="object-cover" />
+          {/* Keeps the copy readable over the bright moon on small screens. */}
+          <div className="absolute inset-0 bg-black/40 lg:bg-transparent" />
         </div>
 
         {/* Content */}
@@ -200,37 +192,7 @@ export default function LandingPage() {
             </p>
 
             {/* Availability search */}
-            <form
-              onSubmit={handleAvailabilitySubmit}
-              className="mx-auto flex w-full max-w-[690px] flex-col items-stretch gap-3 rounded-2xl border-[0.5px] border-white/10 bg-[#0D0D10] p-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-[20px] sm:p-0"
-              style={{ minHeight: "72px" }}
-            >
-              <div className="flex flex-1 items-center gap-2 px-4 py-2 sm:py-0">
-                <MapPin className="h-5 w-5 shrink-0 text-white/50" />
-                <input
-                  type="text"
-                  value={address}
-                  onChange={(e) => setAddress(e.target.value)}
-                  placeholder="Enter Business delivery address"
-                  className="w-full bg-transparent text-white placeholder-white/50 outline-none"
-                  style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.16px" }}
-                />
-              </div>
-              <button
-                type="submit"
-                className="flex shrink-0 items-center justify-center rounded-[10px] bg-[#FF9C4B] font-normal text-white transition-colors hover:bg-white hover:text-black sm:mr-[10px]"
-                style={{
-                  width: "131px",
-                  height: "48px",
-                  fontFamily: "Arial",
-                  fontSize: "16px",
-                  lineHeight: "28px",
-                  letterSpacing: "-0.54px",
-                }}
-              >
-                Get Availability
-              </button>
-            </form>
+            <AddressSearch />
           </div>
         </div>
       </section>

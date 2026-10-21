@@ -19,6 +19,7 @@ import {
   type OrderState,
 } from "@/lib/device-order";
 import { ERR_PRICE_CHANGED, placeDeviceOrder } from "@/lib/device-orders";
+import { loadServiceLocation } from "@/lib/service-location";
 import type { InsufficientFunds, Wallet } from "@/lib/types";
 
 const EMPTY_CUSTOMER: CustomerInfo = {
@@ -26,7 +27,7 @@ const EMPTY_CUSTOMER: CustomerInfo = {
   contactName: "",
   phone: "",
   email: "",
-  deliveryAddress: "No 24 Osonagama Estate Uyo, Akwa Ibom",
+  deliveryAddress: "",
 };
 
 export default function CheckoutPage() {
@@ -68,6 +69,12 @@ export default function CheckoutPage() {
     }));
   }, [user]);
 
+  // Start from the address typed on the landing page, if any.
+  useEffect(() => {
+    const where = loadServiceLocation();
+    if (where) setCustomer((c) => ({ ...c, deliveryAddress: c.deliveryAddress || where }));
+  }, []);
+
   useEffect(() => {
     const saved = loadOrder();
     if (!saved) {
@@ -80,7 +87,7 @@ export default function CheckoutPage() {
   if (!order || !user) return null;
 
   const summary = computeOrderSummary(order, rates?.monthly_plan_fee ?? 0);
-  const canSubmit = customer.companyName.trim().length > 0 && agreed;
+  const canSubmit = customer.companyName.trim().length > 0 && customer.deliveryAddress.trim().length > 0 && agreed;
 
   const field = (key: keyof CustomerInfo) => ({
     value: customer[key],
