@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, ChevronDown } from "lucide-react";
 import PageHeader from "@/components/dashboard/page-header";
-import { CopyField } from "@/components/ui/copy-field";
+import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
 import { api } from "@/lib/api";
 import type { OwnedNumber } from "@/lib/types";
 
@@ -297,8 +297,6 @@ function SipDetails() {
     );
   }
   const line = list[Math.min(pick, list.length - 1)];
-  const p = line.phone;
-  const port = String(p.sip_port ?? 5060);
 
   return (
     <div className="flex flex-col gap-4">
@@ -318,14 +316,9 @@ function SipDetails() {
           ))}
         </div>
       )}
-      <div className="grid gap-3 sm:grid-cols-2">
-        <CopyField variant="panel" label="SIP Server" value={p.sip_server ?? ""} />
-        <CopyField variant="panel" label="Port" value={port} />
-        <CopyField variant="panel" label="SIP User ID" value={p.sip_extension} />
-        <CopyField variant="panel" label="Authenticate ID" value={p.sip_extension} />
-        <CopyField variant="panel" label="Authenticate Password" value={p.sip_password} secret />
-        <CopyField variant="panel" label="Name (shown on screen)" value={p.caller_id ?? line.did_number} />
-      </div>
+      {/* Same component and field labels as Settings / My Numbers, matched to the
+          phone's own Account Settings page — never a dashboard-only shorthand. */}
+      <SipCredentialsGrid phone={line.phone} didNumber={line.did_number} variant="panel" />
     </div>
   );
 }
