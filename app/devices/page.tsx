@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Pencil } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import SiteFooter from "@/components/landing/site-footer";
+import ServiceLocation from "@/components/devices/service-location";
 import MonthlyFee from "@/components/monthly-fee";
 
 export const metadata = {
@@ -94,36 +94,7 @@ export default function DevicesPage() {
 
       {/* Service location */}
       <section className="px-5 pb-16 sm:px-8 lg:px-[100px] lg:pb-24">
-        <div className="relative mx-auto flex w-full max-w-[1528px] flex-col items-start gap-6 overflow-hidden rounded-[20px] bg-[#0D0D10] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 lg:p-11">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 opacity-60"
-            style={{ backgroundImage: "url('/devices-service-glow.svg')", backgroundSize: "cover" }}
-          />
-
-          <div className="relative flex items-center gap-4">
-            <div className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#161719] sm:h-[75px] sm:w-[75px]">
-              <MapPin className="h-6 w-6 text-white sm:h-8 sm:w-8" />
-            </div>
-            <div className="flex flex-col gap-1" style={{ fontFamily: "Arial" }}>
-              <span className="text-white/70" style={{ fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}>
-                Service location
-              </span>
-              <span className="text-white" style={{ fontSize: "clamp(18px, 2.5vw, 24px)", lineHeight: "1.3" }}>
-                No 24 Osonagama Estate Uyo, Akwa Ibom
-              </span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            className="relative flex h-[50px] w-full shrink-0 items-center justify-center gap-1.5 rounded-full bg-white font-semibold text-black transition-colors hover:bg-[#FF9C4B] hover:text-white sm:h-[58px] sm:w-[138px]"
-            style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.32px" }}
-          >
-            <Pencil className="h-5 w-5" />
-            Change
-          </button>
-        </div>
+        <ServiceLocation />
       </section>
 
       {/* Lineup heading */}

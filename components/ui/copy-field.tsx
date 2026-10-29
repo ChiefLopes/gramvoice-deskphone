@@ -13,12 +13,15 @@ export function CopyField({
   label,
   value,
   secret,
+  hint,
   className,
   variant = "default",
 }: {
   label: string;
   value: string;
   secret?: boolean;
+  /** Small note under the label, e.g. "Same as SIP User ID" — for a field the phone asks for twice. */
+  hint?: string;
   className?: string;
   /** "panel" is the roomier tile used inside the number-details dialog. */
   variant?: "default" | "panel";
@@ -49,7 +52,10 @@ export function CopyField({
         className
       )}
     >
-      <p className={panel ? "text-[11px] leading-4 text-[#a3a3a3]" : "mb-1 text-xs text-neutral-500"}>{label}</p>
+      <p className={panel ? "text-[11px] leading-4 text-[#a3a3a3]" : "mb-1 text-xs text-neutral-500"}>
+        {label}
+        {hint && <span className="ml-1.5 text-neutral-600">· {hint}</span>}
+      </p>
       <div className="flex items-center gap-2">
         <p
           className={cn(
