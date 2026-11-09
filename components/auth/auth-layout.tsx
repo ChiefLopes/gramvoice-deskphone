@@ -19,7 +19,11 @@ export default function AuthLayout({
   panelPosition?: string;
 }) {
   return (
-    <main className="min-h-screen bg-black font-sans lg:flex lg:items-stretch">
+    <main
+      // Not yet converted to the theme tokens — pinned dark. See app/globals.css.
+      data-surface="dark"
+      className="min-h-screen bg-black font-sans lg:flex lg:items-stretch"
+    >
       {/* Form column */}
       <div className="flex min-h-screen w-full flex-col px-5 py-10 sm:px-8 lg:w-[44%] lg:shrink-0 lg:px-12 lg:py-10 xl:px-16">
         <Link href="/" className="inline-flex w-fit shrink-0 items-center">

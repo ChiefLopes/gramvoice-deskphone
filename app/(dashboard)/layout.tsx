@@ -76,7 +76,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#000001]">
+      <div data-surface="dark" className="flex min-h-screen items-center justify-center bg-[#000001]">
         <Loader3D className="text-2xl" />
       </div>
     );
@@ -86,7 +86,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   // The onboarding route renders without the shell — there is nothing to
   // navigate to until it is finished.
   if (!user.onboarded) {
-    return <div className="min-h-screen bg-[#000001]">{children}</div>;
+    return <div data-surface="dark" className="min-h-screen bg-[#000001]">{children}</div>;
   }
 
   const sidebarProps = {
@@ -98,7 +98,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   return (
-    <div className="min-h-screen bg-[#000001] font-[Arial,Helvetica,sans-serif]">
+    <div
+      // The dashboard is not yet converted to the theme tokens — pinned dark so
+      // it renders exactly as before on a light device theme.
+      data-surface="dark"
+      className="min-h-screen bg-[#000001] font-[Arial,Helvetica,sans-serif]"
+    >
       {/* Desktop sidebar — always visible from lg up. */}
       <aside className="fixed inset-y-0 left-0 hidden w-[278px] flex-col px-[30px] pb-[22px] pt-10 lg:flex">
         <Link href="/dashboard" className="mb-[50px] flex w-fit items-center">

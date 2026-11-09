@@ -6,9 +6,36 @@ const config: Config = {
     "./components/**/*.{ts,tsx}",
     "./lib/**/*.{ts,tsx}",
   ],
+  // Themes follow the device by default (the `prefers-color-scheme` block in
+  // globals.css drives the tokens). These selectors exist so a `dark:`
+  // variant can still be written for the cases a token cannot express —
+  // swapping an image source, say — and so a future explicit toggle
+  // (`data-theme="dark"` on <html>) works without touching call sites.
+  darkMode: ["variant", [
+    "@media (prefers-color-scheme: dark) { &:where(:root:not([data-theme=light]) *, :root:not([data-theme=light])) }",
+    "&:where(:root[data-theme=dark] *, :root[data-theme=dark])",
+    "&:where([data-surface=dark] *, [data-surface=dark])",
+  ]],
   theme: {
     extend: {
       colors: {
+        // Semantic tokens — see the header comment in app/globals.css for how
+        // the light/dark/always-dark values are resolved. Using the
+        // `<alpha-value>` form keeps Tailwind's opacity modifiers working, so
+        // `text-fg/70` is a valid (and very common) utility here.
+        surface: {
+          DEFAULT: "rgb(var(--surface) / <alpha-value>)",
+          raised: "rgb(var(--surface-raised) / <alpha-value>)",
+          sunken: "rgb(var(--surface-sunken) / <alpha-value>)",
+        },
+        fg: {
+          DEFAULT: "rgb(var(--fg) / <alpha-value>)",
+          muted: "rgb(var(--fg-muted) / <alpha-value>)",
+        },
+        line: {
+          DEFAULT: "rgb(var(--line) / <alpha-value>)",
+          strong: "rgb(var(--line-strong) / <alpha-value>)",
+        },
         brand: {
           DEFAULT: "#FF9C4B",
           50: "#FFF8F0",
@@ -32,7 +59,11 @@ const config: Config = {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 4px 12px rgba(0,0,0,0.4), 0 2px 4px rgba(255, 156, 75, 0.1)",
+        // Theme-dependent: a 40%-black card shadow is right on near-black but
+        // reads as a bruise on white, so the actual values live in
+        // globals.css and flip with the theme. The brand glows are the same
+        // in both — orange on white still glows.
+        card: "var(--shadow-card)",
         glow: "0 20px 60px -15px rgba(255, 156, 75, 0.4)",
         "glow-sm": "0 10px 30px -10px rgba(255, 156, 75, 0.3)",
       },

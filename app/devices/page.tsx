@@ -50,7 +50,12 @@ const phones = [
 
 export default function DevicesPage() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-black font-sans">
+    <main
+      // Not yet converted to the theme tokens. Pinned dark so a light device
+      // theme cannot give it a white ground while its text is still hard-coded
+      // white. Remove this attribute as part of converting the page.
+      data-surface="dark"
+      className="min-h-screen overflow-x-clip bg-black font-sans">
       <Suspense fallback={null}>
         <ScrollToOfferings />
       </Suspense>

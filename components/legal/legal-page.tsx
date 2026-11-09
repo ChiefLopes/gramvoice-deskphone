@@ -8,7 +8,12 @@ const body = "text-[14px] leading-[22px] text-white/70";
 /** Shared layout for the Privacy Policy and Terms of Service pages. */
 export default function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
-    <main className="min-h-screen overflow-x-clip bg-black font-sans">
+    <main
+      // Not yet converted to the theme tokens. Pinned dark so a light device
+      // theme cannot give it a white ground while its text is still hard-coded
+      // white. Remove this attribute as part of converting the page.
+      data-surface="dark"
+      className="min-h-screen overflow-x-clip bg-black font-sans">
       <SiteHeader />
 
       <section className="px-5 pb-24 pt-32 sm:px-8 sm:pt-40 lg:pt-[190px]" style={arial}>

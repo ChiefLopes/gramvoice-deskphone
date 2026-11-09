@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Menu, X } from "lucide-react";
+import { NavLogo } from "@/components/branding/logo";
 
 // Hash targets are anchored to "/" so the nav works from every page, not just
 // the landing page.
@@ -21,9 +21,14 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
 
   return (
     <header
+      // The overlay variant floats over the hero artwork, which is dark in both
+      // themes, so it keeps dark tokens regardless of the device theme. The
+      // sticky variant (only /devices) is a real bar on the page ground and
+      // follows the theme.
+      data-surface={sticky ? undefined : "dark"}
       className={
         sticky
-          ? "sticky top-0 z-50 w-full border-b border-white/10 bg-black"
+          ? "sticky top-0 z-50 w-full border-b border-line bg-surface"
           : "absolute top-0 z-50 w-full"
       }
     >
@@ -34,19 +39,12 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
       >
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center">
-          <Image
-            src="/nav-logo.png"
-            alt="Gramvoice"
-            width={220}
-            height={45}
-            className="h-9 w-auto lg:h-[45px] lg:w-[220px]"
-            priority
-          />
+          <NavLogo className="h-9 w-auto lg:h-[45px] lg:w-[220px]" priority />
         </Link>
 
         {/* Center Nav Links */}
         <nav
-          className="hidden items-center gap-[25px] text-white lg:flex"
+          className="hidden items-center gap-[25px] text-fg lg:flex"
           style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
         >
           {navLinks.map((link) => (
@@ -60,7 +58,7 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
         <div className="hidden items-center gap-[30px] lg:flex">
           <Link href="/login">
             <button
-              className="text-white transition-colors hover:text-[#FF9C4B]"
+              className="text-fg transition-colors hover:text-[#FF9C4B]"
               style={{ fontFamily: "Arial", fontSize: "16px" }}
             >
               Log in
@@ -68,7 +66,7 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
           </Link>
           <Link href="/register">
             <button
-              className="h-[46px] w-[130px] rounded-[100px] bg-white text-black font-semibold transition-all hover:bg-[#FF9C4B] hover:text-white"
+              className="h-[46px] w-[130px] rounded-[100px] bg-fg text-surface font-semibold transition-all hover:bg-[#FF9C4B] hover:text-white"
               style={{ fontFamily: "Arial", fontSize: "16px" }}
             >
               Get Started
@@ -80,7 +78,7 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
         <button
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-white lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-fg lg:hidden"
         >
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -88,22 +86,22 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
 
       {/* Mobile menu panel */}
       {menuOpen && (
-        <div className="mx-5 mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-neutral-950/95 p-5 backdrop-blur-xl sm:mx-8 lg:hidden">
+        <div className="mx-5 mt-2 flex flex-col gap-1 rounded-2xl border border-line bg-surface/95 p-5 backdrop-blur-xl sm:mx-8 lg:hidden">
           <nav className="flex flex-col gap-4 py-2" style={{ fontFamily: "Arial", fontSize: "16px" }}>
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-white/90 transition-colors hover:text-[#FF9C4B]"
+                className="text-fg/90 transition-colors hover:text-[#FF9C4B]"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-2 flex flex-col gap-3 border-t border-white/10 pt-4">
+          <div className="mt-2 flex flex-col gap-3 border-t border-line pt-4">
             <Link href="/login" onClick={() => setMenuOpen(false)}>
-              <button className="w-full rounded-full border border-white/20 py-3 text-white" style={{ fontFamily: "Arial", fontSize: "16px" }}>
+              <button className="w-full rounded-full border border-line-strong py-3 text-fg" style={{ fontFamily: "Arial", fontSize: "16px" }}>
                 Log in
               </button>
             </Link>

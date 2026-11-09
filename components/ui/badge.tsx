@@ -1,11 +1,14 @@
 import { cn } from "@/lib/utils";
 
+// The 400-weight text colours were picked against a near-black ground; on a
+// light surface they fail contrast, so each tone darkens by two steps in the
+// light theme and keeps its original value under `dark:`.
 const tones = {
-  green: "bg-emerald-500/10 text-emerald-400 ring-emerald-500/20",
-  orange: "bg-brand-soft text-brand ring-brand/25",
-  gray: "bg-neutral-800 text-neutral-400 ring-neutral-700",
-  red: "bg-red-500/10 text-red-400 ring-red-500/20",
-  blue: "bg-sky-500/10 text-sky-400 ring-sky-500/20",
+  green: "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-400",
+  orange: "bg-brand-soft text-brand-700 ring-brand/25 dark:text-brand",
+  gray: "bg-fg/5 text-fg-muted ring-line-strong",
+  red: "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400",
+  blue: "bg-sky-500/10 text-sky-700 ring-sky-500/20 dark:text-sky-400",
 };
 
 export function Badge({
