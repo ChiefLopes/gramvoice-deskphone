@@ -4,11 +4,11 @@ import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import { useRates } from "@/lib/use-rates";
 import { useRouter, useSearchParams } from "next/navigation";
+import { api } from "@/lib/api";
 import { Minus, Pencil, Plus, Wifi } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import OrderSummaryCard from "@/components/devices/order-summary";
 import {
-  ACCESSORIES,
   DEVICES,
   INTERNET_ADDON,
   computeOrderSummary,
@@ -49,15 +49,46 @@ function ConfigureContent() {
     if (order) saveOrder(order);
   }, [order]);
 
-  if (!order) return null;
+  const device = order ? DEVICES[order.deviceId] : null;
+  const summary = order ? computeOrderSummary(order, rates?.monthly_plan_fee ?? 0) : null;
 
-  const device = DEVICES[order.deviceId];
-  const summary = computeOrderSummary(order, rates?.monthly_plan_fee ?? 0);
+  const maxNumbers = device ? (device.id === "standard" ? 2 : 1) : 1;
+  const [numbers, setNumbers] = useState<string[]>(order?.numbers ?? []);
+  const [availableNumbers, setAvailableNumbers] = useState<Array<{ id: string; number: string }>>([]);
+  const [org, setOrgState] = useState(order?.organizationId ?? "");
+  const [numbersError, setNumbersError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    api
+      .get<{ dids: Array<{ id: string; number: string }> }>("/api/store/dids")
+      .then(({ dids }) => {
+        if (!cancelled) setAvailableNumbers(dids);
+      })
+      .catch((err) => {
+        if (!cancelled) setNumbersError(err instanceof Error ? err.message : "Could not load numbers");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (!order || !device || !summary) return null;
 
   const setQuantity = (quantity: number) => setOrder({ ...order, quantity: Math.max(1, quantity) });
 
-  const setAccessoryQty = (id: string, qty: number) =>
-    setOrder({ ...order, accessories: { ...order.accessories, [id]: Math.max(0, qty) } });
+  const toggleNumber = (number: string) => {
+    const next = numbers.includes(number)
+      ? numbers.filter((n) => n !== number)
+      : [...numbers, number];
+    setNumbers(next);
+    setOrder({ ...order, numbers: next });
+  };
+
+  const setOrganization = (value: string) => {
+    setOrgState(value);
+    setOrder({ ...order, organizationId: value || undefined });
+  };
 
   return (
     <main className="min-h-screen overflow-x-clip bg-black font-sans">
@@ -75,7 +106,7 @@ function ConfigureContent() {
             className="max-w-[650px] text-white/70"
             style={{ fontFamily: "Arial", fontSize: "18px", lineHeight: "24px", letterSpacing: "-0.16px" }}
           >
-            Add accessories, optional managed internet, and set the number of phones your business needs. Your
+            Optional managed internet, and set the number of phones your business needs. Your
             total updates instantly.
           </p>
         </div>
@@ -130,6 +161,88 @@ function ConfigureContent() {
               </div>
             </div>
 
+            {/* Phone numbers */}
+            <div className="flex flex-col gap-6 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:p-9">
+              <div className="flex flex-col gap-[6px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
+                <span className="text-white" style={{ fontSize: "24px", lineHeight: "1.3" }}>
+                  Phone numbers
+                </span>
+                <span className="text-white/70" style={{ fontSize: "16px", lineHeight: "24px" }}>
+                  Choose {maxNumbers} number{maxNumbers > 1 ? "s" : ""} for this line.{" "}
+                  {device.id === "standard" ? "GramVoice Connect supports up to two numbers." : "GramVoice Go supports one number."}
+                </span>
+              </div>
+
+              {/* Organization */}
+              <div className="mt-4 flex flex-col gap-2">
+                <label className="text-white" style={{ fontFamily: "Arial", fontSize: "16px" }}>
+                  Organization *
+                </label>
+                <input
+                  value={org}
+                  onChange={(e) => setOrganization(e.target.value)}
+                  placeholder="Your organization / business name"
+                  className={inputClass}
+                />
+                <p className="text-white/60" style={{ fontFamily: "Arial", fontSize: "13px", lineHeight: "1.5" }}>
+                  One IP phone per organization. An account can belong to multiple organizations.
+                </p>
+              </div>
+
+              {/* Number grid */}
+              {numbersError ? (
+                <p className="text-[#FF9C4B]/80" style={{ fontFamily: "Arial", fontSize: "14px" }}>
+                  Couldn't load numbers: {numbersError}. Enter a number manually on checkout instead.
+                </p>
+              ) : availableNumbers.length === 0 ? (
+                <p className="text-white/60" style={{ fontFamily: "Arial", fontSize: "14px" }}>
+                  No numbers available right now.
+                </p>
+              ) : (
+                <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                  {availableNumbers.map((did) => {
+                    const selected = numbers.includes(did.id);
+                    const disabled = !selected && numbers.length >= maxNumbers;
+                    return (
+                      <button
+                        key={did.id}
+                        type="button"
+                        onClick={() => !disabled && toggleNumber(did.id)}
+                        aria-pressed={selected}
+                        disabled={disabled}
+                        className={`flex h-[48px] flex-col items-center justify-center gap-2 rounded-[12px] border p-3 transition-colors ${
+                          selected
+                            ? "border-[#FF9C4B] bg-[#FF9C4B]/10 text-[#FF9C4B]"
+                            : disabled
+                              ? "border-white/5 bg-[#0D0D10]/50 text-white/30 cursor-not-allowed"
+                              : "border-white/10 bg-[#0D0D10] text-white hover:border-[#FF9C4B]/50"
+                        }`}
+                        style={{ fontFamily: "Arial", fontSize: "15px", letterSpacing: "-0.16px" }}
+                      >
+                        <span style={{ fontSize: "16px", fontWeight: 600 }}>{did.number}</span>
+                        {selected && <span className="text-[10px]">✓</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {numbers.length > 0 && (
+                <p className="mt-2 text-white/70" style={{ fontFamily: "Arial", fontSize: "14px" }}>
+                  Selected:{numbers.map((n) => " " + n).join(",")}
+                </p>
+              )}
+              {numbers.length > 0 && numbers.length < maxNumbers && (
+                <p className="mt-1 text-[#FF9C4B]/70 text-[13px]" style={{ fontFamily: "Arial" }}>
+                  You can select {maxNumbers - numbers.length} more number{numbers.length === maxNumbers - 1 ? "" : "s"}.
+                </p>
+              )}
+              {numbers.length === maxNumbers && maxNumbers > 1 && (
+                <p className="mt-1 text-[#FF9C4B]/70 text-[13px]" style={{ fontFamily: "Arial" }}>
+                  Maximum number of lines reached for this device.
+                </p>
+              )}
+            </div>
+
             {/* Internet addon */}
             <div className="flex flex-col gap-5 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9">
               <div className="flex items-start gap-[21px]">
@@ -151,57 +264,6 @@ function ConfigureContent() {
               <Toggle checked={order.internet} onChange={(internet) => setOrder({ ...order, internet })} />
             </div>
 
-            {/* Accessories */}
-            <div className="flex flex-col gap-6 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:p-9">
-              <div className="flex flex-col gap-[6px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                <span className="text-white" style={{ fontSize: "26px", lineHeight: "1.3" }}>
-                  Accessories Compatible with {device.name.replace("GramVoice ", "")}
-                </span>
-                <span className="text-white/70" style={{ fontSize: "16px", lineHeight: "24px" }}>
-                  Add cables, headsets, and mounting hardware.
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-6 divide-y divide-white/10">
-                {ACCESSORIES.map((accessory) => {
-                  const qty = order.accessories[accessory.id] || 0;
-                  return (
-                    <div key={accessory.id} className="flex flex-col items-start justify-between gap-4 pt-[31px] first:pt-0 sm:flex-row sm:items-center">
-                      <div className="flex items-center gap-[21px]">
-                        <div className="relative h-[80px] w-[80px] shrink-0 overflow-hidden rounded-[31.5px]">
-                          <Image src={accessory.image} alt={accessory.name} fill className="object-cover" sizes="80px" />
-                        </div>
-                        <div className="flex max-w-[533px] flex-col gap-[6px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                          <span className="text-white" style={{ fontSize: "24px", lineHeight: "1.1" }}>
-                            {accessory.name}
-                          </span>
-                          <span className="text-[#d2d2d2]" style={{ fontSize: "16px", lineHeight: "24px" }}>
-                            {accessory.description}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-[12px]">
-                        <span className="text-white" style={{ fontFamily: "Arial", fontSize: "24px", letterSpacing: "-0.16px" }}>
-                          {formatNaira(accessory.price)}
-                        </span>
-                        {qty > 0 ? (
-                          <Stepper value={qty} onChange={(v) => setAccessoryQty(accessory.id, v)} min={0} />
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => setAccessoryQty(accessory.id, 1)}
-                            className="flex h-[58px] w-[87px] shrink-0 items-center justify-center rounded-[100px] border-[0.2px] border-[rgba(79,79,79,0.8)] bg-[#161719] text-white transition-colors hover:border-[#FF9C4B]/50 hover:text-[#FF9C4B]"
-                            style={{ fontFamily: "Arial", fontSize: "22px", letterSpacing: "-0.32px" }}
-                          >
-                            Add
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
           </div>
 
           {/* Right column — order summary */}
@@ -265,6 +327,9 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
     </button>
   );
 }
+
+const inputClass =
+  "h-[61px] w-full rounded-[10px] border-[0.5px] border-white/10 bg-[#0D0D10] px-4 text-white placeholder-[#a9a9a9] outline-none transition-colors focus:border-[#FF9C4B]/50";
 
 export default function ConfigurePage() {
   return (
