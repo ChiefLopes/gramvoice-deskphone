@@ -14,6 +14,7 @@ import { Skeleton } from "@/components/ui/states";
 import { FundWalletDialog } from "@/components/wallet/fund-wallet";
 import { TransactionsDialog } from "@/components/wallet/transactions-dialog";
 import NotificationBell from "@/components/notifications/notification-bell";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { NavLogo } from "@/components/branding/logo";
 
 const nav = [
@@ -121,7 +122,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <Link href="/dashboard" className="flex flex-1 items-center">
           <NavLogo className="h-8 w-auto" priority />
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
           <NotificationBell />
           <AccountMenu user={user} onLogout={logout} />
         </div>
@@ -155,6 +157,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <header className="hidden h-[103px] items-center justify-between lg:flex">
           <OrgBadge user={user} />
           <div className="flex items-center gap-4">
+            <ThemeToggle />
             <NotificationBell />
             <AccountMenu user={user} onLogout={logout} />
           </div>

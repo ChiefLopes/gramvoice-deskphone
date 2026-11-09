@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { NavLogo } from "@/components/branding/logo";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 // Hash targets are anchored to "/" so the nav works from every page, not just
 // the landing page.
@@ -64,7 +65,8 @@ export default function SiteHeader({
         </nav>
 
         {/* Right buttons (desktop) */}
-        <div className="hidden items-center gap-[30px] lg:flex">
+        <div className="hidden items-center gap-[22px] lg:flex">
+          <ThemeToggle className="-mr-1" />
           <Link href="/login">
             <button
               className="text-fg transition-colors hover:text-accent"
@@ -83,14 +85,17 @@ export default function SiteHeader({
           </Link>
         </div>
 
-        {/* Mobile menu toggle */}
+        {/* Mobile: theme + menu */}
+        <div className="flex items-center gap-1 lg:hidden">
+        <ThemeToggle />
         <button
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           onClick={() => setMenuOpen((o) => !o)}
-          className="flex h-10 w-10 items-center justify-center rounded-full text-fg lg:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-fg"
         >
           {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
+        </div>
       </div>
 
       {/* Mobile menu panel */}
