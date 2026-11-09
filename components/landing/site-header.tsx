@@ -16,12 +16,22 @@ const navLinks = [
   { href: "/contact", label: "Contact Us" },
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="absolute top-0 z-50 w-full">
-      <div className="mx-auto flex max-w-[1732px] items-center justify-between px-5 py-6 sm:px-8 lg:px-[101px] lg:py-[50px]">
+    <header
+      className={
+        sticky
+          ? "sticky top-0 z-50 w-full border-b border-white/10 bg-black"
+          : "absolute top-0 z-50 w-full"
+      }
+    >
+      <div
+        className={`mx-auto flex max-w-[1732px] items-center justify-between px-5 sm:px-8 lg:px-[101px] ${
+          sticky ? "py-3 lg:py-4" : "py-6 lg:py-[50px]"
+        }`}
+      >
         {/* Logo */}
         <Link href="/" className="flex shrink-0 items-center">
           <Image

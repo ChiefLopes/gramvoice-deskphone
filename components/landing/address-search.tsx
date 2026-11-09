@@ -19,7 +19,7 @@ export default function AddressSearch() {
       return;
     }
     saveServiceLocation(text);
-    router.push("/devices");
+    router.push("/devices?scroll=fixed");
   };
 
   return (
