@@ -121,7 +121,7 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       {/* Nav */}
-      <SiteHeader onDark />
+      <SiteHeader onDark sticky />
 
       {/* Hero */}
       {/* Hero stays dark in both themes: heroimg.png is a baked-dark space scene
@@ -129,7 +129,7 @@ export default function LandingPage() {
           light design treats it as a dark band rather than fighting it. */}
       <section
         data-surface="dark"
-        className="relative flex h-[100svh] min-h-[640px] w-full items-center bg-surface pt-28 lg:pt-0"
+        className="relative flex h-[100svh] min-h-[640px] w-full items-center bg-surface"
       >
         {/* Background Image */}
         <div className="absolute inset-0">

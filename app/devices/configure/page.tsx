@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useRates } from "@/lib/use-rates";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
-import { Minus, Pencil, Plus, Wifi } from "lucide-react";
+import { Minus, Pencil, Plus, Wifi, ChevronDown, Check } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import OrderSummaryCard from "@/components/devices/order-summary";
 import {
@@ -77,12 +77,9 @@ function ConfigureContent() {
 
   const setQuantity = (quantity: number) => setOrder({ ...order, quantity: Math.max(1, quantity) });
 
-  const toggleNumber = (number: string) => {
-    const next = numbers.includes(number)
-      ? numbers.filter((n) => n !== number)
-      : [...numbers, number];
-    setNumbers(next);
-    setOrder({ ...order, numbers: next });
+  const setSelectedNumbers = (ids: string[]) => {
+    setNumbers(ids);
+    setOrder({ ...order, numbers: ids });
   };
 
   const setOrganization = (value: string) => {
@@ -189,7 +186,7 @@ function ConfigureContent() {
                 </p>
               </div>
 
-              {/* Number grid */}
+              {/* Number dropdown */}
               {numbersError ? (
                 <p className="text-accent/80" style={{ fontFamily: "Arial", fontSize: "14px" }}>
                   Couldn't load numbers: {numbersError}. Enter a number manually on checkout instead.
@@ -199,31 +196,18 @@ function ConfigureContent() {
                   No numbers available right now.
                 </p>
               ) : (
-                <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                  {availableNumbers.map((did) => {
-                    const selected = numbers.includes(did.id);
-                    const disabled = !selected && numbers.length >= maxNumbers;
-                    return (
-                      <button
-                        key={did.id}
-                        type="button"
-                        onClick={() => !disabled && toggleNumber(did.id)}
-                        aria-pressed={selected}
-                        disabled={disabled}
-                        className={`flex h-[48px] flex-col items-center justify-center gap-2 rounded-[12px] border p-3 transition-colors ${
-                          selected
-                            ? "border-[#FF9C4B] bg-[#FF9C4B]/10 text-accent"
-                            : disabled
-                              ? "border-line bg-surface-raised/50 text-fg/30 cursor-not-allowed"
-                              : "border-line bg-surface-raised text-fg hover:border-[#FF9C4B]/50"
-                        }`}
-                        style={{ fontFamily: "Arial", fontSize: "15px", letterSpacing: "-0.16px" }}
-                      >
-                        <span style={{ fontSize: "16px", fontWeight: 600 }}>{did.number}</span>
-                        {selected && <span className="text-[10px]">✓</span>}
-                      </button>
-                    );
-                  })}
+                <div className="mt-4">
+                  <NumberSelect
+                    value={numbers}
+                    onChange={setSelectedNumbers}
+                    options={availableNumbers}
+                    max={maxNumbers}
+                    placeholder={
+                      maxNumbers === 1
+                        ? "Choose a number"
+                        : `Choose up to ${maxNumbers} numbers`
+                    }
+                  />
                 </div>
               )}
               {numbers.length > 0 && (
@@ -330,6 +314,99 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
 
 const inputClass =
   "h-[61px] w-full rounded-[10px] border-[0.5px] border-line bg-surface-raised px-4 text-fg placeholder-fg-muted outline-none transition-colors focus:border-[#FF9C4B]/50";
+
+function NumberSelect({
+  value,
+  onChange,
+  options,
+  max,
+  placeholder,
+  disabled = false,
+}: {
+  value: string[];
+  onChange: (ids: string[]) => void;
+  options: Array<{ id: string; number: string }>;
+  max: number;
+  placeholder: string;
+  disabled?: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const selectedIds = new Set(value);
+
+  const toggle = (id: string) => {
+    if (disabled) return;
+    if (selectedIds.has(id)) {
+      onChange(value.filter((n) => n !== id));
+    } else if (max === 1) {
+      onChange([id]);
+    } else if (value.length < max) {
+      onChange([...value, id]);
+    }
+  };
+
+  return (
+    <div className="relative w-full" style={{ fontFamily: "Arial" }}>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        className="relative w-full h-[61px] items-center gap-3 rounded-[10px] border-[0.5px] border-line bg-surface-raised px-4 text-fg outline-none transition-colors focus-visible:border-[#FF9C4B]/50 focus-visible:ring-1 focus-visible:ring-[#FF9C4B]/50 disabled:bg-surface-raised/50 disabled:text-fg/30 disabled:cursor-not-allowed"
+        disabled={disabled}
+        style={{
+          fontSize: "16px",
+          letterSpacing: "-0.16px",
+          textAlign: "left",
+        }}
+      >
+        <span className="max-w-[calc(100%-40px)] truncate">
+          {value.length === 0 ? placeholder : value.join(", ")}
+        </span>
+        <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      <div
+        className={`absolute z-50 w-full overflow-hidden rounded-[10px] border border-line bg-surface-raised shadow-lg text-fg transition-all duration-300 ease-out ${
+          open
+            ? "mt-1 opacity-100 max-h-[500px] pointer-events-auto"
+            : "mt-0 opacity-0 max-h-0 -translate-y-1 pointer-events-none"
+        }`}
+        role="listbox"
+        aria-label="Available phone numbers"
+      >
+          {options.length === 0 ? (
+            <div className="px-4 py-3 text-fg/60 text-sm">No numbers available.</div>
+          ) : (
+            options.map((opt) => {
+              const selected = selectedIds.has(opt.id);
+              const atMax = value.length >= max && !selected;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  onClick={() => toggle(opt.id)}
+                  disabled={disabled || atMax}
+                  className={`w-full flex items-center justify-between px-4 py-3 text-sm transition-colors ${
+                    selected
+                      ? "bg-[#FF9C4B]/10 text-accent"
+                      : atMax || disabled
+                        ? "text-fg/30 cursor-not-allowed"
+                        : "text-fg hover:bg-[#FFE2C6] hover:text-[#161719]"
+                  }`}
+                  style={{ fontFamily: "Arial", fontSize: "15px", letterSpacing: "-0.16px" }}
+                >
+                  <span>{opt.number}</span>
+                  {selected && <Check className="h-4 w-4 text-accent" />}
+                </button>
+              );
+            })
+          )}
+        </div>
+    </div>
+  );
+}
 
 export default function ConfigurePage() {
   return (

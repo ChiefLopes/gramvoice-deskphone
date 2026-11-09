@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { NavLogo } from "@/components/branding/logo";
@@ -32,19 +32,34 @@ export default function SiteHeader({
   onDark?: boolean;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header
       data-surface={onDark ? "dark" : undefined}
       className={
         sticky
-          ? "sticky top-0 z-50 w-full border-b border-line bg-surface"
+          ? `fixed top-0 z-50 w-full transition-all duration-300 ${
+              scrolled
+                ? "bg-surface/90 backdrop-blur-md shadow-sm border-b border-line"
+                : "bg-transparent"
+            }`
           : "absolute top-0 z-50 w-full"
       }
     >
       <div
-        className={`mx-auto flex max-w-[1732px] items-center justify-between px-5 sm:px-8 lg:px-[101px] ${
-          sticky ? "py-3 lg:py-4" : "py-6 lg:py-[50px]"
+        className={`mx-auto flex max-w-[1732px] items-center justify-between px-5 sm:px-8 lg:px-[101px] transition-all duration-300 ${
+          sticky
+            ? scrolled
+              ? "py-2 lg:py-2.5"
+              : "py-6 lg:py-[50px]"
+            : "py-6 lg:py-[50px]"
         }`}
       >
         {/* Logo */}
