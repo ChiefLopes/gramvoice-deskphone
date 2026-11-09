@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import FAQSection from "@/components/faq-section";
 import AddressSearch from "@/components/landing/address-search";
+import { NavLogo } from "@/components/branding/logo";
 import SiteHeader from "@/components/landing/site-header";
 import CTASection from "@/components/landing/cta-section";
 import { useQuery } from "@tanstack/react-query";
@@ -610,13 +611,11 @@ export default function LandingPage() {
       <CTASection />
 
       {/* Footer */}
-      {/* Footer stays dark in both themes — pairs with the dark CTA band above
-          it, and keeps the white-wordmark nav-logo.png on legible ground. */}
-      <footer data-surface="dark" className="border-t border-line bg-surface py-16">
+      <footer className="border-t border-line bg-surface py-16">
         <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-12 px-5 sm:px-8 lg:flex-row lg:justify-between lg:gap-8 lg:px-0">
           {/* Left Side - Contact Info */}
           <div className="flex w-full max-w-[314px] flex-col gap-5">
-            <Image src="/nav-logo.png" alt="Gramvoice" width={118} height={34} className="h-[34px] w-auto object-contain" />
+            <NavLogo width={118} height={34} className="h-[34px] w-auto object-contain" />
 
             <p
               className="text-fg/70"
