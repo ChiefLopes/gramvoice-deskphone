@@ -1,48 +1,26 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/landing/site-header";
 import SiteFooter from "@/components/landing/site-footer";
 import ServiceLocation from "@/components/devices/service-location";
+import OfferingsTabs from "@/components/devices/offerings-tabs";
+import OrderSidebar from "@/components/devices/order-sidebar";
+import ScrollToOfferings from "@/components/devices/scroll-to-offerings";
 import MonthlyFee from "@/components/monthly-fee";
 
 export const metadata = {
-  title: "Devices — GramVoice Deskphone",
+  title: "Office Phones — GramVoice Deskphone",
 };
 
-const devices = [
+const phones = [
   {
-    id: "compact",
-    name: "GramVoice Compact",
-    image: "/device-compact.png",
-    description: "A minimal deskphone built for reception desks, hot-desks, and tight workspaces where footprint matters.",
-    specs: [
-      { label: "Display", value: '2.4" monochrome' },
-      { label: "Lines", value: "2 SIP lines" },
-      { label: "Power", value: "PoE / USB-C" },
-      { label: "Audio", value: "HD narrowband" },
-      { label: "Footprint", value: "160 × 140 mm" },
-    ],
-    oneTime: "₦100,000",
-  },
-  {
-    id: "medium",
-    name: "GramVoice Medium",
-    image: "/device-medium.png",
-    description: "The everyday business phone. A balanced display, full-duplex speakerphone, and dual-line support for most office roles.",
-    specs: [
-      { label: "Display", value: '3.7" color LCD' },
-      { label: "Lines", value: "4 SIP lines" },
-      { label: "Power", value: "PoE / USB-C" },
-      { label: "Audio", value: "Full-duplex HD" },
-      { label: "Footprint", value: "210 × 180 mm" },
-    ],
-    oneTime: "₦200,000",
-  },
-  {
-    id: "standard",
-    name: "GramVoice Standard",
+    id: "fixed",
+    service: "GramVoice Connect",
+    model: "standard",
     image: "/device-standard.png",
-    description: "The flagship. A large color display, programmable keys, and wideband audio for executives and high-volume roles.",
+    description:
+      "A dedicated deskphone that stays on the same extension all day — built for reception, support desks, and private offices.",
     specs: [
       { label: "Display", value: '4.3" color touch' },
       { label: "Lines", value: "8 SIP lines" },
@@ -52,133 +30,167 @@ const devices = [
     ],
     oneTime: "₦300,000",
   },
+  {
+    id: "mobile",
+    service: "GramVoice Go",
+    model: "compact",
+    image: "/device-compact.png",
+    description:
+      "A portable office phone that goes wherever the work is — vehicles, site visits, and client meetings.",
+    specs: [
+      { label: "Display", value: '2.4" monochrome' },
+      { label: "Lines", value: "2 SIP lines" },
+      { label: "Power", value: "PoE / USB-C" },
+      { label: "Audio", value: "HD narrowband" },
+      { label: "Footprint", value: "160 × 140 mm" },
+    ],
+    oneTime: "₦100,000",
+  },
 ];
-
 
 export default function DevicesPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-black font-sans">
-      <SiteHeader />
+      <Suspense fallback={null}>
+        <ScrollToOfferings />
+      </Suspense>
 
-      {/* Hero */}
-      <section className="relative w-full overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-[420px] sm:h-[520px] lg:h-[608px]">
-          <Image src="/devices-hero-bg.png" alt="" fill priority className="object-cover" />
-        </div>
+      <SiteHeader sticky />
 
-        <div className="relative mx-auto flex w-full max-w-[748px] flex-col items-center gap-4 px-5 pb-10 pt-32 text-center sm:px-8 sm:pt-40 lg:pt-[220px]">
-          <span
-            className="inline-flex items-center gap-[10px] rounded-[7px] border border-white/10 bg-[#0D0D10] px-4 py-2 font-semibold text-white"
-            style={{ fontFamily: "Arial", fontSize: "16px" }}
-          >
-            <span className="inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-[#FF9C4B]" />
-            Gramvoice Devices
-          </span>
+      <div className="mx-auto max-w-[1528px] px-5 sm:px-8 lg:px-0">
+        <div className="flex flex-col lg:flex-row gap-x-10">
+          <div className="flex-1 flex flex-col gap-8 lg:w-[3/5]">
+            {/* Windowed tabs — width of the content column, not the full page */}
+            <OfferingsTabs />
 
-          <h1
-            className="text-white"
-            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(32px, 6vw, 62px)", lineHeight: 1.12, letterSpacing: "-0.03em" }}
-          >
-            Find the Right Deskphone for Your Business
-          </h1>
-
-          <p
-            className="text-white/70"
-            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
-          >
-            Explore our range of reliable deskphones, designed to keep your team connected and your business
-            conversations flowing. Choose the device that fits your needs and get ready to make every call count.
-          </p>
-        </div>
-      </section>
-
-      {/* Service location */}
-      <section className="px-5 pb-16 sm:px-8 lg:px-[100px] lg:pb-24">
-        <ServiceLocation />
-      </section>
-
-      {/* Lineup heading */}
-      <section className="px-5 sm:px-8 lg:px-[100px]">
-        <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-4">
-          <h2
-            className="max-w-[650px] text-white"
-            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
-          >
-            Three deskphones. Pick the hardware that fits each role.
-          </h2>
-          <p
-            className="max-w-[650px] text-white/70"
-            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
-          >
-            All models include HD audio, Power-over-Ethernet, and a 2-year warranty. Choose Monthly Unlimited for
-            each number, or Pay As You Go with no monthly fee.
-          </p>
-        </div>
-      </section>
-
-      {/* Device cards */}
-      <section className="px-5 py-10 sm:px-8 lg:px-[100px] lg:py-16">
-        <div className="mx-auto grid w-full max-w-[1528px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[51px]">
-          {devices.map((device) => (
-            <div key={device.id} className="flex flex-col overflow-hidden rounded-xl bg-[#0D0D10] p-3">
-              <div className="relative aspect-[449/270] w-full overflow-hidden rounded-xl">
-                <Image src={device.image} alt={device.name} fill className="object-cover" />
+            {/* Hero */}
+            <section className="relative w-full overflow-hidden pt-8 lg:pt-0">
+              <div className="absolute inset-x-0 top-0 h-[420px] sm:h-[520px] lg:h-[608px]">
+                <Image src="/devices-hero-bg.png" alt="" fill priority className="object-cover" />
               </div>
 
-              <div className="flex flex-col gap-2 pt-5">
-                <h3 className="font-bold text-white" style={{ fontFamily: "Arial", fontSize: "20px", letterSpacing: "-0.4px" }}>
-                  {device.name}
-                </h3>
-                <p className="text-white/70" style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}>
-                  {device.description}
+              <div className="relative mx-auto flex w-full max-w-[748px] flex-col items-center gap-4 px-5 pb-10 pt-12 text-center sm:px-8 sm:pt-16 lg:pt-20 lg:items-start lg:text-left">
+                <span
+                  className="inline-flex items-center gap-[10px] rounded-[7px] border border-white/10 bg-[#0D0D10] px-4 py-2 font-semibold text-white"
+                  style={{ fontFamily: "Arial", fontSize: "16px" }}
+                >
+                  <span className="inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-[#FF9C4B]" />
+                  Gramvoice Devices
+                </span>
+
+                <h1
+                  className="text-white"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(32px, 6vw, 62px)", lineHeight: 1.12, letterSpacing: "-0.03em" }}
+                >
+                  Find the Right Office Phone for Your Business
+                </h1>
+
+                <p
+                  className="text-white/70 max-w-[650px]"
+                  style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+                >
+                  Explore our range of reliable office phones, designed to keep your team connected and your business
+                  conversations flowing. Choose the phone that fits your team and get ready to make every call count.
                 </p>
               </div>
+            </section>
 
-              <img src="/devices-card-divider.svg" alt="" className="my-4 h-px w-full" />
+            {/* Service location — read-only detail; change it from the landing page */}
+            <section className="px-5 pb-8 sm:px-8 lg:px-0 lg:pb-10">
+              <ServiceLocation />
+            </section>
 
-              <div className="flex flex-col gap-1.5" style={{ fontFamily: "Arial", fontSize: "14px", letterSpacing: "-0.28px" }}>
-                {device.specs.map((spec) => (
-                  <div key={spec.label} className="flex items-center justify-between">
-                    <span className="text-white/60">{spec.label}</span>
-                    <span className="text-white/90">{spec.value}</span>
-                  </div>
-                ))}
-              </div>
-
-              <img src="/devices-card-divider.svg" alt="" className="my-4 h-px w-full" />
-
-              <div className="mb-4 flex flex-col gap-1.5">
-                <div
-                  className="flex items-center justify-between text-white/60"
-                  style={{ fontFamily: "Arial", fontSize: "14px", letterSpacing: "-0.28px" }}
-                >
-                  <span>One-Time</span>
-                  <span>Service</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-white" style={{ fontFamily: "Arial", fontSize: "20px" }}>
-                    {device.oneTime}
-                  </span>
-                  <span
-                    className="text-right text-white/90"
-                    style={{ fontFamily: "Arial", fontSize: "14px", letterSpacing: "-0.28px" }}
-                  >
-                    <span className="text-white"><MonthlyFee />/mo</span>/device
-                  </span>
-                </div>
-              </div>
-
-              <Link
-                href={`/devices/configure?model=${device.id}`}
-                className="flex h-[45px] w-full items-center justify-center rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-white hover:text-black"
-                style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.54px" }}
+            {phones.map((phone, index) => (
+              <section
+                key={phone.id}
+                id={phone.id}
+                aria-labelledby={`${phone.id}-heading`}
+                className={`scroll-mt-[120px] px-5 pb-16 sm:px-8 lg:scroll-mt-[140px] lg:px-0 lg:pb-24 ${
+                  index === 0 ? "pt-8 lg:pt-12" : "border-t border-white/10 pt-12 lg:pt-16"
+                }`}
               >
-                Select {device.name.replace("GramVoice ", "")}
-              </Link>
-            </div>
-          ))}
+                <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-4 lg:mx-0 lg:max-w-none">
+                  <h2
+                    id={`${phone.id}-heading`}
+                    className="max-w-[650px] text-white"
+                    style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
+                  >
+                    {phone.service}
+                  </h2>
+                  <p
+                    className="max-w-[650px] text-white/70"
+                    style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+                  >
+                    {phone.description}
+                  </p>
+                </div>
+
+                <div className="mx-auto mt-8 flex w-full max-w-[1528px] flex-col overflow-hidden rounded-xl bg-[#0D0D10] p-3 lg:flex-row lg:mx-0 lg:max-w-none">
+                  <div className="relative aspect-[449/270] w-full overflow-hidden rounded-xl bg-[#161719] lg:aspect-auto lg:min-h-[380px] lg:w-[46%]">
+                    <Image
+                      src={phone.image}
+                      alt={phone.service}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 46vw"
+                    />
+                  </div>
+
+                  <div className="flex flex-1 flex-col gap-5 p-3 pt-5 sm:p-6 lg:p-8" style={{ fontFamily: "Arial" }}>
+                    <div className="flex flex-col gap-3">
+                      <span className="text-white/60" style={{ fontSize: "13px", letterSpacing: "-0.16px" }}>
+                        What you get
+                      </span>
+                      <div
+                        className="grid grid-cols-1 gap-x-8 sm:grid-cols-2"
+                        style={{ fontSize: "14px", letterSpacing: "-0.28px" }}
+                      >
+                        {phone.specs.map((spec) => (
+                          <div
+                            key={spec.label}
+                            className="flex items-center justify-between gap-4 border-b border-white/5 py-1.5"
+                          >
+                            <span className="text-white/60">{spec.label}</span>
+                            <span className="text-white/90">{spec.value}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-auto flex flex-col gap-4 border-t border-white/10 pt-5">
+                      <div className="flex items-end justify-between gap-4">
+                        <div className="flex flex-col gap-0.5">
+                          <span className="text-white/60" style={{ fontSize: "13px", letterSpacing: "-0.16px" }}>
+                            One-time
+                          </span>
+                          <span className="font-bold text-white" style={{ fontSize: "24px", letterSpacing: "-0.4px" }}>
+                            {phone.oneTime}
+                          </span>
+                        </div>
+                        <span className="text-right text-white/80" style={{ fontSize: "14px", letterSpacing: "-0.28px" }}>
+                          <span className="text-white"><MonthlyFee />/mo</span> service
+                        </span>
+                      </div>
+
+                      <Link
+                        href={`/devices/configure?model=${phone.model}`}
+                        className="flex h-[45px] w-full items-center justify-center rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-white hover:text-black"
+                        style={{ fontSize: "18px", letterSpacing: "-0.54px" }}
+                      >
+                        Select {phone.service}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            ))}
+          </div>
+
+          <aside className="hidden lg:flex flex-col gap-6 lg:w-[2/5]">
+            <OrderSidebar deposit={phones[0].oneTime} />
+          </aside>
         </div>
-      </section>
+      </div>
 
       <SiteFooter />
     </main>
