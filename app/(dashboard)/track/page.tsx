@@ -62,7 +62,7 @@ function TrackContent() {
               if (order) detail.refetch();
             }}
             aria-label="Refresh tracking"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2c2c2c] text-neutral-300 transition-colors hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-elevated text-fg/80 transition-colors hover:text-fg"
           >
             <RefreshCw className={`h-4 w-4 ${detail.isFetching ? "animate-spin" : ""}`} />
           </button>
@@ -71,19 +71,19 @@ function TrackContent() {
 
       <form
         onSubmit={submit}
-        className="mb-4 flex min-h-[62px] flex-col gap-3 rounded-[12px] bg-[#16171B] p-3 sm:flex-row sm:items-center sm:p-4"
+        className="mb-4 flex min-h-[62px] flex-col gap-3 rounded-[12px] bg-surface-raised p-3 sm:flex-row sm:items-center sm:p-4"
       >
-        <Search className="hidden h-5 w-5 shrink-0 text-neutral-500 sm:block" />
+        <Search className="hidden h-5 w-5 shrink-0 text-fg-muted/70 sm:block" />
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Enter your order Number"
           aria-label="Order number"
-          className="h-10 min-w-0 flex-1 bg-transparent text-[15px] text-white outline-none placeholder:text-neutral-500"
+          className="h-10 min-w-0 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-muted/70"
         />
         <button
           type="submit"
-          className="h-[50px] w-full shrink-0 rounded-[20px] bg-white text-[15px] font-semibold text-black transition-opacity hover:opacity-90 sm:w-[117px]"
+          className="h-[50px] w-full shrink-0 rounded-[20px] bg-fg text-[15px] font-semibold text-surface transition-opacity hover:opacity-90 sm:w-[117px]"
         >
           Search
         </button>
@@ -97,8 +97,8 @@ function TrackContent() {
               href={`/track?order=${encodeURIComponent(o.order_number)}`}
               className={`rounded-lg px-3 py-1.5 text-[12px] transition-colors ${
                 o.order_number.toUpperCase() === order.toUpperCase()
-                  ? "bg-white font-semibold text-black"
-                  : "bg-[#16171B] text-neutral-400 hover:text-white"
+                  ? "bg-fg font-semibold text-surface"
+                  : "bg-surface-raised text-fg-muted hover:text-fg"
               }`}
             >
               {o.order_number}
@@ -121,9 +121,9 @@ function TrackContent() {
           <SideColumn s={shipment} />
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-[20px] bg-[#16171B] px-6 py-16 text-center">
-          <PackageSearch className="h-10 w-10 text-neutral-500" />
-          <h2 className="text-[18px] font-bold text-white">
+        <div className="flex flex-col items-center gap-3 rounded-[20px] bg-surface-raised px-6 py-16 text-center">
+          <PackageSearch className="h-10 w-10 text-fg-muted/70" />
+          <h2 className="text-[18px] font-bold text-fg">
             {notFound
               ? "We couldn't find that order"
               : failed
@@ -132,7 +132,7 @@ function TrackContent() {
                   ? "No deskphone orders yet"
                   : "Enter an order number"}
           </h2>
-          <p className="max-w-md text-[14px] text-neutral-400">
+          <p className="max-w-md text-[14px] text-fg-muted">
             {notFound
               ? "Check the number from your order confirmation (it looks like GV-XXXXXX). You can only track orders placed on your own account."
               : failed

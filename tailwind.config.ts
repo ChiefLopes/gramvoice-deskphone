@@ -27,10 +27,16 @@ const config: Config = {
           DEFAULT: "rgb(var(--surface) / <alpha-value>)",
           raised: "rgb(var(--surface-raised) / <alpha-value>)",
           sunken: "rgb(var(--surface-sunken) / <alpha-value>)",
+          elevated: "rgb(var(--surface-elevated) / <alpha-value>)",
         },
         fg: {
           DEFAULT: "rgb(var(--fg) / <alpha-value>)",
           muted: "rgb(var(--fg-muted) / <alpha-value>)",
+        },
+        accent: {
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          success: "rgb(var(--accent-success) / <alpha-value>)",
+          info: "rgb(var(--accent-info) / <alpha-value>)",
         },
         line: {
           DEFAULT: "rgb(var(--line) / <alpha-value>)",

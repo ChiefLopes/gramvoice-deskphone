@@ -50,12 +50,7 @@ const phones = [
 
 export default function DevicesPage() {
   return (
-    <main
-      // Not yet converted to the theme tokens. Pinned dark so a light device
-      // theme cannot give it a white ground while its text is still hard-coded
-      // white. Remove this attribute as part of converting the page.
-      data-surface="dark"
-      className="min-h-screen overflow-x-clip bg-black font-sans">
+    <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <Suspense fallback={null}>
         <ScrollToOfferings />
       </Suspense>
@@ -76,7 +71,7 @@ export default function DevicesPage() {
 
               <div className="relative mx-auto flex w-full max-w-[748px] flex-col items-center gap-4 px-5 pb-10 pt-12 text-center sm:px-8 sm:pt-16 lg:pt-20 lg:items-start lg:text-left">
                 <span
-                  className="inline-flex items-center gap-[10px] rounded-[7px] border border-white/10 bg-[#0D0D10] px-4 py-2 font-semibold text-white"
+                  className="inline-flex items-center gap-[10px] rounded-[7px] border border-line bg-surface-raised px-4 py-2 font-semibold text-fg"
                   style={{ fontFamily: "Arial", fontSize: "16px" }}
                 >
                   <span className="inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-[#FF9C4B]" />
@@ -84,14 +79,14 @@ export default function DevicesPage() {
                 </span>
 
                 <h1
-                  className="text-white"
+                  className="text-fg"
                   style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(32px, 6vw, 62px)", lineHeight: 1.12, letterSpacing: "-0.03em" }}
                 >
                   Find the Right Office Phone for Your Business
                 </h1>
 
                 <p
-                  className="text-white/70 max-w-[650px]"
+                  className="text-fg/70 max-w-[650px]"
                   style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
                 >
                   Explore our range of reliable office phones, designed to keep your team connected and your business
@@ -111,27 +106,27 @@ export default function DevicesPage() {
                 id={phone.id}
                 aria-labelledby={`${phone.id}-heading`}
                 className={`scroll-mt-[120px] px-5 pb-16 sm:px-8 lg:scroll-mt-[140px] lg:px-0 lg:pb-24 ${
-                  index === 0 ? "pt-8 lg:pt-12" : "border-t border-white/10 pt-12 lg:pt-16"
+                  index === 0 ? "pt-8 lg:pt-12" : "border-t border-line pt-12 lg:pt-16"
                 }`}
               >
                 <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-4 lg:mx-0 lg:max-w-none">
                   <h2
                     id={`${phone.id}-heading`}
-                    className="max-w-[650px] text-white"
+                    className="max-w-[650px] text-fg"
                     style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
                   >
                     {phone.service}
                   </h2>
                   <p
-                    className="max-w-[650px] text-white/70"
+                    className="max-w-[650px] text-fg/70"
                     style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
                   >
                     {phone.description}
                   </p>
                 </div>
 
-                <div className="mx-auto mt-8 flex w-full max-w-[1528px] flex-col overflow-hidden rounded-xl bg-[#0D0D10] p-3 lg:flex-row lg:mx-0 lg:max-w-none">
-                  <div className="relative aspect-[449/270] w-full overflow-hidden rounded-xl bg-[#161719] lg:aspect-auto lg:min-h-[380px] lg:w-[46%]">
+                <div className="mx-auto mt-8 flex w-full max-w-[1528px] flex-col overflow-hidden rounded-xl bg-surface-raised p-3 lg:flex-row lg:mx-0 lg:max-w-none">
+                  <div className="relative aspect-[449/270] w-full overflow-hidden rounded-xl bg-surface-raised lg:aspect-auto lg:min-h-[380px] lg:w-[46%]">
                     <Image
                       src={phone.image}
                       alt={phone.service}
@@ -143,7 +138,7 @@ export default function DevicesPage() {
 
                   <div className="flex flex-1 flex-col gap-5 p-3 pt-5 sm:p-6 lg:p-8" style={{ fontFamily: "Arial" }}>
                     <div className="flex flex-col gap-3">
-                      <span className="text-white/60" style={{ fontSize: "13px", letterSpacing: "-0.16px" }}>
+                      <span className="text-fg/60" style={{ fontSize: "13px", letterSpacing: "-0.16px" }}>
                         What you get
                       </span>
                       <div
@@ -153,33 +148,33 @@ export default function DevicesPage() {
                         {phone.specs.map((spec) => (
                           <div
                             key={spec.label}
-                            className="flex items-center justify-between gap-4 border-b border-white/5 py-1.5"
+                            className="flex items-center justify-between gap-4 border-b border-line py-1.5"
                           >
-                            <span className="text-white/60">{spec.label}</span>
-                            <span className="text-white/90">{spec.value}</span>
+                            <span className="text-fg/60">{spec.label}</span>
+                            <span className="text-fg/90">{spec.value}</span>
                           </div>
                         ))}
                       </div>
                     </div>
 
-                    <div className="mt-auto flex flex-col gap-4 border-t border-white/10 pt-5">
+                    <div className="mt-auto flex flex-col gap-4 border-t border-line pt-5">
                       <div className="flex items-end justify-between gap-4">
                         <div className="flex flex-col gap-0.5">
-                          <span className="text-white/60" style={{ fontSize: "13px", letterSpacing: "-0.16px" }}>
+                          <span className="text-fg/60" style={{ fontSize: "13px", letterSpacing: "-0.16px" }}>
                             One-time
                           </span>
-                          <span className="font-bold text-white" style={{ fontSize: "24px", letterSpacing: "-0.4px" }}>
+                          <span className="font-bold text-fg" style={{ fontSize: "24px", letterSpacing: "-0.4px" }}>
                             {phone.oneTime}
                           </span>
                         </div>
-                        <span className="text-right text-white/80" style={{ fontSize: "14px", letterSpacing: "-0.28px" }}>
-                          <span className="text-white"><MonthlyFee />/mo</span> service
+                        <span className="text-right text-fg/80" style={{ fontSize: "14px", letterSpacing: "-0.28px" }}>
+                          <span className="text-fg"><MonthlyFee />/mo</span> service
                         </span>
                       </div>
 
                       <Link
                         href={`/devices/configure?model=${phone.model}`}
-                        className="flex h-[45px] w-full items-center justify-center rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-white hover:text-black"
+                        className="flex h-[45px] w-full items-center justify-center rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-fg hover:text-surface"
                         style={{ fontSize: "18px", letterSpacing: "-0.54px" }}
                       >
                         Select {phone.service}

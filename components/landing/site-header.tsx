@@ -16,16 +16,25 @@ const navLinks = [
   { href: "/contact", label: "Contact Us" },
 ];
 
-export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
+/**
+ * `onDark` pins the header to dark tokens regardless of the device theme. Only
+ * the landing page needs it: there the header floats over heroimg.png, which is
+ * dark in both themes. Every other page that uses the overlay variant sits on
+ * the ordinary page ground, so the header must follow the theme or it would
+ * render white-on-white in light mode.
+ */
+export default function SiteHeader({
+  sticky = false,
+  onDark = false,
+}: {
+  sticky?: boolean;
+  onDark?: boolean;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header
-      // The overlay variant floats over the hero artwork, which is dark in both
-      // themes, so it keeps dark tokens regardless of the device theme. The
-      // sticky variant (only /devices) is a real bar on the page ground and
-      // follows the theme.
-      data-surface={sticky ? undefined : "dark"}
+      data-surface={onDark ? "dark" : undefined}
       className={
         sticky
           ? "sticky top-0 z-50 w-full border-b border-line bg-surface"
@@ -48,7 +57,7 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
           style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
         >
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="transition-colors hover:text-[#FF9C4B]">
+            <Link key={link.href} href={link.href} className="transition-colors hover:text-accent">
               {link.label}
             </Link>
           ))}
@@ -58,7 +67,7 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
         <div className="hidden items-center gap-[30px] lg:flex">
           <Link href="/login">
             <button
-              className="text-fg transition-colors hover:text-[#FF9C4B]"
+              className="text-fg transition-colors hover:text-accent"
               style={{ fontFamily: "Arial", fontSize: "16px" }}
             >
               Log in
@@ -93,7 +102,7 @@ export default function SiteHeader({ sticky = false }: { sticky?: boolean }) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-fg/90 transition-colors hover:text-[#FF9C4B]"
+                className="text-fg/90 transition-colors hover:text-accent"
               >
                 {link.label}
               </Link>

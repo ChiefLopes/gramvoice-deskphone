@@ -91,24 +91,19 @@ function ConfigureContent() {
   };
 
   return (
-    <main
-      // Not yet converted to the theme tokens. Pinned dark so a light device
-      // theme cannot give it a white ground while its text is still hard-coded
-      // white. Remove this attribute as part of converting the page.
-      data-surface="dark"
-      className="min-h-screen overflow-x-clip bg-black font-sans">
+    <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <SiteHeader />
 
       <section className="px-5 pb-10 pt-32 sm:px-8 lg:px-[100px] lg:pt-[220px]">
         <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-3">
           <h1
-            className="max-w-[650px] text-white"
+            className="max-w-[650px] text-fg"
             style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
           >
             Configure your {device.name}.
           </h1>
           <p
-            className="max-w-[650px] text-white/70"
+            className="max-w-[650px] text-fg/70"
             style={{ fontFamily: "Arial", fontSize: "18px", lineHeight: "24px", letterSpacing: "-0.16px" }}
           >
             Optional managed internet, and set the number of phones your business needs. Your
@@ -122,20 +117,20 @@ function ConfigureContent() {
           {/* Left column */}
           <div className="flex w-full flex-col gap-8 lg:max-w-[986px]">
             {/* Selected device + quantity */}
-            <div className="flex flex-col gap-7 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:p-9">
+            <div className="flex flex-col gap-7 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
               <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-[21px]">
                   <div className="relative h-[120px] w-[132px] shrink-0 overflow-hidden rounded-[12px] sm:h-[140px] sm:w-[154px]">
                     <Image src={device.image} alt={device.name} fill className="object-cover" sizes="154px" />
                   </div>
                   <div className="flex flex-col gap-[10px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                    <span className="text-white/70" style={{ fontSize: "18px", lineHeight: "1.2" }}>
+                    <span className="text-fg/70" style={{ fontSize: "18px", lineHeight: "1.2" }}>
                       Selected device
                     </span>
-                    <span className="text-white" style={{ fontSize: "24px", lineHeight: "1.1" }}>
+                    <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.1" }}>
                       {device.name}
                     </span>
-                    <span className="text-[#d2d2d2]" style={{ fontSize: "18px", lineHeight: "1.2" }}>
+                    <span className="text-fg/80" style={{ fontSize: "18px", lineHeight: "1.2" }}>
                       {formatNaira(device.oneTime)} one-time · {monthlyFeeLabel}/mo Monthly Unlimited plan
                     </span>
                   </div>
@@ -143,7 +138,7 @@ function ConfigureContent() {
                 <button
                   type="button"
                   onClick={() => router.push("/devices")}
-                  className="flex h-[58px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[100px] bg-white text-black transition-colors hover:bg-[#FF9C4B] hover:text-white sm:w-[138px]"
+                  className="flex h-[58px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[100px] bg-fg text-surface transition-colors hover:bg-[#FF9C4B] hover:text-white sm:w-[138px]"
                   style={{ fontFamily: "Arial", fontSize: "20px", letterSpacing: "-0.32px" }}
                 >
                   <Pencil className="h-6 w-6" />
@@ -151,14 +146,14 @@ function ConfigureContent() {
                 </button>
               </div>
 
-              <div className="h-px w-full bg-white/10" />
+              <div className="h-px w-full bg-fg/10" />
 
               <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
                 <div className="flex flex-col gap-[10px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                  <span className="text-white" style={{ fontSize: "24px", lineHeight: "1.1" }}>
+                  <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.1" }}>
                     Quantity
                   </span>
-                  <span className="text-white/70" style={{ fontSize: "18px", lineHeight: "1.2" }}>
+                  <span className="text-fg/70" style={{ fontSize: "18px", lineHeight: "1.2" }}>
                     Number of phones for your business
                   </span>
                 </div>
@@ -167,12 +162,12 @@ function ConfigureContent() {
             </div>
 
             {/* Phone numbers */}
-            <div className="flex flex-col gap-6 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:p-9">
+            <div className="flex flex-col gap-6 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
               <div className="flex flex-col gap-[6px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                <span className="text-white" style={{ fontSize: "24px", lineHeight: "1.3" }}>
+                <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.3" }}>
                   Phone numbers
                 </span>
-                <span className="text-white/70" style={{ fontSize: "16px", lineHeight: "24px" }}>
+                <span className="text-fg/70" style={{ fontSize: "16px", lineHeight: "24px" }}>
                   Choose {maxNumbers} number{maxNumbers > 1 ? "s" : ""} for this line.{" "}
                   {device.id === "standard" ? "GramVoice Connect supports up to two numbers." : "GramVoice Go supports one number."}
                 </span>
@@ -180,7 +175,7 @@ function ConfigureContent() {
 
               {/* Organization */}
               <div className="mt-4 flex flex-col gap-2">
-                <label className="text-white" style={{ fontFamily: "Arial", fontSize: "16px" }}>
+                <label className="text-fg" style={{ fontFamily: "Arial", fontSize: "16px" }}>
                   Organization *
                 </label>
                 <input
@@ -189,18 +184,18 @@ function ConfigureContent() {
                   placeholder="Your organization / business name"
                   className={inputClass}
                 />
-                <p className="text-white/60" style={{ fontFamily: "Arial", fontSize: "13px", lineHeight: "1.5" }}>
+                <p className="text-fg/60" style={{ fontFamily: "Arial", fontSize: "13px", lineHeight: "1.5" }}>
                   One IP phone per organization. An account can belong to multiple organizations.
                 </p>
               </div>
 
               {/* Number grid */}
               {numbersError ? (
-                <p className="text-[#FF9C4B]/80" style={{ fontFamily: "Arial", fontSize: "14px" }}>
+                <p className="text-accent/80" style={{ fontFamily: "Arial", fontSize: "14px" }}>
                   Couldn't load numbers: {numbersError}. Enter a number manually on checkout instead.
                 </p>
               ) : availableNumbers.length === 0 ? (
-                <p className="text-white/60" style={{ fontFamily: "Arial", fontSize: "14px" }}>
+                <p className="text-fg/60" style={{ fontFamily: "Arial", fontSize: "14px" }}>
                   No numbers available right now.
                 </p>
               ) : (
@@ -217,10 +212,10 @@ function ConfigureContent() {
                         disabled={disabled}
                         className={`flex h-[48px] flex-col items-center justify-center gap-2 rounded-[12px] border p-3 transition-colors ${
                           selected
-                            ? "border-[#FF9C4B] bg-[#FF9C4B]/10 text-[#FF9C4B]"
+                            ? "border-[#FF9C4B] bg-[#FF9C4B]/10 text-accent"
                             : disabled
-                              ? "border-white/5 bg-[#0D0D10]/50 text-white/30 cursor-not-allowed"
-                              : "border-white/10 bg-[#0D0D10] text-white hover:border-[#FF9C4B]/50"
+                              ? "border-line bg-surface-raised/50 text-fg/30 cursor-not-allowed"
+                              : "border-line bg-surface-raised text-fg hover:border-[#FF9C4B]/50"
                         }`}
                         style={{ fontFamily: "Arial", fontSize: "15px", letterSpacing: "-0.16px" }}
                       >
@@ -232,36 +227,36 @@ function ConfigureContent() {
                 </div>
               )}
               {numbers.length > 0 && (
-                <p className="mt-2 text-white/70" style={{ fontFamily: "Arial", fontSize: "14px" }}>
+                <p className="mt-2 text-fg/70" style={{ fontFamily: "Arial", fontSize: "14px" }}>
                   Selected:{numbers.map((n) => " " + n).join(",")}
                 </p>
               )}
               {numbers.length > 0 && numbers.length < maxNumbers && (
-                <p className="mt-1 text-[#FF9C4B]/70 text-[13px]" style={{ fontFamily: "Arial" }}>
+                <p className="mt-1 text-accent/70 text-[13px]" style={{ fontFamily: "Arial" }}>
                   You can select {maxNumbers - numbers.length} more number{numbers.length === maxNumbers - 1 ? "" : "s"}.
                 </p>
               )}
               {numbers.length === maxNumbers && maxNumbers > 1 && (
-                <p className="mt-1 text-[#FF9C4B]/70 text-[13px]" style={{ fontFamily: "Arial" }}>
+                <p className="mt-1 text-accent/70 text-[13px]" style={{ fontFamily: "Arial" }}>
                   Maximum number of lines reached for this device.
                 </p>
               )}
             </div>
 
             {/* Internet addon */}
-            <div className="flex flex-col gap-5 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9">
+            <div className="flex flex-col gap-5 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9">
               <div className="flex items-start gap-[21px]">
-                <div className="flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-[31.5px] bg-[#161719]">
-                  <Wifi className="h-10 w-10 text-white" />
+                <div className="flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-[31.5px] bg-surface-raised">
+                  <Wifi className="h-10 w-10 text-fg" />
                 </div>
                 <div className="flex max-w-[533px] flex-col gap-[6px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                  <span className="text-white" style={{ fontSize: "24px", lineHeight: "1.1" }}>
+                  <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.1" }}>
                     {INTERNET_ADDON.name}
                   </span>
-                  <span className="text-[#d2d2d2]" style={{ fontSize: "16px", lineHeight: "24px" }}>
+                  <span className="text-fg/80" style={{ fontSize: "16px", lineHeight: "24px" }}>
                     {INTERNET_ADDON.description}
                   </span>
-                  <span className="text-white/70" style={{ fontSize: "18px", lineHeight: "1.4" }}>
+                  <span className="text-fg/70" style={{ fontSize: "18px", lineHeight: "1.4" }}>
                     {formatNaira(INTERNET_ADDON.monthly)}/mo · {formatNaira(INTERNET_ADDON.installFee)} installation
                   </span>
                 </div>
@@ -286,7 +281,7 @@ function ConfigureContent() {
 function Stepper({ value, onChange, min }: { value: number; onChange: (v: number) => void; min: number }) {
   return (
     <div
-      className="flex h-[58px] w-[146px] shrink-0 items-center justify-center gap-[14px] rounded-[100px] border-[0.2px] border-[rgba(79,79,79,0.8)] bg-[#161719]"
+      className="flex h-[58px] w-[146px] shrink-0 items-center justify-center gap-[14px] rounded-[100px] border-[0.2px] border-[rgba(79,79,79,0.8)] bg-surface-raised"
       style={{ fontFamily: "Arial" }}
     >
       <button
@@ -294,18 +289,18 @@ function Stepper({ value, onChange, min }: { value: number; onChange: (v: number
         aria-label="Decrease quantity"
         onClick={() => onChange(value - 1)}
         disabled={value <= min}
-        className="shrink-0 text-white transition-colors hover:text-[#FF9C4B] disabled:cursor-not-allowed disabled:text-white/30 disabled:hover:text-white/30"
+        className="shrink-0 text-fg transition-colors hover:text-accent disabled:cursor-not-allowed disabled:text-fg/30 disabled:hover:text-fg/30"
       >
         <Minus className="h-6 w-6" />
       </button>
-      <span className="w-[36px] shrink-0 text-center text-white" style={{ fontSize: "24px", letterSpacing: "-0.32px" }}>
+      <span className="w-[36px] shrink-0 text-center text-fg" style={{ fontSize: "24px", letterSpacing: "-0.32px" }}>
         {value}
       </span>
       <button
         type="button"
         aria-label="Increase quantity"
         onClick={() => onChange(value + 1)}
-        className="shrink-0 text-white transition-colors hover:text-[#FF9C4B]"
+        className="shrink-0 text-fg transition-colors hover:text-accent"
       >
         <Plus className="h-6 w-6" />
       </button>
@@ -321,11 +316,11 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
       aria-checked={checked}
       onClick={() => onChange(!checked)}
       className={`relative h-[46px] w-[101px] shrink-0 rounded-full transition-colors ${
-        checked ? "bg-[#FF9C4B]" : "bg-[#2a2a2d]"
+        checked ? "bg-[#FF9C4B]" : "bg-surface-elevated"
       }`}
     >
       <span
-        className={`absolute left-0 top-[5px] h-[36px] w-[36px] rounded-full bg-white transition-transform ${
+        className={`absolute left-0 top-[5px] h-[36px] w-[36px] rounded-full bg-fg transition-transform ${
           checked ? "translate-x-[60px]" : "translate-x-[5px]"
         }`}
       />
@@ -334,7 +329,7 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
 }
 
 const inputClass =
-  "h-[61px] w-full rounded-[10px] border-[0.5px] border-white/10 bg-[#0D0D10] px-4 text-white placeholder-[#a9a9a9] outline-none transition-colors focus:border-[#FF9C4B]/50";
+  "h-[61px] w-full rounded-[10px] border-[0.5px] border-line bg-surface-raised px-4 text-fg placeholder-fg-muted outline-none transition-colors focus:border-[#FF9C4B]/50";
 
 export default function ConfigurePage() {
   return (

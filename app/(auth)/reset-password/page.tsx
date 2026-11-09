@@ -45,7 +45,7 @@ function ResetPasswordForm() {
       <form onSubmit={onSubmit} className="flex w-full flex-col gap-5">
         <div className="flex max-w-[406px] flex-col gap-2.5">
           <AuthHeading>Reset Password</AuthHeading>
-          <p className="text-white/70" style={body}>
+          <p className="text-fg/70" style={body}>
             Choose a new password for your account.
           </p>
         </div>
@@ -53,7 +53,7 @@ function ResetPasswordForm() {
         {!token ? (
           <div className="flex flex-col gap-4">
             <AuthError>This reset link is incomplete. Request a new one.</AuthError>
-            <Link href="/forgot-password" className="text-white hover:underline" style={body}>
+            <Link href="/forgot-password" className="text-fg hover:underline" style={body}>
               Request a new link
             </Link>
           </div>
@@ -92,7 +92,7 @@ function ResetPasswordForm() {
               <div className="flex flex-col gap-2">
                 <AuthError>{error}</AuthError>
                 {error.toLowerCase().includes("link") && (
-                  <Link href="/forgot-password" className="text-white hover:underline" style={body}>
+                  <Link href="/forgot-password" className="text-fg hover:underline" style={body}>
                     Request a new link
                   </Link>
                 )}

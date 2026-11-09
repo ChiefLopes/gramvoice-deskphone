@@ -47,20 +47,20 @@ export function CopyField({
     <div
       className={cn(
         panel
-          ? "flex min-h-[78px] flex-col justify-between gap-2 rounded-[12px] bg-[#1e1f22] p-4"
-          : "rounded-xl border border-neutral-800 bg-neutral-900/60 p-3",
+          ? "flex min-h-[78px] flex-col justify-between gap-2 rounded-[12px] bg-surface-elevated p-4"
+          : "rounded-xl border border-line bg-surface-raised/60 p-3",
         className
       )}
     >
-      <p className={panel ? "text-[11px] leading-4 text-[#a3a3a3]" : "mb-1 text-xs text-neutral-500"}>
+      <p className={panel ? "text-[11px] leading-4 text-fg-muted" : "mb-1 text-xs text-fg-muted/70"}>
         {label}
-        {hint && <span className="ml-1.5 text-neutral-600">· {hint}</span>}
+        {hint && <span className="ml-1.5 text-fg-muted/60">· {hint}</span>}
       </p>
       <div className="flex items-center gap-2">
         <p
           className={cn(
             "min-w-0 flex-1 truncate",
-            panel ? "text-[14px] leading-5 text-white" : "font-mono text-sm text-neutral-200"
+            panel ? "text-[14px] leading-5 text-fg" : "font-mono text-sm text-fg/90"
           )}
         >
           {hidden ? "••••••••••••" : value || "—"}
@@ -73,8 +73,8 @@ export function CopyField({
             className={cn(
               "flex shrink-0 items-center justify-center transition-colors",
               panel
-                ? "h-6 w-6 text-neutral-400 hover:text-white"
-                : "h-8 w-8 rounded-lg border border-neutral-800 text-neutral-500 hover:border-neutral-700 hover:text-neutral-300"
+                ? "h-6 w-6 text-fg-muted hover:text-fg"
+                : "h-8 w-8 rounded-lg border border-line text-fg-muted/70 hover:border-line-strong hover:text-fg/80"
             )}
           >
             {revealed ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -87,8 +87,8 @@ export function CopyField({
           className={cn(
             "flex shrink-0 items-center justify-center transition-colors",
             panel
-              ? "h-6 w-6 text-neutral-400 hover:text-[#FF9C4B]"
-              : "h-8 w-8 rounded-lg border border-neutral-800 text-neutral-500 hover:border-brand/50 hover:text-brand"
+              ? "h-6 w-6 text-fg-muted hover:text-accent"
+              : "h-8 w-8 rounded-lg border border-line text-fg-muted/70 hover:border-brand/50 hover:text-brand"
           )}
         >
           {copied ? (

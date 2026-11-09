@@ -35,6 +35,10 @@
   --surface: 255 255 255;
   --surface-raised: 250 246 243; /* #FAF6F3 — the brand cream, already in use */
   --surface-sunken: 241 237 233;
+  /* One step LIGHTER than the card it sits on, in both themes: inputs,
+     wells, hover rows. In light that means white on the cream card; in
+     dark it means a grey lifted off the near-black card. */
+  --surface-elevated: 255 255 255;
   --fg: 22 23 25; /* #161719 — the design's dark ink */
   --fg-muted: 103 103 106; /* #67676A */
   --line: 228 223 218;
@@ -45,6 +49,13 @@
      shipped; light gets a softer one, since 30% black at 24px blur reads as
      a smudge on white. */
   --shadow-feature: 0 2px 4px rgb(22 23 25 / 0.03), 0 12px 32px rgb(22 23 25 / 0.08);
+  /* Accent colours used as TEXT. The brand orange is only 2.08:1 against
+     white — well under the 4.5:1 AA floor — so in the light theme the
+     accents darken to a readable ink while the FILLS (bg-[#FF9C4B] etc.)
+     stay exactly as designed in both themes. */
+  --accent: 168 95 40;        /* #A85F28, 4.85:1 on white */
+  --accent-success: 4 120 87; /* #047857, 5.48:1 */
+  --accent-info: 14 116 144;  /* #0E7490, 5.36:1 */
 }
 
 :root[data-theme="dark"],
@@ -52,6 +63,7 @@
   --surface: 0 0 0;
   --surface-raised: 13 13 16; /* #0D0D10 */
   --surface-sunken: 12 12 15; /* #0C0C0F */
+  --surface-elevated: 28 28 28; /* #1C1C1C */
   --fg: 255 255 255;
   --fg-muted: 168 168 168; /* #A8A8A8 */
   --line: 31 31 34;
@@ -59,6 +71,9 @@
   --overlay: 255 255 255;
   --shadow-card: 0 4px 12px rgb(0 0 0 / 0.4), 0 2px 4px rgb(255 156 75 / 0.1);
   --shadow-feature: 0px 24px 24px 0px #0000004D;
+  --accent: 255 156 75;        /* #FF9C4B */
+  --accent-success: 52 211 153; /* #34D399 */
+  --accent-info: 34 211 238;    /* #22D3EE */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -66,6 +81,7 @@
     --surface: 0 0 0;
     --surface-raised: 13 13 16;
     --surface-sunken: 12 12 15;
+    --surface-elevated: 28 28 28;
     --fg: 255 255 255;
     --fg-muted: 168 168 168;
     --line: 31 31 34;
@@ -73,6 +89,9 @@
     --overlay: 255 255 255;
     --shadow-card: 0 4px 12px rgb(0 0 0 / 0.4), 0 2px 4px rgb(255 156 75 / 0.1);
     --shadow-feature: 0px 24px 24px 0px #0000004D;
+    --accent: 255 156 75;
+    --accent-success: 52 211 153;
+    --accent-info: 34 211 238;
   }
 }
 

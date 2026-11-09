@@ -17,27 +17,27 @@ export default function AnswerRateCard({
   const labelOnLeft = pct > 70;
 
   return (
-    <div className="flex flex-col rounded-[12px] bg-[#161719] p-5">
+    <div className="flex flex-col rounded-[12px] bg-surface-raised p-5">
       <div className="flex items-center gap-1.5 pb-3">
-        <PhoneIncoming className="h-[14px] w-[14px] text-[#a3a3a3]" />
-        <span className="text-[12px] leading-4 text-[#a3a3a3]">Answer rate · last 24h</span>
+        <PhoneIncoming className="h-[14px] w-[14px] text-fg-muted" />
+        <span className="text-[12px] leading-4 text-fg-muted">Answer rate · last 24h</span>
       </div>
 
       <div className="flex items-start justify-between">
         <div className="flex flex-col gap-0.5">
-          <span className="text-[11px] leading-[16.5px] text-[#737373]">Answered</span>
+          <span className="text-[11px] leading-[16.5px] text-fg-muted/70">Answered</span>
           {loading ? (
             <Skeleton className="h-7 w-14" />
           ) : (
-            <span className="text-[20px] leading-7 tracking-[-0.5px] text-white">{answered.toLocaleString("en-NG")}</span>
+            <span className="text-[20px] leading-7 tracking-[-0.5px] text-fg">{answered.toLocaleString("en-NG")}</span>
           )}
         </div>
         <div className="flex flex-col items-end gap-0.5">
-          <span className="text-[11px] leading-[16.5px] text-[#737373]">Total calls</span>
+          <span className="text-[11px] leading-[16.5px] text-fg-muted/70">Total calls</span>
           {loading ? (
             <Skeleton className="h-7 w-14" />
           ) : (
-            <span className="text-[20px] leading-7 tracking-[-0.5px] text-white">{total.toLocaleString("en-NG")}</span>
+            <span className="text-[20px] leading-7 tracking-[-0.5px] text-fg">{total.toLocaleString("en-NG")}</span>
           )}
         </div>
       </div>
@@ -47,12 +47,12 @@ export default function AnswerRateCard({
           {total > 0 && (
             <>
               <span
-                className="absolute -bottom-1 h-6 w-px bg-[#a3a3a3]"
+                className="absolute -bottom-1 h-6 w-px bg-fg-muted"
                 style={{ left: `${pct}%` }}
                 aria-hidden
               />
               <span
-                className="absolute top-0 whitespace-nowrap text-[12px] leading-4 text-[#e5e5e5]"
+                className="absolute top-0 whitespace-nowrap text-[12px] leading-4 text-fg/90"
                 style={
                   labelOnLeft
                     ? { left: `${pct}%`, transform: "translateX(-100%)", paddingRight: 8 }
@@ -64,7 +64,7 @@ export default function AnswerRateCard({
             </>
           )}
         </div>
-        <div className="flex h-3 overflow-hidden rounded-[2px] bg-[#2a2a2a]">
+        <div className="flex h-3 overflow-hidden rounded-[2px] bg-line">
           <div
             className="h-full bg-gradient-to-r from-[#ea8838] via-[#ff9c4b] to-[#ff9c4b] transition-[width] duration-500"
             style={{ width: `${pct}%` }}

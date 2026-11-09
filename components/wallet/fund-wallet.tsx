@@ -65,13 +65,13 @@ export function FundWalletDialog({
 
   return (
     <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-      <div className="animate-scale-in flex max-h-[90vh] w-full max-w-md flex-col overflow-y-auto rounded-t-2xl border border-neutral-800 bg-neutral-900 shadow-glow sm:rounded-2xl">
-        <div className="flex items-center justify-between border-b border-neutral-800 px-5 py-4">
-          <h2 className="text-base font-semibold text-neutral-100">Add funds</h2>
+      <div className="animate-scale-in flex max-h-[90vh] w-full max-w-md flex-col overflow-y-auto rounded-t-2xl border border-line bg-surface-raised shadow-glow sm:rounded-2xl">
+        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+          <h2 className="text-base font-semibold text-fg">Add funds</h2>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-800 hover:text-neutral-300"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted/70 hover:bg-surface-elevated hover:text-fg/80"
           >
             <X className="h-4 w-4" />
           </button>
@@ -107,7 +107,7 @@ export function FundWalletDialog({
                 key={p}
                 type="button"
                 onClick={() => setAmount(String(p))}
-                className="rounded-lg border border-neutral-800 px-3 py-1.5 text-xs font-medium text-neutral-300 transition-colors hover:border-brand/50 hover:text-brand"
+                className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-fg/80 transition-colors hover:border-brand/50 hover:text-brand"
               >
                 {formatNGN(p)}
               </button>
@@ -139,7 +139,7 @@ export function FundWalletDialog({
             )}
           </Button>
 
-          <p className="text-center text-xs text-neutral-500">
+          <p className="text-center text-xs text-fg-muted/70">
             {wallet.funding_methods?.provider === "etegram"
               ? "You\u2019ll get a bank account number to transfer into \u2014 funds land in seconds."
               : "You\u2019ll be taken to Paystack\u2019s secure page to pay by card. Your balance updates as soon as the payment is confirmed."}

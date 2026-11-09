@@ -69,12 +69,7 @@ const searchKeywords = [
 
 export default function AboutPage() {
   return (
-    <main
-      // Not yet converted to the theme tokens. Pinned dark so a light device
-      // theme cannot give it a white ground while its text is still hard-coded
-      // white. Remove this attribute as part of converting the page.
-      data-surface="dark"
-      className="min-h-screen overflow-x-clip bg-black font-sans">
+    <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <SiteHeader />
 
       {/* Hero */}
@@ -85,7 +80,7 @@ export default function AboutPage() {
 
         <div className="relative mx-auto flex w-full max-w-[748px] flex-col items-center gap-4 px-5 pb-10 pt-32 text-center sm:px-8 sm:pt-40 lg:pt-[200px]">
           <span
-            className="inline-flex items-center gap-[10px] rounded-[7px] border border-white/10 bg-[#0D0D10] px-4 py-2 text-white"
+            className="inline-flex items-center gap-[10px] rounded-[7px] border border-line bg-surface-raised px-4 py-2 text-fg"
             style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.16px" }}
           >
             <span className="inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-[#FF9C4B]" />
@@ -93,14 +88,14 @@ export default function AboutPage() {
           </span>
 
           <h1
-            className="text-white"
+            className="text-fg"
             style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(32px, 6vw, 62px)", lineHeight: 1.12, letterSpacing: "-0.03em" }}
           >
             Business Calling, Built for Africa and Beyond
           </h1>
 
           <p
-            className="text-white/70"
+            className="text-fg/70"
             style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
           >
             GramVoice Deskphone helps businesses get a Nigerian phone number, connect to their calls, and manage
@@ -118,7 +113,7 @@ export default function AboutPage() {
             <div
               key={item.title}
               className={[
-                "flex min-h-[227px] flex-col gap-4 bg-[#0d0d10] p-8",
+                "flex min-h-[227px] flex-col gap-4 bg-surface-raised p-8",
                 // Orange accent under the first card, per the design.
                 i === 0 ? "border-b-2 border-b-[#FF9C4B]" : "",
                 // Row dividers when cards stack (1-up and 2-up).
@@ -130,15 +125,15 @@ export default function AboutPage() {
                 i > 0 ? "lg:border-l-[0.5px] lg:border-l-[rgba(71,71,71,0.8)]" : "",
               ].join(" ")}
             >
-              <item.icon className="h-5 w-5 text-[#FF9C4B]" />
+              <item.icon className="h-5 w-5 text-accent" />
               <h2
-                className="font-bold text-white"
+                className="font-bold text-fg"
                 style={{ fontFamily: "Arial", fontSize: "23px", lineHeight: "36px", letterSpacing: "-1px" }}
               >
                 {item.title}
               </h2>
               <p
-                className="text-white/70"
+                className="text-fg/70"
                 style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "23px", letterSpacing: "-0.16px" }}
               >
                 {item.body}
@@ -153,19 +148,19 @@ export default function AboutPage() {
         <div className="mx-auto flex w-full max-w-[1533px] flex-col gap-10 lg:flex-row lg:gap-12">
           <div className="flex w-full flex-col gap-4 lg:max-w-[554px]">
             <p
-              className="font-bold uppercase text-white/70"
+              className="font-bold uppercase text-fg/70"
               style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px", letterSpacing: "-0.2px" }}
             >
               How it works
             </p>
             <h2
-              className="max-w-[466px] text-white"
+              className="max-w-[466px] text-fg"
               style={{ fontFamily: "Arial", fontSize: "clamp(26px, 3.5vw, 36px)", lineHeight: "1.15" }}
             >
               From setup to your first business call
             </h2>
             <p
-              className="text-white/70"
+              className="text-fg/70"
               style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "28px", letterSpacing: "-0.5px" }}
             >
               GramVoice Deskphone makes getting your business line simple. Get your Nigerian phone number, set up
@@ -175,7 +170,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="flex w-full flex-col rounded-[4px] bg-[#0d0d10] lg:max-w-[931px]">
+          <div className="flex w-full flex-col rounded-[4px] bg-surface-raised lg:max-w-[931px]">
             {howItWorks.map((step, i) => (
               <div
                 key={step}
@@ -184,13 +179,13 @@ export default function AboutPage() {
                 }`}
               >
                 <span
-                  className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[4px] bg-[#161719] font-bold text-[#FF9C4B]"
+                  className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[4px] bg-surface-raised font-bold text-accent"
                   style={{ fontFamily: "Arial", fontSize: "12px" }}
                 >
                   {i + 1}
                 </span>
                 <p
-                  className="text-white/70"
+                  className="text-fg/70"
                   style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "25px", letterSpacing: "-0.3px" }}
                 >
                   {step}
@@ -202,23 +197,23 @@ export default function AboutPage() {
       </section>
 
       {/* Vision */}
-      <section className="bg-[#0c0c0f] px-5 py-16 sm:px-8 lg:py-20">
+      <section className="bg-surface-sunken px-5 py-16 sm:px-8 lg:py-20">
         <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10">
           <div className="mx-auto flex max-w-[768px] flex-col items-center gap-4 text-center">
             <p
-              className="uppercase text-[#FF9C4B]"
+              className="uppercase text-accent"
               style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px", letterSpacing: "0.5px" }}
             >
               Vision
             </p>
             <h2
-              className="max-w-[608px] text-white"
+              className="max-w-[608px] text-fg"
               style={{ fontFamily: "Arial", fontSize: "clamp(26px, 3.5vw, 36px)", lineHeight: "1.15" }}
             >
               Make better business communication accessible to everyone
             </h2>
             <p
-              className="max-w-[673px] text-white/70"
+              className="max-w-[673px] text-fg/70"
               style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.3px" }}
             >
               GramVoice Deskphone exists to help businesses in Nigeria and beyond communicate with confidence.
@@ -231,18 +226,18 @@ export default function AboutPage() {
             {values.map((value, i) => (
               <div
                 key={value.title}
-                className={`flex min-h-[160px] flex-col gap-3 bg-[#0d0d0d] p-8 ${
-                  i < values.length - 1 ? "border-b border-white/[0.16] md:border-b-0 md:border-r" : ""
+                className={`flex min-h-[160px] flex-col gap-3 bg-surface-raised p-8 ${
+                  i < values.length - 1 ? "border-b border-line md:border-b-0 md:border-r" : ""
                 }`}
               >
                 <h3
-                  className="font-bold text-white"
+                  className="font-bold text-fg"
                   style={{ fontFamily: "Arial", fontSize: "24px", lineHeight: "36px", letterSpacing: "-0.3px" }}
                 >
                   {value.title}
                 </h3>
                 <p
-                  className="text-white/70"
+                  className="text-fg/70"
                   style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "23px", letterSpacing: "-0.5px" }}
                 >
                   {value.body}
@@ -255,22 +250,22 @@ export default function AboutPage() {
 
       {/* Built for search */}
       <section className="px-5 py-16 sm:px-8 lg:px-[100px] lg:py-24">
-        <div className="mx-auto flex w-full max-w-[1529px] flex-col gap-10 rounded-[4px] bg-[#0d0d10] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-[60px]">
+        <div className="mx-auto flex w-full max-w-[1529px] flex-col gap-10 rounded-[4px] bg-surface-raised p-8 lg:flex-row lg:items-center lg:justify-between lg:p-[60px]">
           <div className="flex w-full flex-col gap-4 lg:max-w-[829px]">
             <p
-              className="uppercase text-[#FF9C4B]"
+              className="uppercase text-accent"
               style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px", letterSpacing: "1px" }}
             >
               Built for search, built for builders
             </p>
             <h2
-              className="max-w-[672px] text-white"
+              className="max-w-[672px] text-fg"
               style={{ fontFamily: "Arial", fontSize: "clamp(24px, 3vw, 30px)", lineHeight: "36px" }}
             >
               Find GramVoice when you're looking for a smarter way to handle business calls
             </h2>
             <p
-              className="text-white/70"
+              className="text-fg/70"
               style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "26px" }}
             >
               Whether you're searching for a Nigerian virtual phone number, a business deskphone without
@@ -284,7 +279,7 @@ export default function AboutPage() {
             {searchKeywords.map((keyword) => (
               <span
                 key={keyword}
-                className="flex h-[36px] items-center justify-center rounded-[4px] border-[0.5px] border-white/[0.08] bg-[#0d0d10] px-4 text-center text-white/70"
+                className="flex h-[36px] items-center justify-center rounded-[4px] border-[0.5px] border-line bg-surface-raised px-4 text-center text-fg/70"
                 style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "18px" }}
               >
                 {keyword}
@@ -308,13 +303,13 @@ export default function AboutPage() {
         <div className="mx-auto flex w-full max-w-[791px] flex-col items-center gap-10 text-center">
           <div className="flex flex-col items-center gap-4">
             <h2
-              className="text-white"
+              className="text-fg"
               style={{ fontFamily: "Arial", fontSize: "clamp(30px, 5vw, 56px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
             >
               Ready for your business phone line?
             </h2>
             <p
-              className="max-w-[648px] text-white/70"
+              className="max-w-[648px] text-fg/70"
               style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
             >
               Get your Nigerian number and SIP credentials in minutes, with no hardware required. Set up your
@@ -324,7 +319,7 @@ export default function AboutPage() {
 
           <Link
             href="/devices"
-            className="group flex h-[58px] w-full items-center justify-center gap-2 rounded-[7px] bg-[#FF9C4B] text-white transition-colors hover:bg-white hover:text-black sm:w-[233px]"
+            className="group flex h-[58px] w-full items-center justify-center gap-2 rounded-[7px] bg-[#FF9C4B] text-white transition-colors hover:bg-fg hover:text-surface sm:w-[233px]"
             style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.54px" }}
           >
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />

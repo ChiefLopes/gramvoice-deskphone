@@ -92,17 +92,12 @@ export default function CheckoutPage() {
   };
 
   return (
-    <main
-      // Not yet converted to the theme tokens. Pinned dark so a light device
-      // theme cannot give it a white ground while its text is still hard-coded
-      // white. Remove this attribute as part of converting the page.
-      data-surface="dark"
-      className="min-h-screen overflow-x-clip bg-black font-sans">
+    <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <SiteHeader />
 
       <section className="px-5 pb-10 pt-32 sm:px-8 lg:px-[100px] lg:pt-[220px]">
         <h1
-          className="mx-auto w-full max-w-[1528px] text-white"
+          className="mx-auto w-full max-w-[1528px] text-fg"
           style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: 1.15, letterSpacing: "-0.03em" }}
         >
           Finalize your order.
@@ -114,8 +109,8 @@ export default function CheckoutPage() {
           {/* Left column */}
           <div className="flex w-full flex-col gap-8 lg:max-w-[986px]">
             {/* Contact information */}
-            <div className="flex flex-col gap-6 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:p-9">
-              <h2 className="font-bold text-white" style={{ fontFamily: "Arial", fontSize: "26px", letterSpacing: "-1px" }}>
+            <div className="flex flex-col gap-6 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
+              <h2 className="font-bold text-fg" style={{ fontFamily: "Arial", fontSize: "26px", letterSpacing: "-1px" }}>
                 Contact Information
               </h2>
 
@@ -138,12 +133,12 @@ export default function CheckoutPage() {
             </div>
 
             {/* Delivery address */}
-            <div className="flex flex-col gap-5 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-[#0D0D10] p-6 sm:p-9">
+            <div className="flex flex-col gap-5 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
               <div className="flex flex-col gap-1.5" style={{ fontFamily: "Arial" }}>
-                <h2 className="font-bold text-white" style={{ fontSize: "26px", letterSpacing: "-1px" }}>
+                <h2 className="font-bold text-fg" style={{ fontSize: "26px", letterSpacing: "-1px" }}>
                   Delivery address
                 </h2>
-                <p className="text-white/70" style={{ fontSize: "16px", lineHeight: "1.5", letterSpacing: "-0.16px" }}>
+                <p className="text-fg/70" style={{ fontSize: "16px", lineHeight: "1.5", letterSpacing: "-0.16px" }}>
                   Confirmed from your service location. Edit it below if needed.
                 </p>
               </div>
@@ -158,7 +153,7 @@ export default function CheckoutPage() {
                 aria-checked={agreed}
                 onClick={() => setAgreed((a) => !a)}
                 className={`mt-0.5 flex h-[26px] w-[26px] shrink-0 items-center justify-center rounded-[8px] border transition-colors ${
-                  agreed ? "border-[#FF9C4B] bg-[#FF9C4B]" : "border-white/30"
+                  agreed ? "border-[#FF9C4B] bg-[#FF9C4B]" : "border-line-strong"
                 }`}
               >
                 {agreed && (
@@ -167,7 +162,7 @@ export default function CheckoutPage() {
                   </svg>
                 )}
               </button>
-              <p className="text-white" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.5" }}>
+              <p className="text-fg" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.5" }}>
                 I agree to the GramVoice{" "}
                 <span className="cursor-pointer underline underline-offset-2">Service Agreement</span> and
                 authorize the one-time charge of {formatNaira(summary.oneTimeTotal)}.
@@ -208,12 +203,12 @@ export default function CheckoutPage() {
 }
 
 const inputClass =
-  "h-[61px] w-full rounded-[10px] border-[0.5px] border-white/10 bg-[#0D0D10] px-4 text-white placeholder-[#a9a9a9] outline-none transition-colors focus:border-[#FF9C4B]/50";
+  "h-[61px] w-full rounded-[10px] border-[0.5px] border-line bg-surface-raised px-4 text-fg placeholder-fg-muted outline-none transition-colors focus:border-[#FF9C4B]/50";
 
 function Field({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
     <div className={`flex flex-col gap-2.5 ${className ?? ""}`}>
-      <label className="text-white" style={{ fontFamily: "Arial", fontSize: "16px" }}>
+      <label className="text-fg" style={{ fontFamily: "Arial", fontSize: "16px" }}>
         {label}
       </label>
       {children}

@@ -63,7 +63,7 @@ export default function MyNumbersPage() {
         action={
           <Link
             href="/store"
-            className="flex h-12 w-[154px] items-center justify-center gap-1.5 rounded-[10px] bg-[#FF9C4B] px-4 py-3 text-[16px] leading-6 text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-white hover:text-black"
+            className="flex h-12 w-[154px] items-center justify-center gap-1.5 rounded-[10px] bg-[#FF9C4B] px-4 py-3 text-[16px] leading-6 text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-fg hover:text-surface"
           >
             Buy Number
           </Link>
@@ -78,7 +78,7 @@ export default function MyNumbersPage() {
         )}
 
       {numbers.isLoading ? (
-        <div className="space-y-3 rounded-[10px] bg-[#161719] p-5">
+        <div className="space-y-3 rounded-[10px] bg-surface-raised p-5">
           {[0, 1].map((i) => (
             <Skeleton key={i} className="h-14 w-full" />
           ))}
@@ -86,7 +86,7 @@ export default function MyNumbersPage() {
       ) : numbers.isError ? (
         <ErrorState message={numbers.error instanceof Error ? numbers.error.message : undefined} />
       ) : rows.length === 0 ? (
-        <div className="rounded-[10px] bg-[#161719]">
+        <div className="rounded-[10px] bg-surface-raised">
           <EmptyState
             icon={<Hash className="h-7 w-7" />}
             title="No numbers yet"
@@ -101,11 +101,11 @@ export default function MyNumbersPage() {
           />
         </div>
       ) : (
-        <div className="overflow-hidden rounded-[10px] bg-[#161719] shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+        <div className="overflow-hidden rounded-[10px] bg-surface-raised shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left">
               <thead>
-                <tr className="bg-[#2c2c2c] text-[11px] uppercase leading-4 tracking-[0.55px] text-[#a3a3a3]">
+                <tr className="bg-surface-elevated text-[11px] uppercase leading-4 tracking-[0.55px] text-fg-muted">
                   <th className="px-6 py-[14px] font-normal">Number</th>
                   <th className="px-6 py-[14px] font-normal">Extension</th>
                   <th className="px-6 py-[14px] font-normal">Status</th>
@@ -113,21 +113,21 @@ export default function MyNumbersPage() {
                   <th className="px-6 py-[14px] font-normal">Next Due</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-line">
                 {rows.map((n, i) => {
                   const sub = n.subscription;
                   return (
                     <tr
                       key={n.phone.id}
                       style={{ "--stagger-index": i } as React.CSSProperties}
-                      className="stagger-in animate-fade-in-up transition-colors hover:bg-white/[0.02]"
+                      className="stagger-in animate-fade-in-up transition-colors hover:bg-fg/[0.03]"
                     >
                       <td className="px-6 py-4">
                         <button
                           type="button"
                           onClick={() => setSelectedId(n.phone.id)}
                           aria-haspopup="dialog"
-                          className="block text-left text-[14px] leading-5 text-white hover:text-[#FF9C4B]"
+                          className="block text-left text-[14px] leading-5 text-fg hover:text-accent"
                         >
                           +{n.did_number.replace(/^\+/, "")}
                         </button>
@@ -136,7 +136,7 @@ export default function MyNumbersPage() {
                           onClick={() => setSelectedId(n.phone.id)}
                           aria-haspopup="dialog"
                           aria-label={`View details for ${n.did_number}`}
-                          className="mt-1 rounded-[4px] border border-[#2b2e3a] bg-[#1e2027] px-[9px] py-[3px] text-[10px] leading-4 text-[#a3a3a3] transition-colors hover:border-[#FF9C4B]/40 hover:text-white"
+                          className="mt-1 rounded-[4px] border border-line bg-surface-elevated px-[9px] py-[3px] text-[10px] leading-4 text-fg-muted transition-colors hover:border-[#FF9C4B]/40 hover:text-fg"
                         >
                           View
                         </button>

@@ -43,7 +43,7 @@ export default function OfferingsTabs() {
   };
 
   return (
-    <div className="sticky top-16 z-40 border-b border-white/10 bg-black lg:top-[78px]">
+    <div className="sticky top-16 z-40 border-b border-line bg-surface lg:top-[78px]">
       <div role="tablist" aria-label="Office phone types" className="flex w-full items-end">
         {TABS.map((tab) => {
           const selected = active === tab.id;
@@ -57,8 +57,8 @@ export default function OfferingsTabs() {
               onClick={() => go(tab.id)}
               className={`relative -mb-px flex flex-1 basis-0 items-center justify-center rounded-t-[12px] border border-b-0 px-2 py-3 text-center text-[13px] font-semibold transition-colors sm:text-[14px] lg:py-4 lg:text-[16px] ${
                 selected
-                  ? "border-white/15 bg-black text-white"
-                  : "border-white/5 bg-[#0D0D10]/70 text-white/55 hover:bg-[#0D0D10] hover:text-white"
+                  ? "border-line bg-surface text-fg"
+                  : "border-line bg-surface-raised/70 text-fg/55 hover:bg-surface-raised hover:text-fg"
               }`}
               style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}
             >

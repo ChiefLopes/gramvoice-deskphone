@@ -22,12 +22,7 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
   if (!post) notFound();
 
   return (
-    <main
-      // Not yet converted to the theme tokens. Pinned dark so a light device
-      // theme cannot give it a white ground while its text is still hard-coded
-      // white. Remove this attribute as part of converting the page.
-      data-surface="dark"
-      className="min-h-screen overflow-x-clip bg-black font-sans">
+    <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <SiteHeader />
 
       {/* Hero */}
@@ -40,7 +35,7 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/blogs"
-              className="flex items-center gap-2 text-white/50 transition-colors hover:text-white"
+              className="flex items-center gap-2 text-fg/50 transition-colors hover:text-fg"
               style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}
             >
               <ArrowLeft className="h-4 w-4" />
@@ -48,17 +43,17 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
             </Link>
 
             <div
-              className="flex h-[39px] items-center gap-2 rounded-[7px] border border-white/10 bg-[#0D0D10] px-4 text-white/70"
+              className="flex h-[39px] items-center gap-2 rounded-[7px] border border-line bg-surface-raised px-4 text-fg/70"
               style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.16px" }}
             >
               <span>{formatPostDate(post.published_at)}</span>
-              <span className="inline-block h-[7px] w-[7px] rounded-full bg-white/70" />
+              <span className="inline-block h-[7px] w-[7px] rounded-full bg-fg/70" />
               <span>{post.read_minutes} min read</span>
             </div>
           </div>
 
           <h1
-            className="font-bold text-white"
+            className="font-bold text-fg"
             style={{ fontFamily: "Arial", fontSize: "clamp(30px, 5.5vw, 62px)", lineHeight: 1.13, letterSpacing: "-0.03em" }}
           >
             {post.title}
@@ -69,7 +64,7 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
       {/* Hero image */}
       {(post.hero_image || post.cover_image) && (
         <section className="px-5 pt-10 sm:px-8 lg:px-[100px] lg:pt-16">
-          <div className="relative mx-auto aspect-[1528/692] w-full max-w-[1528px] overflow-hidden rounded-[30px] border-[0.5px] border-[#7f7c7c]">
+          <div className="relative mx-auto aspect-[1528/692] w-full max-w-[1528px] overflow-hidden rounded-[30px] border-[0.5px] border-line-strong">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.hero_image || post.cover_image}

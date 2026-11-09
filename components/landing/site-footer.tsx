@@ -64,7 +64,7 @@ export default function SiteFooter() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-fg/70 transition-colors hover:text-[#FF9C4B]"
+                className="text-fg/70 transition-colors hover:text-accent"
                 style={textStyle}
               >
                 {link.label}
@@ -76,10 +76,10 @@ export default function SiteFooter() {
             <h3 className="font-semibold text-fg" style={textStyle}>
               Legal
             </h3>
-            <Link href="/terms" className="text-fg/70 transition-colors hover:text-[#FF9C4B]" style={textStyle}>
+            <Link href="/terms" className="text-fg/70 transition-colors hover:text-accent" style={textStyle}>
               Terms &amp; Condition
             </Link>
-            <Link href="/privacy" className="text-fg/70 transition-colors hover:text-[#FF9C4B]" style={textStyle}>
+            <Link href="/privacy" className="text-fg/70 transition-colors hover:text-accent" style={textStyle}>
               Privacy Policy
             </Link>
           </div>
@@ -97,7 +97,7 @@ export default function SiteFooter() {
               </h4>
               <a
                 href="tel:+2347234569418"
-                className="text-fg/70 transition-colors hover:text-[#FF9C4B]"
+                className="text-fg/70 transition-colors hover:text-accent"
                 style={textStyle}
               >
                 +117 2345 6948

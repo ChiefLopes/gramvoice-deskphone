@@ -20,19 +20,19 @@ export default function ServiceLocation() {
   }, []);
 
   return (
-    <div className="mx-auto flex w-full max-w-[1528px] items-center gap-4 rounded-[16px] border border-white/10 bg-[#0D0D10] px-5 py-4 sm:px-6">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#161719]">
-        <MapPin className="h-5 w-5 text-[#FF9C4B]" />
+    <div className="mx-auto flex w-full max-w-[1528px] items-center gap-4 rounded-[16px] border border-line bg-surface-raised px-5 py-4 sm:px-6">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-raised">
+        <MapPin className="h-5 w-5 text-accent" />
       </div>
       <div className="flex min-w-0 flex-col gap-0.5" style={{ fontFamily: "Arial" }}>
-        <span className="text-white/60" style={{ fontSize: "13px", lineHeight: "18px", letterSpacing: "-0.16px" }}>
+        <span className="text-fg/60" style={{ fontSize: "13px", lineHeight: "18px", letterSpacing: "-0.16px" }}>
           Service location
         </span>
-        <span className="break-words text-white" style={{ fontSize: "16px", lineHeight: "22px", letterSpacing: "-0.16px" }}>
+        <span className="break-words text-fg" style={{ fontSize: "16px", lineHeight: "22px", letterSpacing: "-0.16px" }}>
           {!ready ? " " : saved || (
             <>
               Not set yet.{" "}
-              <Link href="/" className="text-[#FF9C4B] underline underline-offset-2">
+              <Link href="/" className="text-accent underline underline-offset-2">
                 Enter your location
               </Link>
             </>

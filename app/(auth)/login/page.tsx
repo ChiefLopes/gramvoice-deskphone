@@ -67,7 +67,7 @@ export default function LoginPage() {
               trailing={
                 <Link
                   href="/forgot-password"
-                  className="text-[#FF9C4B] transition-opacity hover:opacity-80"
+                  className="text-accent transition-opacity hover:opacity-80"
                   style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px" }}
                 >
                   Forgot Password?
@@ -92,8 +92,8 @@ export default function LoginPage() {
           <AuthSubmit busy={busy}>{busy ? "Logging in…" : "Login"}</AuthSubmit>
 
           <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
-            <span className="text-white/70">New here? </span>
-            <Link href="/register" className="text-white hover:underline">
+            <span className="text-fg/70">New here? </span>
+            <Link href="/register" className="text-fg hover:underline">
               Create an Account
             </Link>
           </p>

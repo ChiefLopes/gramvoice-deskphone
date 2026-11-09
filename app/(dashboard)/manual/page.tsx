@@ -11,11 +11,11 @@ import { api } from "@/lib/api";
 import type { OwnedNumber } from "@/lib/types";
 
 const arial = { fontFamily: "Arial, Helvetica, sans-serif" };
-const card = "rounded-[20px] bg-[#16171B] p-4 sm:p-6";
+const card = "rounded-[20px] bg-surface-raised p-4 sm:p-6";
 
 function Badge({ n }: { n: number | string }) {
   return (
-    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B] text-[13px] font-bold text-black">
+    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B] text-[13px] font-bold text-surface">
       {n}
     </span>
   );
@@ -24,8 +24,8 @@ function Badge({ n }: { n: number | string }) {
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
     <section id={id} className={`${card} scroll-mt-6`}>
-      <h2 className="text-[17px] font-bold text-white sm:text-[20px]" style={arial}>{title}</h2>
-      {intro && <p className="mt-1 text-[12px] leading-5 text-neutral-400 sm:text-[14px] sm:leading-6" style={arial}>{intro}</p>}
+      <h2 className="text-[17px] font-bold text-fg sm:text-[20px]" style={arial}>{title}</h2>
+      {intro && <p className="mt-1 text-[12px] leading-5 text-fg-muted sm:text-[14px] sm:leading-6" style={arial}>{intro}</p>}
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -33,8 +33,8 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
 
 function Warning({ children }: { children: ReactNode }) {
   return (
-    <div className="flex gap-3 rounded-xl border border-[#FF9C4B]/40 bg-[#FF9C4B]/10 p-4 text-[13px] leading-5 text-[#ffd2a8]">
-      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9C4B]" />
+    <div className="flex gap-3 rounded-xl border border-[#FF9C4B]/40 bg-[#FF9C4B]/10 p-4 text-[13px] leading-5 text-accent">
+      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
       <div>{children}</div>
     </div>
   );
@@ -44,7 +44,7 @@ function Steps({ items }: { items: ReactNode[] }) {
   return (
     <ol className="flex flex-col gap-4">
       {items.map((s, i) => (
-        <li key={i} className="flex gap-3 text-[12px] leading-5 text-neutral-300 sm:text-[14px] sm:leading-6" style={arial}>
+        <li key={i} className="flex gap-3 text-[12px] leading-5 text-fg/80 sm:text-[14px] sm:leading-6" style={arial}>
           <Badge n={i + 1} />
           <span className="pt-0.5">{s}</span>
         </li>
@@ -59,14 +59,14 @@ function Steps({ items }: { items: ReactNode[] }) {
 
 function H({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mb-2 text-[17px] font-black sm:mb-3 sm:text-[24px] uppercase tracking-tight text-black" style={{ fontFamily: "Arial Black, Arial, sans-serif" }}>
+    <h2 className="mb-2 text-[17px] font-black sm:mb-3 sm:text-[24px] uppercase tracking-tight text-surface" style={{ fontFamily: "Arial Black, Arial, sans-serif" }}>
       {children}
     </h2>
   );
 }
 
 function Sub({ children }: { children: ReactNode }) {
-  return <h3 className="mb-2 mt-4 text-[14px] font-bold leading-5 text-black sm:mt-5 sm:text-[17px]">{children}</h3>;
+  return <h3 className="mb-2 mt-4 text-[14px] font-bold leading-5 text-surface sm:mt-5 sm:text-[17px]">{children}</h3>;
 }
 
 function Figure({ src, alt, w, h, className = "" }: { src: string; alt: string; w: number; h: number; className?: string }) {
@@ -85,7 +85,7 @@ function Num({ items }: { items: ReactNode[] }) {
 
 function Page({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-6 rounded-[6px] bg-white p-4 text-black shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:p-8" style={arial}>
+    <div id={id} className="scroll-mt-6 rounded-[6px] bg-fg p-4 text-surface shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:p-8" style={arial}>
       {children}
     </div>
   );
@@ -187,7 +187,7 @@ function Guide() {
             "Please contact your ITSP for additional settings that may be necessary to configure the phone.",
           ]}
         />
-        <p className="mt-5 text-[12px] leading-5 text-neutral-600">
+        <p className="mt-5 text-[12px] leading-5 text-fg-muted/60">
           The GRP2601/GRP2601P is not pre-configured to support or carry emergency calls to any hospital, law enforcement
           agency or medical care unit. Refer to online documents and FAQ for more detailed information:{" "}
           <a href="http://www.grandstream.com/our-products" target="_blank" rel="noreferrer" className="text-blue-700 underline">
@@ -261,18 +261,18 @@ const problems: { q: string; a: ReactNode }[] = [
 function Problem({ q, a }: { q: string; a: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-xl bg-[#242427]">
+    <div className="rounded-xl bg-surface-elevated">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-[14px] font-semibold text-white"
+        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-[14px] font-semibold text-fg"
       >
         {q}
-        <ChevronDown className={`h-4 w-4 shrink-0 text-neutral-400 transition-transform ${open ? "rotate-180" : ""}`} />
+        <ChevronDown className={`h-4 w-4 shrink-0 text-fg-muted transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="px-4 pb-4 text-[13px] leading-6 text-neutral-300" style={arial}>
+        <div className="px-4 pb-4 text-[13px] leading-6 text-fg/80" style={arial}>
           {a}
         </div>
       )}
@@ -286,13 +286,13 @@ function SipDetails() {
   const lines = useQuery({ queryKey: ["numbers"], queryFn: () => api.get<OwnedNumber[]>("/api/numbers") });
   const [pick, setPick] = useState(0);
 
-  if (lines.isLoading) return <p className="text-[14px] text-neutral-400">Loading your line details…</p>;
+  if (lines.isLoading) return <p className="text-[14px] text-fg-muted">Loading your line details…</p>;
   const list = lines.data ?? [];
   if (list.length === 0) {
     return (
-      <p className="text-[14px] text-neutral-400" style={arial}>
+      <p className="text-[14px] text-fg-muted" style={arial}>
         Once you have a number, your own SIP details appear here with copy buttons.{" "}
-        <Link href="/devices" className="text-[#FF9C4B] hover:underline">Browse deskphones</Link>
+        <Link href="/devices" className="text-accent hover:underline">Browse deskphones</Link>
       </p>
     );
   }
@@ -308,7 +308,7 @@ function SipDetails() {
               type="button"
               onClick={() => setPick(i)}
               className={`rounded-lg px-3 py-1.5 text-[12px] transition-colors ${
-                i === pick ? "bg-white font-semibold text-black" : "bg-[#242427] text-neutral-400 hover:text-white"
+                i === pick ? "bg-fg font-semibold text-surface" : "bg-surface-elevated text-fg-muted hover:text-fg"
               }`}
             >
               {l.did_number}
@@ -342,9 +342,9 @@ export default function SetupManualPage() {
           <a
             key={id}
             href={`#${id}`}
-            className="flex items-center gap-2 rounded-lg bg-[#16171B] px-3 py-1.5 text-[12px] text-neutral-300 transition-colors hover:text-white"
+            className="flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-1.5 text-[12px] text-fg/80 transition-colors hover:text-fg"
           >
-            <span className="text-[#FF9C4B]">{i + 1}</span>
+            <span className="text-accent">{i + 1}</span>
             {label}
           </a>
         ))}
@@ -360,7 +360,7 @@ export default function SetupManualPage() {
         >
           <SipDetails />
 
-          <h3 className="mb-3 mt-8 text-[16px] font-bold text-white" style={arial}>On your computer (easiest)</h3>
+          <h3 className="mb-3 mt-8 text-[16px] font-bold text-fg" style={arial}>On your computer (easiest)</h3>
           <Steps
             items={[
               <>Press <strong>UP</strong> on the phone to see its IP address, then open it in a browser on the same network.</>,
@@ -370,15 +370,15 @@ export default function SetupManualPage() {
             ]}
           />
 
-          <div className="mt-5 overflow-x-auto rounded-xl bg-[#242427]">
+          <div className="mt-5 overflow-x-auto rounded-xl bg-surface-elevated">
             <table className="w-full text-left text-[13px]" style={arial}>
               <thead>
-                <tr className="text-[11px] uppercase tracking-wide text-neutral-500">
+                <tr className="text-[11px] uppercase tracking-wide text-fg-muted/70">
                   <th className="px-4 py-3 font-medium">On the phone</th>
                   <th className="px-4 py-3 font-medium">Type this</th>
                 </tr>
               </thead>
-              <tbody className="text-neutral-300">
+              <tbody className="text-fg/80">
                 {[
                   ["Account Active", "Yes"],
                   ["SIP Server (keypad: SIP Proxy)", "The SIP Server above"],
@@ -388,8 +388,8 @@ export default function SetupManualPage() {
                   ["Name", "Your caller ID, so it shows on screen"],
                   ["Outbound Proxy", "Leave empty"],
                 ].map(([a, b]) => (
-                  <tr key={a} className="border-t border-white/5">
-                    <td className="px-4 py-2.5 font-semibold text-white">{a}</td>
+                  <tr key={a} className="border-t border-line">
+                    <td className="px-4 py-2.5 font-semibold text-fg">{a}</td>
                     <td className="px-4 py-2.5">{b}</td>
                   </tr>
                 ))}
@@ -409,7 +409,7 @@ export default function SetupManualPage() {
           <Steps
             items={[
               "Look at the phone's screen. It should show your number or extension, with no “Unregistered” message.",
-              <>Open <Link href="/numbers" className="text-[#FF9C4B] hover:underline">My Numbers</Link>. The line should read <strong>Connected</strong>.</>,
+              <>Open <Link href="/numbers" className="text-accent hover:underline">My Numbers</Link>. The line should read <strong>Connected</strong>.</>,
               "Lift the handset. You should hear a dial tone.",
               "Call a Nigerian mobile number to test. Then call your GramVoice number from another phone to check incoming calls ring.",
             ]}
@@ -427,10 +427,10 @@ export default function SetupManualPage() {
               <Problem key={p.q} q={p.q} a={p.a} />
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#242427] p-4">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-elevated p-4">
             <div style={arial}>
-              <p className="text-[14px] font-bold text-white">Still stuck?</p>
-              <p className="text-[13px] text-neutral-400">Tell us your number and what you see on the phone&apos;s screen.</p>
+              <p className="text-[14px] font-bold text-fg">Still stuck?</p>
+              <p className="text-[13px] text-fg-muted">Tell us your number and what you see on the phone&apos;s screen.</p>
             </div>
             <Link
               href="/contact"

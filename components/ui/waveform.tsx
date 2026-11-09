@@ -93,7 +93,7 @@ export function Waveform({
               // its container — 64 non-shrinking bars need ~380px minimum,
               // which overflows the dialog on a narrow phone.
               "min-w-0 flex-1 rounded-full transition-colors duration-150",
-              played ? "bg-brand" : "bg-neutral-700",
+              played ? "bg-brand" : "bg-line-strong",
               atPlayhead && "animate-pulse"
             )}
             style={{ height: `${Math.max(12, h * 100)}%` }}
