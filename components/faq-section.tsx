@@ -51,11 +51,11 @@ export default function FAQSection({
   };
 
   return (
-    <section className="bg-black px-5 py-16 sm:px-8 lg:py-24">
+    <section className="bg-surface px-5 py-16 sm:px-8 lg:py-24">
       <div className={containerClassName}>
         {/* Heading */}
         <h2
-          className={`text-white ${headingClassName}`}
+          className={`text-fg ${headingClassName}`}
           style={{
             fontFamily: 'Arial',
             fontWeight: 400,
@@ -76,11 +76,11 @@ export default function FAQSection({
               <div
                 key={index}
                 onClick={() => toggleExpand(index)}
-                className="w-full cursor-pointer rounded-[7px] border border-white/10 transition-all duration-300"
+                className="w-full cursor-pointer rounded-[7px] border border-line transition-all duration-300"
               >
                 <div className="flex items-start justify-between gap-4 px-5 py-5 sm:px-10">
                   <h3
-                    className="text-white"
+                    className="text-fg"
                     style={{
                       fontFamily: 'Arial',
                       fontWeight: 400,
@@ -93,7 +93,7 @@ export default function FAQSection({
                   </h3>
 
                   <ChevronDown
-                    className="mt-1 shrink-0 text-white transition-transform duration-300"
+                    className="mt-1 shrink-0 text-fg transition-transform duration-300"
                     size={22}
                     style={{ transform: isExpanded ? 'rotate(-180deg)' : 'rotate(0deg)' }}
                   />
@@ -101,7 +101,7 @@ export default function FAQSection({
 
                 {isExpanded && (
                   <p
-                    className="px-5 pb-6 text-white/70 sm:px-10"
+                    className="px-5 pb-6 text-fg/70 sm:px-10"
                     style={{
                       fontFamily: 'Arial',
                       fontWeight: 400,

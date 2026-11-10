@@ -7,11 +7,13 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variants = {
+  // `primary` and `danger` keep literal ink: they sit on brand orange and red,
+  // which are the same in both themes, so their text must not follow --fg.
   primary:
     "bg-brand text-neutral-950 hover:bg-brand/90 focus-visible:ring-brand/40 shadow-sm font-semibold",
   outline:
-    "border border-neutral-700 bg-transparent text-neutral-300 hover:bg-neutral-800/50 hover:text-brand focus-visible:ring-brand/30",
-  ghost: "text-neutral-400 hover:bg-neutral-800/50 hover:text-brand",
+    "border border-line-strong bg-transparent text-fg/80 hover:bg-fg/5 hover:text-brand focus-visible:ring-brand/30",
+  ghost: "text-fg-muted hover:bg-fg/5 hover:text-brand",
   danger: "bg-red-600 text-white hover:bg-red-700",
 };
 

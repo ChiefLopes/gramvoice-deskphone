@@ -51,12 +51,12 @@ export function TransactionsDialog({ onClose }: { onClose: () => void }) {
         aria-modal="true"
         aria-label="Wallet history"
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[85vh] w-full max-w-[520px] flex-col rounded-t-[20px] bg-[#161719] shadow-2xl sm:rounded-[20px]"
+        className="flex max-h-[85vh] w-full max-w-[520px] flex-col rounded-t-[20px] bg-surface-raised shadow-2xl sm:rounded-[20px]"
         style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
       >
         <div className="flex items-center justify-between px-6 pb-3 pt-5">
-          <h2 className="text-[18px] font-bold text-white">Wallet history</h2>
-          <button onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-neutral-400 hover:bg-white/5 hover:text-white">
+          <h2 className="text-[18px] font-bold text-fg">Wallet history</h2>
+          <button onClick={onClose} aria-label="Close" className="rounded-lg p-1.5 text-fg-muted hover:bg-fg/5 hover:text-fg">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -67,24 +67,24 @@ export function TransactionsDialog({ onClose }: { onClose: () => void }) {
           ) : query.isError ? (
             <ErrorState message={query.error instanceof Error ? query.error.message : undefined} />
           ) : txs.length === 0 ? (
-            <p className="py-12 text-center text-[14px] text-neutral-400">No transactions yet. Top up your wallet to get started.</p>
+            <p className="py-12 text-center text-[14px] text-fg-muted">No transactions yet. Top up your wallet to get started.</p>
           ) : (
-            <ul className="divide-y divide-white/10">
+            <ul className="divide-y divide-line">
               {txs.map((t) => {
                 const credit = t.amount > 0;
                 return (
                   <li key={t.id} className="flex items-center gap-3 py-3">
-                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full", credit ? "bg-emerald-500/10 text-emerald-400" : "bg-white/5 text-neutral-300")}>
+                    <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full", credit ? "bg-emerald-500/10 text-emerald-400" : "bg-fg/5 text-fg/80")}>
                       {credit ? <ArrowDownLeft className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[14px] text-white">{t.description || t.purpose}</p>
-                      <p className="text-[11px] text-neutral-500">
+                      <p className="truncate text-[14px] text-fg">{t.description || t.purpose}</p>
+                      <p className="text-[11px] text-fg-muted/70">
                         {t.purpose} · {when(t.created_at)}
-                        {t.status !== "completed" && <span className="ml-1 capitalize text-[#FF9C4B]">· {t.status}</span>}
+                        {t.status !== "completed" && <span className="ml-1 capitalize text-accent">· {t.status}</span>}
                       </p>
                     </div>
-                    <span className={cn("shrink-0 text-[14px] font-semibold", credit ? "text-emerald-400" : "text-white")}>
+                    <span className={cn("shrink-0 text-[14px] font-semibold", credit ? "text-emerald-400" : "text-fg")}>
                       {credit ? "+" : "−"}{fmt(t.amount)}
                     </span>
                   </li>
@@ -95,11 +95,11 @@ export function TransactionsDialog({ onClose }: { onClose: () => void }) {
         </div>
 
         {pages > 1 && (
-          <div className="flex items-center justify-between border-t border-white/10 px-6 py-3 text-[12px] text-neutral-400">
+          <div className="flex items-center justify-between border-t border-line px-6 py-3 text-[12px] text-fg-muted">
             <span>Page {page} of {pages}</span>
             <div className="flex gap-2">
-              <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-lg bg-[#2c2c2c] px-3 py-1.5 text-white disabled:opacity-40">Previous</button>
-              <button disabled={page >= pages} onClick={() => setPage((p) => p + 1)} className="rounded-lg bg-[#2c2c2c] px-3 py-1.5 text-white disabled:opacity-40">Next</button>
+              <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)} className="rounded-lg bg-surface-elevated px-3 py-1.5 text-fg disabled:opacity-40">Previous</button>
+              <button disabled={page >= pages} onClick={() => setPage((p) => p + 1)} className="rounded-lg bg-surface-elevated px-3 py-1.5 text-fg disabled:opacity-40">Next</button>
             </div>
           </div>
         )}

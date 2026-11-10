@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
         <div className="flex max-w-[406px] flex-col gap-2.5">
           <AuthHeading>Forgot Password</AuthHeading>
           <p
-            className="text-white/70"
+            className="text-fg/70"
             style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "22px", letterSpacing: "-0.16px" }}
           >
             Enter your email address and we&rsquo;ll email you a link to reset your password.
@@ -75,15 +75,15 @@ export default function ForgotPasswordPage() {
             <AuthSubmit busy={busy}>{busy ? "Sending…" : sent ? "Send again" : "Send reset link"}</AuthSubmit>
 
             <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
-              <span className="text-white/70">Remember your password? </span>
-              <Link href="/login" className="text-white hover:underline">
+              <span className="text-fg/70">Remember your password? </span>
+              <Link href="/login" className="text-fg hover:underline">
                 Login
               </Link>
             </p>
 
             <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
-              <span className="text-white/70">Don&rsquo;t have an account? </span>
-              <Link href="/register" className="text-white hover:underline">
+              <span className="text-fg/70">Don&rsquo;t have an account? </span>
+              <Link href="/register" className="text-fg hover:underline">
                 Create account
               </Link>
             </p>

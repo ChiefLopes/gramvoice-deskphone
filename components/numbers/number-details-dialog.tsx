@@ -72,7 +72,7 @@ export default function NumberDetailsDialog({
         aria-modal="true"
         aria-labelledby="number-details-title"
         onClick={(e) => e.stopPropagation()}
-        className="animate-scale-in flex max-h-[92vh] w-full max-w-[672px] flex-col overflow-y-auto rounded-t-[16px] bg-[#161719] font-[Arial,Helvetica,sans-serif] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] sm:rounded-[16px]"
+        className="animate-scale-in flex max-h-[92vh] w-full max-w-[672px] flex-col overflow-y-auto rounded-t-[16px] bg-surface-raised font-[Arial,Helvetica,sans-serif] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] sm:rounded-[16px]"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-5 pb-6 pt-6 sm:px-8">
@@ -80,13 +80,13 @@ export default function NumberDetailsDialog({
             <div className="flex flex-wrap items-center gap-3">
               <h2
                 id="number-details-title"
-                className="font-sans text-[24px] font-semibold leading-8 tracking-[-0.24px] text-white"
+                className="font-sans text-[24px] font-semibold leading-8 tracking-[-0.24px] text-fg"
               >
                 +{n.did_number.replace(/^\+/, "")}
               </h2>
               <StatusBadge status={n.status} />
             </div>
-            <p className="mt-1 text-[12px] leading-4 text-[#a3a3a3]">
+            <p className="mt-1 text-[12px] leading-4 text-fg-muted">
               Extension {n.phone.sip_extension}
               {sub ? ` · ${sub.plan_name}` : ""}
             </p>
@@ -95,15 +95,15 @@ export default function NumberDetailsDialog({
           <div className="flex shrink-0 items-start gap-4">
             {sub && (
               <div className="text-right">
-                <p className="text-[11px] leading-4 text-[#a3a3a3]">Monthly</p>
-                <p className="text-[18px] font-semibold leading-6 text-white">{formatNGN(sub.monthly_amount)}</p>
+                <p className="text-[11px] leading-4 text-fg-muted">Monthly</p>
+                <p className="text-[18px] font-semibold leading-6 text-fg">{formatNGN(sub.monthly_amount)}</p>
               </div>
             )}
             <button
               ref={closeRef}
               onClick={onClose}
               aria-label="Close"
-              className="mt-1 text-neutral-400 transition-colors hover:text-white"
+              className="mt-1 text-fg-muted transition-colors hover:text-fg"
             >
               <X className="h-4 w-4" />
             </button>
@@ -112,7 +112,7 @@ export default function NumberDetailsDialog({
 
         {/* Credentials */}
         <div className="px-5 pb-6 sm:px-8">
-          <p className="mb-3 text-[12px] leading-4 text-[#a3a3a3]">
+          <p className="mb-3 text-[12px] leading-4 text-fg-muted">
             SIP credentials — enter these into any deskphone or softphone
           </p>
           <SipCredentialsGrid phone={n.phone} didNumber={n.did_number} variant="panel" />
@@ -129,15 +129,15 @@ export default function NumberDetailsDialog({
 
         {/* Footer */}
         {sub && (
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-4 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line px-5 py-4 sm:px-8">
             <div className="flex gap-8">
               <div>
-                <p className="text-[11px] leading-4 text-[#a3a3a3]">Renews</p>
-                <p className="text-[12px] leading-5 text-white">{formatRenewal(sub.end_date)}</p>
+                <p className="text-[11px] leading-4 text-fg-muted">Renews</p>
+                <p className="text-[12px] leading-5 text-fg">{formatRenewal(sub.end_date)}</p>
               </div>
               <div>
-                <p className="text-[11px] leading-4 text-[#a3a3a3]">Remaining</p>
-                <p className={`text-[12px] font-medium leading-5 ${expiringSoon ? "text-red-400" : "text-white"}`}>
+                <p className="text-[11px] leading-4 text-fg-muted">Remaining</p>
+                <p className={`text-[12px] font-medium leading-5 ${expiringSoon ? "text-red-400" : "text-fg"}`}>
                   {days} {days === 1 ? "day" : "days"}
                 </p>
               </div>
@@ -146,7 +146,7 @@ export default function NumberDetailsDialog({
             <button
               onClick={onRenew}
               disabled={renewing}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-[12px] bg-[#FF9C4B] px-5 py-[10px] text-[13px] text-white transition-colors hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#FF9C4B] disabled:hover:text-white sm:w-[163px]"
+              className="flex h-10 w-full items-center justify-center gap-2 rounded-[12px] bg-[#FF9C4B] px-5 py-[10px] text-[13px] text-white transition-colors hover:bg-fg hover:text-surface disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#FF9C4B] disabled:hover:text-white sm:w-[163px]"
             >
               {renewing ? (
                 <>

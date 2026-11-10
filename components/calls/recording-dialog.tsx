@@ -212,17 +212,17 @@ export function RecordingDialog({
         }}
       />
 
-      <div className="animate-scale-in max-h-[90vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-2xl border border-neutral-800 bg-neutral-900 shadow-glow">
+      <div className="animate-scale-in max-h-[90vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-2xl border border-line bg-surface-raised shadow-glow">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-neutral-800/70 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-line/70 px-5 py-4">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
               {playing && (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-75" />
               )}
-              <span className={cn("relative inline-flex h-2 w-2 rounded-full", playing ? "bg-brand" : "bg-neutral-600")} />
+              <span className={cn("relative inline-flex h-2 w-2 rounded-full", playing ? "bg-brand" : "bg-fg-muted")} />
             </span>
-            <span className="text-sm font-semibold text-neutral-100">Call Recording</span>
+            <span className="text-sm font-semibold text-fg">Call Recording</span>
           </div>
           <div className="flex items-center gap-2">
             <span className="flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand">
@@ -236,7 +236,7 @@ export function RecordingDialog({
             <button
               onClick={onClose}
               aria-label="Close"
-              className="flex h-7 w-7 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-800 hover:text-neutral-300"
+              className="flex h-7 w-7 items-center justify-center rounded-lg text-fg-muted/70 transition-colors hover:bg-surface-elevated hover:text-fg/80"
             >
               <X className="h-4 w-4" />
             </button>
@@ -253,10 +253,10 @@ export function RecordingDialog({
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-base font-semibold text-neutral-50">
+            <p className="truncate text-base font-semibold text-fg">
               {counterparty || "Unknown"}
             </p>
-            <p className="truncate text-xs text-neutral-500">
+            <p className="truncate text-xs text-fg-muted/70">
               via {call.line_number} · {formatDate(call.start_time)}
             </p>
           </div>
@@ -267,7 +267,7 @@ export function RecordingDialog({
           {status === "error" ? (
             <div className="flex flex-col items-center gap-2 py-6 text-center">
               <AlertCircle className="h-6 w-6 text-red-400" />
-              <p className="text-sm text-neutral-400">{errorMsg}</p>
+              <p className="text-sm text-fg-muted">{errorMsg}</p>
             </div>
           ) : (
             <>
@@ -277,7 +277,7 @@ export function RecordingDialog({
                 playing={playing}
                 onSeek={status === "ready" ? seekTo : undefined}
               />
-              <div className="mt-2 flex justify-between font-mono text-xs text-neutral-500">
+              <div className="mt-2 flex justify-between font-mono text-xs text-fg-muted/70">
                 <span>{formatClock(currentTime)}</span>
                 <span>{status === "ready" ? formatClock(duration) : "--:--"}</span>
               </div>
@@ -290,7 +290,7 @@ export function RecordingDialog({
               onClick={goPrev}
               disabled={!hasPrev}
               aria-label="Previous recording"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:text-brand disabled:pointer-events-none disabled:opacity-30"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-fg-muted transition-colors hover:text-brand disabled:pointer-events-none disabled:opacity-30"
             >
               <SkipBack className="h-5 w-5" />
             </button>
@@ -314,7 +314,7 @@ export function RecordingDialog({
               onClick={goNext}
               disabled={!hasNext}
               aria-label="Next recording"
-              className="flex h-9 w-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:text-brand disabled:pointer-events-none disabled:opacity-30"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-fg-muted transition-colors hover:text-brand disabled:pointer-events-none disabled:opacity-30"
             >
               <SkipForward className="h-5 w-5" />
             </button>
@@ -325,7 +325,7 @@ export function RecordingDialog({
             <button
               onClick={toggleMute}
               aria-label={muted ? "Unmute" : "Mute"}
-              className="text-neutral-400 transition-colors hover:text-brand"
+              className="text-fg-muted transition-colors hover:text-brand"
             >
               <VolumeIcon className="h-4 w-4" />
             </button>
@@ -339,12 +339,12 @@ export function RecordingDialog({
                 setVolume(Number(e.target.value));
               }}
               aria-label="Volume"
-              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-neutral-800 accent-[#FF9C4B]"
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface-elevated accent-[#FF9C4B]"
             />
           </div>
 
           {calls.length > 1 && (
-            <p className="mt-4 text-center text-xs text-neutral-600">
+            <p className="mt-4 text-center text-xs text-fg-muted/60">
               Recording {index + 1} of {calls.length}
             </p>
           )}

@@ -63,17 +63,17 @@ export default function DashboardPage() {
 
       {/* Greeting */}
       <header className="mb-6 flex items-center gap-4 lg:mb-8">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-[#2c2c2c] text-[24px]">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-surface-elevated text-[24px]">
           <span aria-hidden>👋</span>
         </div>
         <div>
-          <h1 className="font-sans text-[24px] font-semibold leading-8 tracking-[-0.24px] text-white">Hola, {firstName}!</h1>
+          <h1 className="font-sans text-[24px] font-semibold leading-8 tracking-[-0.24px] text-fg">Hola, {firstName}!</h1>
           <p className="font-sans text-[14px] font-medium leading-5 text-[rgba(210,210,210,0.8)]">{todayLabel()}</p>
         </div>
       </header>
 
       {/* Key metrics */}
-      <section className="mb-6 rounded-[20px] bg-[#161719] p-4 sm:p-5 lg:px-[23px]">
+      <section className="mb-6 rounded-[20px] bg-surface-raised p-4 sm:p-5 lg:px-[23px]">
         <StatTiles
           loading={summary.isLoading}
           stats={data?.stats}
@@ -81,18 +81,18 @@ export default function DashboardPage() {
           onRefresh={() => summary.refetch()}
         />
 
-        <div className="mt-6 flex items-center gap-[10px] text-[14px] leading-5 text-white">
+        <div className="mt-6 flex items-center gap-[10px] text-[14px] leading-5 text-fg">
           <Link2 className="h-[18px] w-[18px] shrink-0" />
           {data && data.stats.total_numbers > 0 ? (
             <p>
               Need another line?{" "}
-              <Link href="/store" className="underline underline-offset-2 hover:text-[#FF9C4B]">
+              <Link href="/store" className="underline underline-offset-2 hover:text-accent">
                 Buy a new number.
               </Link>
             </p>
           ) : (
             <p>
-              <Link href="/store" className="underline underline-offset-2 hover:text-[#FF9C4B]">
+              <Link href="/store" className="underline underline-offset-2 hover:text-accent">
                 Buy New Number
               </Link>{" "}
               to start making calls, managing call logs, tracking your balance, and more.
@@ -175,16 +175,16 @@ function StatTiles({
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {tiles.map((t) => (
-        <div key={t.label} className="flex flex-col justify-between gap-3 rounded-[12px] bg-[#2c2c2c] p-4">
+        <div key={t.label} className="flex flex-col justify-between gap-3 rounded-[12px] bg-surface-elevated p-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-[#a3a3a3]">
+            <div className="flex items-center gap-1.5 text-fg-muted">
               {t.icon}
               <span className="text-[12px] leading-4">{t.label}</span>
             </div>
             <button
               onClick={onRefresh}
               aria-label={`Refresh ${t.label}`}
-              className="text-[#a3a3a3] transition-colors hover:text-white"
+              className="text-fg-muted transition-colors hover:text-fg"
             >
               <RefreshCw className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
             </button>
@@ -193,13 +193,13 @@ function StatTiles({
           {loading ? (
             <Skeleton className="h-8 w-20" />
           ) : (
-            <p className="text-[24px] leading-8 tracking-[-0.6px] text-white">{t.value}</p>
+            <p className="text-[24px] leading-8 tracking-[-0.6px] text-fg">{t.value}</p>
           )}
 
           <div className="flex items-center gap-1.5 text-[11px] leading-[16.5px]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: t.accentColor }} />
             <span style={{ color: t.accentColor }}>{t.accent}</span>
-            <span className="text-[#737373]">{t.muted}</span>
+            <span className="text-fg-muted/70">{t.muted}</span>
           </div>
         </div>
       ))}
@@ -216,7 +216,7 @@ function NumbersTable({
 }) {
   if (loading) {
     return (
-      <div className="space-y-3 rounded-[10px] bg-[#161719] p-5">
+      <div className="space-y-3 rounded-[10px] bg-surface-raised p-5">
         {[0, 1, 2].map((i) => (
           <Skeleton key={i} className="h-14 w-full" />
         ))}
@@ -226,7 +226,7 @@ function NumbersTable({
 
   if (numbers.length === 0) {
     return (
-      <div className="rounded-[10px] bg-[#161719]">
+      <div className="rounded-[10px] bg-surface-raised">
         <EmptyState
           icon={<Hash className="h-7 w-7" />}
           title="No numbers yet"
@@ -246,20 +246,20 @@ function NumbersTable({
   return (
     <section>
       <div className="flex items-center justify-between pb-4 pt-2">
-        <h2 className="text-[18px] font-bold leading-7 text-white">My Numbers</h2>
+        <h2 className="text-[18px] font-bold leading-7 text-fg">My Numbers</h2>
         <Link
           href="/numbers"
-          className="flex items-center gap-1 text-[12px] leading-4 text-[#FF9C4B] hover:underline"
+          className="flex items-center gap-1 text-[12px] leading-4 text-accent hover:underline"
         >
           View all <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-[10px] bg-[#161719] shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+      <div className="overflow-hidden rounded-[10px] bg-surface-raised shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left">
             <thead>
-              <tr className="bg-[#2c2c2c] text-[11px] uppercase leading-4 tracking-[0.55px] text-[#a3a3a3]">
+              <tr className="bg-surface-elevated text-[11px] uppercase leading-4 tracking-[0.55px] text-fg-muted">
                 <th className="px-6 py-[14px] font-normal">Number</th>
                 <th className="px-6 py-[14px] font-normal">Extension</th>
                 <th className="px-6 py-[14px] font-normal">Status</th>
@@ -267,15 +267,15 @@ function NumbersTable({
                 <th className="px-6 py-[14px] font-normal">Next Due</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-line">
               {numbers.slice(0, 5).map((n, i) => (
                 <tr
                   key={n.phone_id}
                   style={{ "--stagger-index": i } as React.CSSProperties}
-                  className="stagger-in animate-fade-in-up transition-colors hover:bg-white/[0.02]"
+                  className="stagger-in animate-fade-in-up transition-colors hover:bg-fg/[0.03]"
                 >
                   <td className="px-6 py-4">
-                    <p className="text-[14px] leading-5 text-white">+{n.did_number.replace(/^\+/, "")}</p>
+                    <p className="text-[14px] leading-5 text-fg">+{n.did_number.replace(/^\+/, "")}</p>
                     <div className="mt-1 flex gap-1">
                       {n.voice && <LineChip>Voice</LineChip>}
                       {n.sms && <LineChip>SMS</LineChip>}
@@ -311,7 +311,7 @@ function NumbersTable({
 
 function LineChip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-[4px] border border-[#2b2e3a] bg-[#1e2027] px-[9px] py-[3px] text-[10px] leading-4 text-[#a3a3a3]">
+    <span className="rounded-[4px] border border-line bg-surface-elevated px-[9px] py-[3px] text-[10px] leading-4 text-fg-muted">
       {children}
     </span>
   );

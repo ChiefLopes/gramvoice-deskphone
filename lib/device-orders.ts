@@ -57,6 +57,8 @@ export interface ApiDeviceOrder {
   monthly_lines: ApiLine[];
   currency: string;
   payment_method: string;
+  /** Payment gateway URL the customer is redirected to to complete payment. */
+  checkout_url?: string;
   contact: { company: string; name: string; phone: string; email: string };
   shipping_address: string;
   milestones: ApiMilestone[];
@@ -93,7 +95,8 @@ export function placeDeviceOrder({ order, summary, customer, clientRef }: PlaceO
     device_id: order.deviceId,
     quantity: order.quantity,
     internet: order.internet,
-    accessories: order.accessories,
+    numbers: order.numbers,
+    organization: order.organizationId ?? "",
     company_name: customer.companyName.trim(),
     contact_name: customer.contactName.trim(),
     phone: customer.phone.trim(),

@@ -7,7 +7,7 @@ const labelStyle = { fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }
 const inputStyle = { fontFamily: "Arial", fontSize: "14px" } as const;
 
 const inputClass =
-  "h-[43px] w-full rounded-[10px] border-[0.5px] border-white/10 bg-[#0d0d10] px-3 text-white placeholder-[#a9a9a9] outline-none transition-colors focus:border-[#FF9C4B]/50";
+  "h-[43px] w-full rounded-[10px] border-[0.5px] border-line bg-surface-raised px-3 text-fg placeholder-fg-muted outline-none transition-colors focus:border-[#FF9C4B]/50";
 
 export function AuthField({
   label,
@@ -23,7 +23,7 @@ export function AuthField({
   return (
     <div className="flex w-full flex-col gap-2.5">
       <div className="flex items-center justify-between gap-4">
-        <label htmlFor={htmlFor} className="font-medium text-white" style={labelStyle}>
+        <label htmlFor={htmlFor} className="font-medium text-fg" style={labelStyle}>
           {label}
         </label>
         {trailing}
@@ -47,7 +47,7 @@ export function AuthPasswordInput(props: InputHTMLAttributes<HTMLInputElement>) 
         type="button"
         onClick={() => setVisible((v) => !v)}
         aria-label={visible ? "Hide password" : "Show password"}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 transition-colors hover:text-white"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-fg/50 transition-colors hover:text-fg"
       >
         {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>
@@ -58,7 +58,7 @@ export function AuthPasswordInput(props: InputHTMLAttributes<HTMLInputElement>) 
 export function AuthHeading({ children }: { children: ReactNode }) {
   return (
     <h1
-      className="font-bold text-white"
+      className="font-bold text-fg"
       style={{ fontFamily: "Arial", fontSize: "30px", lineHeight: "1.3", letterSpacing: "-1px" }}
     >
       {children}
@@ -71,7 +71,7 @@ export function AuthSubmit({ children, busy, ...props }: ButtonHTMLAttributes<HT
     <button
       type="submit"
       disabled={busy}
-      className="h-[40px] w-full rounded-[8px] bg-[#FF9C4B] text-white transition-colors hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#FF9C4B] disabled:hover:text-white"
+      className="h-[40px] w-full rounded-[8px] bg-[#FF9C4B] text-white transition-colors hover:bg-fg hover:text-surface disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#FF9C4B] disabled:hover:text-white"
       style={{ fontFamily: "Arial", fontSize: "14px", letterSpacing: "-0.54px" }}
       {...props}
     >

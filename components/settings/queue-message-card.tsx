@@ -117,14 +117,14 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
 
   if (query.isLoading) {
     return (
-      <section className="rounded-[16px] bg-[#161719] p-8">
+      <section className="rounded-[16px] bg-surface-raised p-8">
         <Skeleton className="h-32 w-full" />
       </section>
     );
   }
   if (query.isError) {
     return (
-      <section className="rounded-[16px] bg-[#161719] p-8">
+      <section className="rounded-[16px] bg-surface-raised p-8">
         <ErrorState
           message={query.error instanceof Error ? query.error.message : undefined}
         />
@@ -136,24 +136,24 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
   const badge = query.data ? sourceBadge[query.data.source] : null;
 
   return (
-    <section className="rounded-[16px] bg-[#161719] p-5 sm:p-8" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
+    <section className="rounded-[16px] bg-surface-raised p-5 sm:p-8" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
       <div>
         <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 className="text-[18px] font-bold text-white">Call Queue Message</h2>
-            <p className="text-[12px] text-neutral-400">Heard by a caller while this line is busy</p>
+            <h2 className="text-[18px] font-bold text-fg">Call Queue Message</h2>
+            <p className="text-[12px] text-fg-muted">Heard by a caller while this line is busy</p>
           </div>
           {badge && <Badge tone={badge.tone}>{badge.label}</Badge>}
         </div>
 
         {query.data?.source === "upload" && query.data.upload_filename && (
-          <p className="mb-3 flex items-center gap-1.5 text-[12px] text-neutral-400">
+          <p className="mb-3 flex items-center gap-1.5 text-[12px] text-fg-muted">
             <Music className="h-3.5 w-3.5" />
-            Currently playing: <span className="font-semibold text-white">{query.data.upload_filename}</span>
+            Currently playing: <span className="font-semibold text-fg">{query.data.upload_filename}</span>
           </p>
         )}
 
-        <div className="mb-4 flex gap-1 border-b border-white/10">
+        <div className="mb-4 flex gap-1 border-b border-line">
           <TabButton
             active={tab === "type"}
             onClick={() => {
@@ -186,12 +186,12 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
               }}
               rows={3}
               placeholder="Thank you for calling. Please hold, we'll be with you shortly."
-              className="flex w-full rounded-xl border border-neutral-700 bg-neutral-800/50 px-3 py-2 text-sm text-neutral-100 placeholder:text-neutral-500 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 transition-[border-color,box-shadow] duration-150"
+              className="flex w-full rounded-xl border border-line-strong bg-surface-elevated/50 px-3 py-2 text-sm text-fg placeholder:text-fg-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 transition-[border-color,box-shadow] duration-150"
             />
             <p
               className={cn(
                 "mt-1 text-right text-xs",
-                remaining < 0 ? "text-red-400" : "text-neutral-600"
+                remaining < 0 ? "text-red-400" : "text-fg-muted/60"
               )}
             >
               {remaining} characters left
@@ -212,7 +212,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
                       "rounded-lg border px-3.5 py-1.5 text-sm font-medium transition-colors",
                       voice === v.value
                         ? "border-brand bg-brand-soft text-brand"
-                        : "border-neutral-800 text-neutral-400 hover:border-neutral-700"
+                        : "border-line text-fg-muted hover:border-line-strong"
                     )}
                   >
                     {v.label}
@@ -259,20 +259,20 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
                 "flex min-h-[160px] cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border border-dashed px-4 py-8 text-center transition-colors",
                 file
                   ? "border-[#FF9C4B]/60 bg-[#FF9C4B]/5"
-                  : "border-white/20 bg-transparent hover:border-white/40"
+                  : "border-line-strong bg-transparent hover:border-line-strong"
               )}
             >
-              <Upload className={cn("h-5 w-5", file ? "text-brand" : "text-neutral-500")} />
+              <Upload className={cn("h-5 w-5", file ? "text-brand" : "text-fg-muted/70")} />
               {file ? (
-                <span className="max-w-full truncate text-sm font-medium text-neutral-200">
+                <span className="max-w-full truncate text-sm font-medium text-fg/90">
                   {file.name}
                 </span>
               ) : (
                 <>
-                  <span className="text-sm font-medium text-neutral-300">
+                  <span className="text-sm font-medium text-fg/80">
                     Tap to choose a file
                   </span>
-                  <span className="text-xs text-neutral-500">
+                  <span className="text-xs text-fg-muted/70">
                     A voice recording or music clip - MP3, WAV, M4A - max 15MB
                   </span>
                 </>
@@ -320,7 +320,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
           </>
         )}
 
-        <p className="mt-6 rounded-[12px] border border-white/10 p-4 text-[12px] leading-5 text-neutral-400">
+        <p className="mt-6 rounded-[12px] border border-line p-4 text-[12px] leading-5 text-fg-muted">
           If someone calls while you&apos;re already on a call, they&apos;ll hear this
           message and hold music instead of getting nothing. If the line
           doesn&apos;t free up within a minute, they&apos;re sent to voicemail.
@@ -332,7 +332,7 @@ export function QueueMessageCard({ phoneId }: { phoneId: string }) {
 
 function PreviewButton({ player }: { player: ReturnType<typeof useAuthedAudio> }) {
   return (
-    <Button variant="outline" className="h-9 rounded-[10px] border-white/10 bg-transparent px-4 text-[12px] text-white hover:bg-white/5" onClick={player.toggle} disabled={player.status === "loading"}>
+    <Button variant="outline" className="h-9 rounded-[10px] border-line bg-transparent px-4 text-[12px] text-fg hover:bg-fg/5" onClick={player.toggle} disabled={player.status === "loading"}>
       {player.status === "loading" ? (
         <Loader2 className="h-4 w-4 animate-spin" />
       ) : player.status === "error" ? (
@@ -361,8 +361,8 @@ function TabButton({
       className={cn(
         "flex items-center gap-2 border-b-2 px-1 pb-2.5 text-[12px] font-medium transition-colors",
         active
-          ? "border-[#FF9C4B] text-[#FF9C4B]"
-          : "border-transparent text-neutral-400 hover:text-neutral-200"
+          ? "border-[#FF9C4B] text-accent"
+          : "border-transparent text-fg-muted hover:text-fg/90"
       )}
     >
       {children}

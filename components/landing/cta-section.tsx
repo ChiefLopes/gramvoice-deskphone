@@ -28,7 +28,14 @@ export default function CTASection() {
   }, []);
 
   return (
-    <section className="relative w-full overflow-hidden border-t border-white/10">
+    // Dark in both themes: cta.png artwork plus the generated starfield.
+    // `bg-surface` is load-bearing, not decoration — cta.png is 81% transparent,
+    // so without a ground of its own this band would let the page background
+    // through and render white text on white.
+    <section
+      data-surface="dark"
+      className="relative w-full overflow-hidden border-t border-line bg-surface"
+    >
       <div className="absolute inset-0">
         <Image src="/cta.png" alt="" fill className="object-cover" />
       </div>
@@ -37,7 +44,7 @@ export default function CTASection() {
         {stars.map((star, i) => (
           <div
             key={i}
-            className="absolute animate-pulse rounded-full bg-white"
+            className="absolute animate-pulse rounded-full bg-fg"
             style={{
               width: `${star.w}px`,
               height: `${star.h}px`,
@@ -53,14 +60,14 @@ export default function CTASection() {
 
       <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center gap-6 px-5 py-16 text-center sm:px-8 lg:py-[80px]">
         <h2
-          className="text-white"
+          className="text-fg"
           style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(32px, 6vw, 62px)", lineHeight: "1.1", letterSpacing: "-0.03em" }}
         >
           Ready for your business phone line?
         </h2>
 
         <p
-          className="max-w-[648px] text-white/80"
+          className="max-w-[648px] text-fg/80"
           style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
         >
           Get your Nigerian number and SIP credentials in minutes, with no hardware required. Set up your
@@ -69,7 +76,7 @@ export default function CTASection() {
 
         <Link
           href="/devices"
-          className="h-[58px] w-full rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-white hover:text-black sm:w-[233px]"
+          className="h-[58px] w-full rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-fg hover:text-surface sm:w-[233px]"
           style={{ fontFamily: "Arial", fontSize: "16px" }}
         >
           <span className="flex h-full w-full items-center justify-center">Get Started Now</span>
@@ -80,7 +87,7 @@ export default function CTASection() {
             <div key={item} className="flex items-center gap-2">
               <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#FF9C4B]" />
               <span
-                className="text-white"
+                className="text-fg"
                 style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "16px", lineHeight: "1.5", letterSpacing: "-0.6px" }}
               >
                 {item}

@@ -15,7 +15,7 @@ import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import type { OwnedNumber } from "@/lib/types";
 
-const section = "rounded-[16px] bg-[#161719]";
+const section = "rounded-[16px] bg-surface-raised";
 
 export default function SettingsPage() {
   const { user } = useAuth();
@@ -42,26 +42,26 @@ export default function SettingsPage() {
             type="button"
             onClick={() => numbers.refetch()}
             aria-label="Refresh"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2c2c2c] text-neutral-300 transition-colors hover:text-white"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-elevated text-fg/80 transition-colors hover:text-fg"
           >
             <RefreshCw className={cn("h-4 w-4", numbers.isFetching && "animate-spin")} />
           </button>
         }
       />
 
-      <section className={`${section} mb-8 flex flex-col gap-6 border-[0.3px] border-white/[0.08] p-5 sm:p-7`}>
+      <section className={`${section} mb-8 flex flex-col gap-6 border-[0.3px] border-line p-5 sm:p-7`}>
         <div className="flex flex-wrap items-center gap-4">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#242427] text-neutral-300">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-elevated text-fg/80">
             <User className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-[16px] font-semibold text-white">Account Overview</h2>
-            <p className="text-[12px] text-neutral-400">Primary workspace ownership &amp; profile information</p>
+            <h2 className="text-[16px] font-semibold text-fg">Account Overview</h2>
+            <p className="text-[12px] text-fg-muted">Primary workspace ownership &amp; profile information</p>
           </div>
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="ml-auto rounded-[10px] border border-white/15 px-4 py-2 text-[12px] text-white transition-colors hover:bg-white/5"
+            className="ml-auto rounded-[10px] border border-line px-4 py-2 text-[12px] text-fg transition-colors hover:bg-fg/5"
           >
             Edit Details
           </button>
@@ -71,9 +71,9 @@ export default function SettingsPage() {
           <Detail label="Email" value={user?.email} />
           <Detail label="Phone" value={user?.phone_number} />
           <div className="min-w-0">
-            <dt className="text-[12px] text-neutral-500">Account type</dt>
+            <dt className="text-[12px] text-fg-muted/70">Account type</dt>
             <dd className="mt-1">
-              <span className="inline-flex rounded-full bg-[#FF9C4B]/15 px-3 py-1 text-[12px] text-[#FF9C4B]">
+              <span className="inline-flex rounded-full bg-[#FF9C4B]/15 px-3 py-1 text-[12px] text-accent">
                 {user?.account_type === "organization"
                   ? user.organization_name || "Organization"
                   : "Individual"}
@@ -83,7 +83,7 @@ export default function SettingsPage() {
         </dl>
       </section>
 
-      <h2 className="mb-4 text-[18px] font-semibold text-white">Deskphone SIP credentials</h2>
+      <h2 className="mb-4 text-[18px] font-semibold text-fg">Deskphone SIP credentials</h2>
 
       {numbers.isLoading ? (
         <Skeleton className="h-64 w-full rounded-[16px]" />
@@ -91,9 +91,9 @@ export default function SettingsPage() {
         <ErrorState message={numbers.error instanceof Error ? numbers.error.message : undefined} />
       ) : lines.length === 0 ? (
         <div className={`${section} flex flex-col items-center gap-3 px-6 py-14 text-center`}>
-          <Hash className="h-7 w-7 text-neutral-500" />
-          <p className="text-[16px] font-semibold text-white">No lines to configure</p>
-          <p className="max-w-md text-[13px] text-neutral-400">
+          <Hash className="h-7 w-7 text-fg-muted/70" />
+          <p className="text-[16px] font-semibold text-fg">No lines to configure</p>
+          <p className="max-w-md text-[13px] text-fg-muted">
             Buy a number and its SIP credentials will appear here, ready to enter into your deskphone.
           </p>
           <Link
@@ -115,7 +115,7 @@ export default function SettingsPage() {
                   aria-pressed={i === selected}
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-[13px] transition-colors",
-                    i === selected ? "bg-white font-semibold text-black" : "bg-[#161719] text-neutral-400 hover:text-white"
+                    i === selected ? "bg-fg font-semibold text-surface" : "bg-surface-raised text-fg-muted hover:text-fg"
                   )}
                 >
                   +{l.did_number.replace(/^\+/, "")}
@@ -140,35 +140,35 @@ export default function SettingsPage() {
 function SipCard({ line, index }: { line: OwnedNumber; index: number }) {
   const p = line.phone;
   return (
-    <section className={`${section} flex flex-col gap-6 border-[0.3px] border-white/[0.08] p-5 sm:p-8`}>
+    <section className={`${section} flex flex-col gap-6 border-[0.3px] border-line p-5 sm:p-8`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-[20px] font-bold text-white">+{line.did_number.replace(/^\+/, "")}</p>
+            <p className="text-[20px] font-bold text-fg">+{line.did_number.replace(/^\+/, "")}</p>
             <StatusBadge status={line.status} />
           </div>
-          <p className="mt-1 text-[13px] text-neutral-400">
+          <p className="mt-1 text-[13px] text-fg-muted">
             Enter these credentials into any standard SIP deskphone, softphone, or PBX system.
           </p>
         </div>
-        <span className="rounded-full bg-[#242427] px-3 py-1 text-[11px] capitalize text-neutral-400">
+        <span className="rounded-full bg-surface-elevated px-3 py-1 text-[11px] capitalize text-fg-muted">
           SIP Line {String(index + 1).padStart(2, "0")} • {line.status}
         </span>
       </div>
 
-      <div className="border-t border-white/10 pt-6">
+      <div className="border-t border-line pt-6">
         <SipCredentialsGrid phone={p} didNumber={line.did_number} variant="panel" />
       </div>
 
       <div className="flex gap-3 rounded-[12px] border border-[#FF9C4B]/20 bg-[#FF9C4B]/5 p-4">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9C4B]" />
-        <div className="text-[12px] leading-5 text-neutral-400">
-          <p className="mb-1 font-semibold text-white">Setting up your device</p>
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+        <div className="text-[12px] leading-5 text-fg-muted">
+          <p className="mb-1 font-semibold text-fg">Setting up your device</p>
           <p>
             On your deskphone, add a new SIP account using the username, password and server above. Once it
             registers, this page shows <span className="text-emerald-400">Connected</span> and your calls start
             appearing in{" "}
-            <Link href="/calls" className="text-[#FF9C4B] hover:underline">Call Logs</Link>.
+            <Link href="/calls" className="text-accent hover:underline">Call Logs</Link>.
           </p>
         </div>
       </div>
@@ -185,8 +185,8 @@ function SipCard({ line, index }: { line: OwnedNumber; index: number }) {
 function Detail({ label, value }: { label: string; value?: string | null }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[12px] text-neutral-500">{label}</dt>
-      <dd className="mt-1 break-words text-[14px] font-medium text-white">{value || "—"}</dd>
+      <dt className="text-[12px] text-fg-muted/70">{label}</dt>
+      <dd className="mt-1 break-words text-[14px] font-medium text-fg">{value || "—"}</dd>
     </div>
   );
 }

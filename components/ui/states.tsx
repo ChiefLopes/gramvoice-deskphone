@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 /** Shimmer placeholder used while a query is in flight. */
 export function Skeleton({ className }: { className?: string }) {
   return (
-    <div className={cn("animate-pulse rounded-lg bg-neutral-800/70", className)} />
+    <div className={cn("animate-pulse rounded-lg bg-fg/10", className)} />
   );
 }
 
@@ -25,9 +25,9 @@ export function EmptyState({
           {icon}
         </div>
       )}
-      <h3 className="text-base font-semibold text-neutral-100">{title}</h3>
+      <h3 className="text-base font-semibold text-fg">{title}</h3>
       {description && (
-        <p className="mt-1.5 max-w-sm text-sm text-neutral-400">{description}</p>
+        <p className="mt-1.5 max-w-sm text-sm text-fg-muted">{description}</p>
       )}
       {action && <div className="mt-6">{action}</div>}
     </div>
@@ -36,7 +36,7 @@ export function EmptyState({
 
 export function ErrorState({ message }: { message?: string }) {
   return (
-    <div className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm text-red-400">
+    <div className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm text-red-700 dark:text-red-400">
       {message ?? "Something went wrong. Please try again."}
     </div>
   );

@@ -94,11 +94,11 @@ export default function NotificationBell() {
         aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="relative flex h-10 w-10 items-center justify-center rounded-full bg-[#1c1c1c] text-[#d2d2d2] transition-colors hover:bg-[#2a2a2a]"
+        className="relative flex h-10 w-10 items-center justify-center rounded-full bg-surface-elevated text-fg/80 transition-colors hover:bg-line"
       >
         <Bell className="h-4 w-4" />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FF9C4B] px-1 text-[10px] font-bold leading-none text-black">
+          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FF9C4B] px-1 text-[10px] font-bold leading-none text-surface">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -108,15 +108,15 @@ export default function NotificationBell() {
         <div
           role="dialog"
           aria-label="Notifications"
-          className="fixed inset-x-3 top-16 z-40 overflow-hidden rounded-xl border border-white/10 bg-[#0d0d10] shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[380px]"
+          className="fixed inset-x-3 top-16 z-40 overflow-hidden rounded-xl border border-line bg-surface-raised shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[380px]"
         >
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-            <p className="text-[14px] font-semibold text-white">Notifications</p>
+          <div className="flex items-center justify-between border-b border-line px-4 py-3">
+            <p className="text-[14px] font-semibold text-fg">Notifications</p>
             <button
               type="button"
               disabled={unread === 0 || markRead.isPending}
               onClick={() => markRead.mutate({ all: true })}
-              className="flex items-center gap-1.5 text-[12px] text-neutral-400 transition-colors hover:text-white disabled:cursor-default disabled:opacity-40 disabled:hover:text-neutral-400"
+              className="flex items-center gap-1.5 text-[12px] text-fg-muted transition-colors hover:text-fg disabled:cursor-default disabled:opacity-40 disabled:hover:text-fg-muted"
             >
               <CheckCheck className="h-3.5 w-3.5" /> Mark all as read
             </button>
@@ -124,16 +124,16 @@ export default function NotificationBell() {
 
           <div className="max-h-[420px] overflow-y-auto">
             {query.isLoading ? (
-              <p className="px-4 py-10 text-center text-[13px] text-neutral-500">Loading…</p>
+              <p className="px-4 py-10 text-center text-[13px] text-fg-muted/70">Loading…</p>
             ) : query.isError && items.length === 0 ? (
-              <p className="px-4 py-10 text-center text-[13px] text-neutral-500">Couldn&apos;t load notifications.</p>
+              <p className="px-4 py-10 text-center text-[13px] text-fg-muted/70">Couldn&apos;t load notifications.</p>
             ) : items.length === 0 ? (
               <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
-                <Bell className="h-6 w-6 text-neutral-600" />
-                <p className="text-[13px] text-neutral-400">You&apos;re all caught up.</p>
+                <Bell className="h-6 w-6 text-fg-muted/60" />
+                <p className="text-[13px] text-fg-muted">You&apos;re all caught up.</p>
               </div>
             ) : (
-              <ul className="divide-y divide-white/5">
+              <ul className="divide-y divide-line">
                 {items.map((n) => {
                   const Icon = icons[n.kind] ?? Bell;
                   return (
@@ -142,27 +142,27 @@ export default function NotificationBell() {
                         type="button"
                         onClick={() => openItem(n)}
                         className={cn(
-                          "flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-white/5",
-                          !n.read && "bg-white/[0.03]"
+                          "flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-fg/5",
+                          !n.read && "bg-fg/[0.04]"
                         )}
                       >
                         <span
                           className={cn(
                             "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
-                            n.kind === "security" ? "bg-red-500/10 text-red-400" : "bg-[#FF9C4B]/10 text-[#FF9C4B]"
+                            n.kind === "security" ? "bg-red-500/10 text-red-400" : "bg-[#FF9C4B]/10 text-accent"
                           )}
                         >
                           <Icon className="h-4 w-4" />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-start justify-between gap-2">
-                            <span className={cn("text-[13px] leading-5", n.read ? "text-neutral-300" : "font-semibold text-white")}>
+                            <span className={cn("text-[13px] leading-5", n.read ? "text-fg/80" : "font-semibold text-fg")}>
                               {n.title}
                             </span>
                             {!n.read && <span aria-label="Unread" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#FF9C4B]" />}
                           </span>
-                          {n.body && <span className="mt-0.5 line-clamp-2 block text-[12px] leading-4 text-neutral-400">{n.body}</span>}
-                          <span className="mt-1 block text-[11px] text-neutral-500">{timeAgo(n.created_at)}</span>
+                          {n.body && <span className="mt-0.5 line-clamp-2 block text-[12px] leading-4 text-fg-muted">{n.body}</span>}
+                          <span className="mt-1 block text-[11px] text-fg-muted/70">{timeAgo(n.created_at)}</span>
                         </span>
                       </button>
                     </li>

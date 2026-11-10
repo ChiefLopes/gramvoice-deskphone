@@ -96,14 +96,14 @@ export default function OnboardingPage() {
               key={i}
               className={cn(
                 "h-1 flex-1 rounded-full transition-colors",
-                i <= step ? "bg-brand" : "bg-neutral-800"
+                i <= step ? "bg-brand" : "bg-surface-elevated"
               )}
             />
           ))}
         </div>
 
-        <h1 className="text-2xl font-bold text-neutral-50">{steps[step].title}</h1>
-        <p className="mt-1.5 text-sm text-neutral-400">{steps[step].subtitle}</p>
+        <h1 className="text-2xl font-bold text-fg">{steps[step].title}</h1>
+        <p className="mt-1.5 text-sm text-fg-muted">{steps[step].subtitle}</p>
       </div>
 
       <div className="space-y-6">
@@ -147,7 +147,7 @@ export default function OnboardingPage() {
                 onChange={(e) => setPhoneNumber(e.target.value)}
                 placeholder="+2348012345678"
               />
-              <p className="mt-1.5 text-xs text-neutral-500">
+              <p className="mt-1.5 text-xs text-fg-muted/70">
                 How support reaches you. Not your Gramvoice number.
               </p>
             </div>
@@ -262,20 +262,20 @@ function ChoiceCard({
         "flex flex-col items-start gap-3 rounded-2xl border p-4 text-left transition-colors",
         selected
           ? "border-brand bg-brand-soft"
-          : "border-neutral-800 bg-neutral-900/50 hover:border-neutral-700"
+          : "border-line bg-surface-raised/50 hover:border-line-strong"
       )}
     >
       <div
         className={cn(
           "flex h-10 w-10 items-center justify-center rounded-xl",
-          selected ? "bg-brand/20 text-brand" : "bg-neutral-800 text-neutral-400"
+          selected ? "bg-brand/20 text-brand" : "bg-surface-elevated text-fg-muted"
         )}
       >
         {icon}
       </div>
       <div>
-        <p className="font-semibold text-neutral-100">{title}</p>
-        <p className="text-sm text-neutral-400">{description}</p>
+        <p className="font-semibold text-fg">{title}</p>
+        <p className="text-sm text-fg-muted">{description}</p>
       </div>
     </button>
   );
@@ -298,7 +298,7 @@ function PillChoice({
         "rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition-colors",
         selected
           ? "border-brand bg-brand-soft text-brand"
-          : "border-neutral-800 bg-neutral-900/50 text-neutral-300 hover:border-neutral-700"
+          : "border-line bg-surface-raised/50 text-fg/80 hover:border-line-strong"
       )}
     >
       {label}

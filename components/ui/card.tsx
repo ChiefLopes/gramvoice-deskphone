@@ -7,7 +7,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-neutral-800 bg-neutral-900/50 shadow-card backdrop-blur-sm",
+        "rounded-2xl border border-line bg-surface-raised/70 shadow-card backdrop-blur-sm",
         "transition-colors duration-200",
         className
       )}
@@ -29,7 +29,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-base font-semibold text-neutral-100", className)}
+      className={cn("text-base font-semibold text-fg", className)}
       {...props}
     />
   );

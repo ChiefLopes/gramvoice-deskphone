@@ -81,7 +81,7 @@ export default function RowMenu({ label, items }: { label: string; items: RowMen
         aria-label={label}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex h-6 w-6 items-center justify-center rounded-md text-[#a3a3a3] transition-colors hover:bg-white/5 hover:text-white"
+        className="flex h-6 w-6 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-fg/5 hover:text-fg"
       >
         <MoreVertical className="h-4 w-4" />
       </button>
@@ -92,14 +92,14 @@ export default function RowMenu({ label, items }: { label: string; items: RowMen
             ref={menuRef}
             role="menu"
             style={{ position: "fixed", top: pos.top, right: pos.right }}
-            className="z-[45] w-48 rounded-lg border border-white/10 bg-[#161719] p-1 shadow-2xl"
+            className="z-[45] w-48 rounded-lg border border-line bg-surface-raised p-1 shadow-2xl"
           >
             {items.map((item, i) => (
               <button
                 key={item.label}
                 role="menuitem"
                 onClick={() => select(item, i)}
-                className="flex w-full items-center rounded-md px-3 py-2 text-left text-[13px] text-neutral-300 transition-colors hover:bg-white/5 hover:text-white"
+                className="flex w-full items-center rounded-md px-3 py-2 text-left text-[13px] text-fg/80 transition-colors hover:bg-fg/5 hover:text-fg"
               >
                 {done === i && item.feedback ? item.feedback : item.label}
               </button>

@@ -136,7 +136,7 @@ export default function AddressInput({
 
   return (
     <div ref={boxRef} className="relative flex min-w-0 flex-1 items-center gap-2">
-      <MapPin className="h-5 w-5 shrink-0 text-white/50" />
+      <MapPin className="h-5 w-5 shrink-0 text-fg/50" />
       <input
         type="text"
         role="combobox"
@@ -154,17 +154,17 @@ export default function AddressInput({
         onFocus={() => items.length && setOpen(true)}
         onKeyDown={onKey}
         placeholder={placeholder}
-        className="h-11 w-full min-w-0 bg-transparent text-white placeholder-white/50 outline-none"
+        className="h-11 w-full min-w-0 bg-transparent text-fg placeholder-fg-muted outline-none"
         style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.16px" }}
       />
-      {loading && <Loader2 className="h-4 w-4 shrink-0 animate-spin text-white/50" aria-hidden />}
+      {loading && <Loader2 className="h-4 w-4 shrink-0 animate-spin text-fg/50" aria-hidden />}
       <button
         type="button"
         onClick={locate}
         disabled={locating}
         aria-label="Use my current location"
         title="Use my current location"
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-60"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-fg/60 transition-colors hover:bg-fg/10 hover:text-fg disabled:opacity-60"
       >
         {locating ? <Loader2 className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />}
       </button>
@@ -173,7 +173,7 @@ export default function AddressInput({
         <ul
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-30 mt-3 max-h-[280px] overflow-y-auto rounded-2xl border border-white/10 bg-[#0D0D10] py-1.5 text-left shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)]"
+          className="absolute left-0 right-0 top-full z-30 mt-3 max-h-[280px] overflow-y-auto rounded-2xl border border-line bg-surface-raised py-1.5 text-left shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)]"
         >
           {items.map((s, i) => (
             <li
@@ -186,13 +186,13 @@ export default function AddressInput({
                 choose(s.text);
               }}
               onMouseEnter={() => setHighlight(i)}
-              className={`flex cursor-pointer items-start gap-3 px-4 py-2.5 ${i === highlight ? "bg-white/10" : ""}`}
+              className={`flex cursor-pointer items-start gap-3 px-4 py-2.5 ${i === highlight ? "bg-fg/10" : ""}`}
               style={{ fontFamily: "Arial" }}
             >
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9C4B]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span className="min-w-0">
-                <span className="block truncate text-[14px] text-white">{s.main}</span>
-                {s.secondary && <span className="block truncate text-[12px] text-white/50">{s.secondary}</span>}
+                <span className="block truncate text-[14px] text-fg">{s.main}</span>
+                {s.secondary && <span className="block truncate text-[12px] text-fg/50">{s.secondary}</span>}
               </span>
             </li>
           ))}

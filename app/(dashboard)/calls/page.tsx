@@ -140,7 +140,7 @@ export default function CallLogsPage() {
               disabled={calls.isFetching}
               aria-label="Refresh call logs"
               title="Refresh"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1c1c1c] text-[#d2d2d2] transition-colors hover:bg-[#2a2a2a] hover:text-white disabled:pointer-events-none disabled:opacity-60"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-elevated text-fg/80 transition-colors hover:bg-line hover:text-fg disabled:pointer-events-none disabled:opacity-60"
             >
               <RefreshCw className={cn("h-4 w-4", calls.isFetching && "animate-spin")} />
             </button>
@@ -151,20 +151,20 @@ export default function CallLogsPage() {
         <div className="mb-6 flex flex-wrap gap-3">
           <label className="relative min-w-[200px] flex-1">
             <span className="sr-only">Search calls</span>
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a3a3a3]" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by number or call ID…"
-              className="h-10 w-full rounded-[8px] bg-[#161719] py-3 pl-10 pr-4 text-[13px] text-white placeholder-[#a3a3a3] outline-none transition-colors focus:ring-1 focus:ring-[#FF9C4B]/50"
+              className="h-10 w-full rounded-[8px] bg-surface-raised py-3 pl-10 pr-4 text-[13px] text-fg placeholder-fg-muted outline-none transition-colors focus:ring-1 focus:ring-[#FF9C4B]/50"
             />
           </label>
 
           {(["From", "To"] as const).map((label) => {
             const value = label === "From" ? fromDate : toDate;
             return (
-              <label key={label} className="flex h-10 items-center gap-2 rounded-[3px] bg-[#161719] px-3 text-[12px] text-[#a3a3a3]">
+              <label key={label} className="flex h-10 items-center gap-2 rounded-[3px] bg-surface-raised px-3 text-[12px] text-fg-muted">
                 {label}
                 <input
                   type="date"
@@ -175,7 +175,7 @@ export default function CallLogsPage() {
                     (label === "From" ? setFromDate : setToDate)(e.target.value);
                     setPage(1);
                   }}
-                  className="bg-transparent text-[#d2d2d2] outline-none [color-scheme:dark]"
+                  className="bg-transparent text-fg/80 outline-none [color-scheme:dark]"
                 />
               </label>
             );
@@ -189,7 +189,7 @@ export default function CallLogsPage() {
                 setFilter(e.target.value as Filter);
                 setPage(1);
               }}
-              className="h-10 w-full cursor-pointer appearance-none rounded-[3px] bg-[#161719] pl-3 pr-9 text-[12px] text-[#d2d2d2] outline-none transition-colors focus:ring-1 focus:ring-[#FF9C4B]/50"
+              className="h-10 w-full cursor-pointer appearance-none rounded-[3px] bg-surface-raised pl-3 pr-9 text-[12px] text-fg/80 outline-none transition-colors focus:ring-1 focus:ring-[#FF9C4B]/50"
             >
               {filters.map((f) => (
                 <option key={f.value} value={f.value}>
@@ -197,11 +197,11 @@ export default function CallLogsPage() {
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#a3a3a3]" />
+            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
           </label>
         </div>
 
-        <div className="overflow-hidden rounded-[10px] bg-[#161719] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
+        <div className="overflow-hidden rounded-[10px] bg-surface-raised shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
           {calls.isLoading ? (
             <div className="space-y-3 p-5">
               {[0, 1, 2, 3].map((i) => (
@@ -227,7 +227,7 @@ export default function CallLogsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[960px] text-left">
                   <thead>
-                    <tr className="bg-[#2c2c2c] text-[11px] uppercase leading-4 tracking-[0.55px] text-[#a3a3a3]">
+                    <tr className="bg-surface-elevated text-[11px] uppercase leading-4 tracking-[0.55px] text-fg-muted">
                       <th className="px-5 py-[14px] font-normal">Type</th>
                       <th className="px-5 py-[14px] font-normal">Caller Number</th>
                       <th className="px-5 py-[14px] font-normal">Routed Via</th>
@@ -237,10 +237,10 @@ export default function CallLogsPage() {
                       <th className="px-5 py-[14px] text-right font-normal">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-line">
                     {visible.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="px-6 py-12 text-center text-[13px] text-[#a3a3a3]">
+                        <td colSpan={7} className="px-6 py-12 text-center text-[13px] text-fg-muted">
                           No calls match.
                         </td>
                       </tr>
@@ -262,13 +262,13 @@ export default function CallLogsPage() {
                         }
 
                         return (
-                          <tr key={c.id} className="transition-colors hover:bg-white/[0.02]">
+                          <tr key={c.id} className="transition-colors hover:bg-fg/[0.03]">
                             <td className="px-5 py-4">
                               <TypePill direction={c.direction} missed={missed} />
                             </td>
-                            <td className="px-5 py-4 text-[14px] text-white">{counterparty || "Unknown"}</td>
-                            <td className="px-5 py-4 text-[11px] text-[#a3a3a3]">{c.line_number}</td>
-                            <td className="px-5 py-4 text-[13px] text-[#e5e5e5]">
+                            <td className="px-5 py-4 text-[14px] text-fg">{counterparty || "Unknown"}</td>
+                            <td className="px-5 py-4 text-[11px] text-fg-muted">{c.line_number}</td>
+                            <td className="px-5 py-4 text-[13px] text-fg/90">
                               {dateTime(c.start_time)}
                             </td>
                             <td className="px-5 py-4 text-[11px] text-[rgba(210,210,210,0.8)]">
@@ -279,12 +279,12 @@ export default function CallLogsPage() {
                                 <button
                                   type="button"
                                   onClick={() => setPlayingIndex(recorded.findIndex((r) => r.id === c.id))}
-                                  className="flex h-6 w-[122px] items-center justify-center gap-1.5 rounded-[8px] bg-[#2C2C2C] px-[10px] py-1 text-[11px] text-[#a3a3a3] transition-colors hover:bg-[#363636] hover:text-white"
+                                  className="flex h-6 w-[122px] items-center justify-center gap-1.5 rounded-[8px] bg-surface-elevated px-[10px] py-1 text-[11px] text-fg-muted transition-colors hover:bg-line-strong hover:text-fg"
                                 >
-                                  <Play className="h-2.5 w-2.5 fill-[#34d399] text-[#34d399]" /> Play Recording
+                                  <Play className="h-2.5 w-2.5 fill-accent-success text-accent-success" /> Play Recording
                                 </button>
                               ) : (
-                                <span className="text-[#525252]" aria-label="No recording">
+                                <span className="text-fg-muted/60" aria-label="No recording">
                                   –
                                 </span>
                               )}
@@ -304,11 +304,11 @@ export default function CallLogsPage() {
 
               {/* Footer: range + pager */}
               {meta && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/5 px-5 py-4">
-                  <p className="text-[11px] text-[#a3a3a3]">
-                    Showing <b className="font-semibold text-white">{from.toLocaleString("en-NG")}</b> to{" "}
-                    <b className="font-semibold text-white">{to.toLocaleString("en-NG")}</b> of{" "}
-                    <b className="font-semibold text-white">{meta.total.toLocaleString("en-NG")}</b> call entries
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4">
+                  <p className="text-[11px] text-fg-muted">
+                    Showing <b className="font-semibold text-fg">{from.toLocaleString("en-NG")}</b> to{" "}
+                    <b className="font-semibold text-fg">{to.toLocaleString("en-NG")}</b> of{" "}
+                    <b className="font-semibold text-fg">{meta.total.toLocaleString("en-NG")}</b> call entries
                   </p>
 
                   {meta.pages > 1 && (
@@ -317,13 +317,13 @@ export default function CallLogsPage() {
                         type="button"
                         disabled={page <= 1}
                         onClick={() => setPage((p) => p - 1)}
-                        className="px-2 py-1 text-[#a3a3a3] transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-40"
+                        className="px-2 py-1 text-fg-muted transition-colors hover:text-fg disabled:pointer-events-none disabled:opacity-40"
                       >
                         Previous
                       </button>
                       {pageList(meta.page, meta.pages).map((p, i) =>
                         p === "…" ? (
-                          <span key={`gap-${i}`} className="px-1 text-[#525252]">
+                          <span key={`gap-${i}`} className="px-1 text-fg-muted/60">
                             …
                           </span>
                         ) : (
@@ -335,8 +335,8 @@ export default function CallLogsPage() {
                             className={cn(
                               "min-w-[24px] rounded-[4px] px-2 py-1 transition-colors",
                               p === meta.page
-                                ? "bg-[#FF9C4B] text-white"
-                                : "bg-[#232427] text-[#d2d2d2] hover:bg-[#2c2c2c] hover:text-white"
+                                ? "bg-[#FF9C4B] text-fg"
+                                : "bg-surface-elevated text-fg/80 hover:bg-surface-elevated hover:text-fg"
                             )}
                           >
                             {p}
@@ -347,7 +347,7 @@ export default function CallLogsPage() {
                         type="button"
                         disabled={page >= meta.pages}
                         onClick={() => setPage((p) => p + 1)}
-                        className="px-2 py-1 text-[#a3a3a3] transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-40"
+                        className="px-2 py-1 text-fg-muted transition-colors hover:text-fg disabled:pointer-events-none disabled:opacity-40"
                       >
                         Next
                       </button>
@@ -378,7 +378,7 @@ function TypePill({ direction, missed }: { direction: CallLog["direction"]; miss
     ? "border-red-500/30 bg-red-500/10 text-red-400"
     : direction === "inbound"
       ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-      : "border-[#FF9C4B]/30 bg-[#FF9C4B]/10 text-[#FF9C4B]";
+      : "border-[#FF9C4B]/30 bg-[#FF9C4B]/10 text-accent";
   const Icon = direction === "inbound" ? ArrowDownLeft : ArrowUpRight;
 
   return (

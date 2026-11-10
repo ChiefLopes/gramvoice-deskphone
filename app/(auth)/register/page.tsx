@@ -124,8 +124,8 @@ export default function RegisterPage() {
             <AuthSubmit busy={busy}>{busy ? "Creating account…" : "Create Account"}</AuthSubmit>
 
             <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
-              <span className="text-white/70">Already have an account? </span>
-              <Link href="/login" className="text-white hover:underline">
+              <span className="text-fg/70">Already have an account? </span>
+              <Link href="/login" className="text-fg hover:underline">
                 Login
               </Link>
             </p>
