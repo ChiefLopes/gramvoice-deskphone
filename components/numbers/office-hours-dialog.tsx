@@ -208,24 +208,27 @@ export default function OfficeHoursDialog({
             )}
 
             {/* Enable Toggle */}
-            <div className="flex items-center justify-between">
-              <div>
-                <label className="text-sm font-medium text-fg">
+            <div className="flex items-center justify-between gap-6 rounded-lg border border-line bg-surface p-4">
+              <div className="flex-1">
+                <label className="block text-sm font-medium text-fg">
                   Enable Office Hours
                 </label>
-                <p className="text-xs text-fg-muted">
+                <p className="mt-0.5 text-xs text-fg-muted">
                   Route calls based on your business hours
                 </p>
               </div>
               <button
+                type="button"
+                role="switch"
+                aria-checked={config.enabled}
                 onClick={() => setConfig((prev) => ({ ...prev, enabled: !prev.enabled }))}
-                className={`relative h-6 w-11 rounded-full transition-colors ${
-                  config.enabled ? "bg-[#FF9C4B]" : "bg-line"
+                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#FF9C4B] focus:ring-offset-2 focus:ring-offset-surface-raised ${
+                  config.enabled ? "bg-[#FF9C4B]" : "bg-gray-600"
                 }`}
               >
                 <span
-                  className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-transform ${
-                    config.enabled ? "translate-x-5" : "translate-x-0.5"
+                  className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-lg transition-transform duration-200 ease-in-out ${
+                    config.enabled ? "translate-x-6" : "translate-x-1"
                   }`}
                 />
               </button>

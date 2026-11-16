@@ -93,6 +93,9 @@ export interface OfficeHours {
   phone_id: string;
   timezone: string;
   enabled: boolean;
+  away_mode?: boolean;
+  away_since?: string | null;
+  away_audio?: string | null;
   monday_start?: string | null;
   monday_end?: string | null;
   tuesday_start?: string | null;
