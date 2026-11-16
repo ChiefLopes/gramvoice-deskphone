@@ -88,6 +88,38 @@ export interface Phone {
   created_at?: string;
 }
 
+export interface OfficeHours {
+  id: string;
+  phone_id: string;
+  timezone: string;
+  enabled: boolean;
+  monday_start?: string | null;
+  monday_end?: string | null;
+  tuesday_start?: string | null;
+  tuesday_end?: string | null;
+  wednesday_start?: string | null;
+  wednesday_end?: string | null;
+  thursday_start?: string | null;
+  thursday_end?: string | null;
+  friday_start?: string | null;
+  friday_end?: string | null;
+  saturday_start?: string | null;
+  saturday_end?: string | null;
+  sunday_start?: string | null;
+  sunday_end?: string | null;
+  out_of_office_audio?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Holiday {
+  id: string;
+  phone_id: string;
+  holiday_date: string; // YYYY-MM-DD
+  description?: string | null;
+  created_at: string;
+}
+
 export interface Subscription {
   id: string;
   plan_name: string;
