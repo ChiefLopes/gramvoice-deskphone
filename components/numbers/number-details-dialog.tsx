@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Loader2, RefreshCw, X, Clock } from "lucide-react";
+import { Loader2, RefreshCw, X } from "lucide-react";
 import { StatusBadge } from "@/components/ui/badge";
 import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
 import PlanSection from "@/components/numbers/plan-section";
-import OfficeHoursDialog from "@/components/numbers/office-hours-dialog";
 import { formatNGN } from "@/lib/utils";
 import type { OwnedNumber } from "@/lib/types";
 
@@ -41,7 +40,6 @@ export default function NumberDetailsDialog({
   closeOnEscape?: boolean;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [showOfficeHours, setShowOfficeHours] = useState(false);
   const sub = n.subscription;
   const days = sub?.days_remaining ?? 0;
   const expiringSoon = days <= 7;
@@ -49,7 +47,7 @@ export default function NumberDetailsDialog({
   useEffect(() => {
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && closeOnEscape && !showOfficeHours) onClose();
+      if (e.key === "Escape" && closeOnEscape) onClose();
     };
     document.addEventListener("keydown", onKey);
     // Lock the page behind the dialog so it can't scroll under it.
@@ -59,17 +57,16 @@ export default function NumberDetailsDialog({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
-  }, [onClose, closeOnEscape, showOfficeHours]);
+  }, [onClose, closeOnEscape]);
 
   // Portalled to <body>: an animated (transformed) page wrapper would otherwise
   // become the containing block for `fixed` and shrink the overlay to itself.
   // z-40 (not 50) so the top-up dialog it can launch always stacks above it.
   return createPortal(
-    <>
-      <div
-        className="animate-fade-in fixed inset-0 z-40 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
-        onClick={onClose}
-      >
+    <div
+      className="animate-fade-in fixed inset-0 z-40 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+      onClick={onClose}
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -128,17 +125,6 @@ export default function NumberDetailsDialog({
           )}
         </div>
 
-        {/* Office Hours Button */}
-        <div className="border-t border-line px-5 py-4 sm:px-8">
-          <button
-            onClick={() => setShowOfficeHours(true)}
-            className="flex w-full items-center justify-center gap-2 rounded-[12px] border border-line bg-surface px-5 py-3 text-[13px] text-fg transition-colors hover:bg-surface-raised"
-          >
-            <Clock className="h-4 w-4" />
-            Configure Office Hours
-          </button>
-        </div>
-
         <PlanSection number={n} onInsufficientFunds={onInsufficientFunds} />
 
         {/* Footer */}
@@ -175,16 +161,7 @@ export default function NumberDetailsDialog({
           </div>
         )}
       </div>
-    </div>
-
-      {/* Office Hours Dialog */}
-      {showOfficeHours && (
-        <OfficeHoursDialog
-          phoneId={n.phone.id}
-          onClose={() => setShowOfficeHours(false)}
-        />
-      )}
-    </>,
+    </div>,
     document.body
   );
 }
