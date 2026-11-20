@@ -6,7 +6,7 @@ export default function OrderSidebar({
   deposit?: string;
 } = {}) {
   return (
-    <div className="flex flex-col gap-6 pt-3">
+    <div className="flex flex-col gap-6 sticky top-[140px]">
       <div className="border border-line rounded-xl p-5 bg-surface-raised">
         <div className="flex items-baseline gap-2 mb-3">
           <h3 className="text-fg font-semibold text-[15px]">

@@ -45,6 +45,21 @@ export default function OfficeHoursDialog({
   const closeRef = useRef<HTMLButtonElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  console.log("OfficeHoursDialog phoneId:", phoneId);
+
+  if (!phoneId || phoneId === "undefined") {
+    return (
+      <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4">
+        <div className="rounded-lg bg-surface-raised p-6 text-center">
+          <p className="text-red-500">Error: Invalid phone ID</p>
+          <button onClick={onClose} className="mt-4 rounded bg-accent px-4 py-2 text-white">
+            Close
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   const [config, setConfig] = useState<Partial<OfficeHours>>({
     timezone: "Africa/Lagos",
     enabled: false,
@@ -83,12 +98,18 @@ export default function OfficeHoursDialog({
   // Upload audio
   const uploadMutation = useMutation({
     mutationFn: (file: File) => {
+      console.log("Uploading file for phoneId:", phoneId);
       const formData = new FormData();
       formData.append("file", file);
-      return api.post(`/api/phones/${phoneId}/out-of-office/upload`, formData);
+      const url = `/api/phones/${phoneId}/out-of-office/upload`;
+      console.log("Upload URL:", url);
+      return api.upload(url, formData);
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["office-hours", phoneId] });
+    },
+    onError: (error: any) => {
+      console.error("Upload failed:", error);
     },
   });
 
@@ -333,7 +354,9 @@ export default function OfficeHoursDialog({
               </div>
               {uploadMutation.isError && (
                 <p className="mt-2 text-xs text-red-500">
-                  Upload failed. Please try again with a valid audio file.
+                  {uploadMutation.error instanceof Error
+                    ? uploadMutation.error.message
+                    : "Upload failed. Please try again with a valid audio file."}
                 </p>
               )}
             </div>
