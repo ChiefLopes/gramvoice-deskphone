@@ -43,7 +43,7 @@ export default function OfferingsTabs() {
   };
 
   return (
-    <div className="sticky top-16 z-40 border-b border-line bg-surface lg:top-[78px]">
+    <div className="sticky top-[64px] z-40 border-b border-line bg-surface lg:top-[94px]">
       <div role="tablist" aria-label="Office phone types" className="flex w-full items-end">
         {TABS.map((tab) => {
           const selected = active === tab.id;
