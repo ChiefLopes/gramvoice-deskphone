@@ -458,3 +458,70 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .gv-float { animation: none; }
 }
+
+/* ==========================================================================
+   Cleva AI — Neo-Brutalist design tokens (prompt-to-payment agent card flow)
+   --------------------------------------------------------------------------
+   Canvas   : #F4F1EA  (cleva-canvas)
+   Cleva Black : #010101 (cleva-black)
+   Cleva Ochre : #D58737 (cleva-ochre)
+   Cleva Navy  : #1B3B6F (cleva-navy)
+   Success     : #10B981 (cleva-green)
+   Brutal border : 3px solid #010101  (border-brutal)
+   Brutal shadow : hard offset #010101  (shadow-brutal-*)
+   All cards / inputs are sharp-cornered (rounded-none).
+   ========================================================================== */
+
+:root {
+  --cleva-canvas: #F4F1EA;
+  --cleva-black: #010101;
+  --cleva-ochre: #D58737;
+  --cleva-navy: #1B3B6F;
+  --cleva-green: #10B981;
+}
+
+.bg-cleva-canvas { background-color: #F4F1EA; }
+.text-cleva-black { color: #010101; }
+.border-cleva-black { border-color: #010101; }
+.bg-cleva-ochre { background-color: #D58737; }
+.text-cleva-ochre { color: #D58737; }
+.border-cleva-ochre { border-color: #D58737; }
+.bg-cleva-navy { background-color: #1B3B6F; }
+.text-cleva-navy { color: #1B3B6F; }
+.border-cleva-navy { border-color: #1B3B6F; }
+.bg-cleva-green { background-color: #10B981; }
+.text-cleva-green { color: #10B981; }
+
+.border-brutal { border-width: 3px; border-style: solid; border-color: #010101; }
+.border-b-brutal { border-bottom-width: 3px; border-bottom-style: solid; border-bottom-color: #010101; }
+.border-t-brutal { border-top-width: 3px; border-top-style: solid; border-top-color: #010101; }
+
+.rounded-none { border-radius: 0px; }
+
+.shadow-brutal-sm { box-shadow: 2px 2px 0 0 #010101; }
+.shadow-brutal { box-shadow: 4px 4px 0 0 #010101; }
+.shadow-brutal-lg { box-shadow: 8px 8px 0 0 #010101; }
+
+.font-cleva-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+
+.uppercase { text-transform: uppercase; }
+.tracking-wider { letter-spacing: 0.05em; }
+
+/* Pressed state: shadow collapses and the element translates down to look clicked. */
+.brutal-pressed {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 0 #010101;
+}
+
+/* PIN input square cell */
+.pin-cell {
+  width: 48px;
+  height: 48px;
+  border: 3px solid #010101;
+  border-radius: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: #010101;
+  background: #fff;
+}

@@ -311,7 +311,7 @@ export default function LandingPage() {
             {steps.map((s) => (
               <div key={s.title} className="rounded-2xl bg-surface-raised p-7 lg:p-[30px]">
                 <div className="flex flex-col gap-4 lg:gap-[18px]">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF9C4B] to-[#FF9C4B]/80 text-neutral-950 shadow-glow-sm">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#FF9C4B] to-[#FF9C4B]/80 shadow-glow-sm" style={{ color: "#000" }}>
                     <s.icon className="h-6 w-6" />
                   </div>
                   <div className="flex flex-col gap-3 lg:gap-4">

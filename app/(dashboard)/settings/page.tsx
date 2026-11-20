@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Hash, Info, Plus, RefreshCw, User } from "lucide-react";
+import { Hash, Info, Plus, RefreshCw, User, Clock } from "lucide-react";
 import { api } from "@/lib/api";
 import PageHeader from "@/components/dashboard/page-header";
 import { StatusBadge } from "@/components/ui/badge";
@@ -11,6 +11,8 @@ import { Skeleton, ErrorState } from "@/components/ui/states";
 import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
 import { EditProfileDialog } from "@/components/settings/edit-profile-dialog";
 import { QueueMessageCard } from "@/components/settings/queue-message-card";
+import OfficeHoursDialog from "@/components/numbers/office-hours-dialog";
+import AwayModeToggle from "@/components/numbers/away-mode-toggle";
 import { useAuth } from "@/lib/auth-context";
 import { cn } from "@/lib/utils";
 import type { OwnedNumber } from "@/lib/types";
@@ -21,6 +23,7 @@ export default function SettingsPage() {
   const { user } = useAuth();
   const [selected, setSelected] = useState(0);
   const [editing, setEditing] = useState(false);
+  const [officeHoursOpen, setOfficeHoursOpen] = useState(false);
 
   const numbers = useQuery({
     queryKey: ["numbers"],
@@ -127,12 +130,24 @@ export default function SettingsPage() {
             <>
               <SipCard line={line} index={lines.indexOf(line)} />
               <QueueMessageCard phoneId={line.phone.id} />
+              <OfficeHoursCard 
+                phoneId={line.phone.id} 
+                extension={line.phone.sip_extension}
+                didNumber={line.did_number}
+                onConfigure={() => setOfficeHoursOpen(true)}
+              />
             </>
           )}
         </div>
       )}
     </div>
     {editing && <EditProfileDialog onClose={() => setEditing(false)} />}
+    {officeHoursOpen && line && (
+      <OfficeHoursDialog 
+        phoneId={line.phone.id} 
+        onClose={() => setOfficeHoursOpen(false)} 
+      />
+    )}
     </>
   );
 }
@@ -188,5 +203,67 @@ function Detail({ label, value }: { label: string; value?: string | null }) {
       <dt className="text-[12px] text-fg-muted/70">{label}</dt>
       <dd className="mt-1 break-words text-[14px] font-medium text-fg">{value || "—"}</dd>
     </div>
+  );
+}
+
+function OfficeHoursCard({ 
+  phoneId, 
+  extension, 
+  didNumber,
+  onConfigure 
+}: { 
+  phoneId: string; 
+  extension: string;
+  didNumber: string;
+  onConfigure: () => void;
+}) {
+  return (
+    <section className={`${section} flex flex-col gap-6 border-[0.3px] border-line p-5 sm:p-8`}>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-elevated text-fg/80">
+            <Clock className="h-5 w-5" />
+          </span>
+          <div>
+            <h2 className="text-[16px] font-semibold text-fg">Office Hours & Availability</h2>
+            <p className="text-[12px] text-fg-muted">Control when your line accepts calls and manage away status</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onConfigure}
+          className="rounded-[10px] border border-line px-4 py-2 text-[12px] text-fg transition-colors hover:bg-fg/5"
+        >
+          Configure Schedule
+        </button>
+      </div>
+
+      <div className="flex flex-col gap-4 border-t border-line pt-6">
+        {/* Away Mode Toggle */}
+        <div className="flex items-center justify-between rounded-lg border border-line bg-surface p-4">
+          <div className="flex-1">
+            <h3 className="text-[14px] font-medium text-fg">Quick Away Mode</h3>
+            <p className="mt-0.5 text-[12px] text-fg-muted">
+              Temporarily send all calls to voicemail (lunch breaks, meetings, etc.)
+            </p>
+          </div>
+          <div className="ml-4">
+            <AwayModeToggle phoneId={phoneId} extension={extension} />
+          </div>
+        </div>
+
+        {/* Info Box */}
+        <div className="flex gap-3 rounded-[12px] border border-[#FF9C4B]/20 bg-[#FF9C4B]/5 p-4">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+          <div className="text-[12px] leading-5 text-fg-muted">
+            <p className="mb-1 font-semibold text-fg">How it works</p>
+            <div className="space-y-1">
+              <p><strong>Office Hours:</strong> Set your regular business hours (Mon-Fri 9-5) and holidays. Calls outside these times play your out-of-office message.</p>
+              <p><strong>Away Mode:</strong> Override your schedule temporarily when you step out. One-click toggle for brief absences.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
