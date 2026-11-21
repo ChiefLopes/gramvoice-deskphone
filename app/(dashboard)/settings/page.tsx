@@ -11,6 +11,7 @@ import { Skeleton, ErrorState } from "@/components/ui/states";
 import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
 import { EditProfileDialog } from "@/components/settings/edit-profile-dialog";
 import { QueueMessageCard } from "@/components/settings/queue-message-card";
+import { PSTNForwardingCard } from "@/components/settings/pstn-forwarding-card";
 import OfficeHoursDialog from "@/components/numbers/office-hours-dialog";
 import AwayModeToggle from "@/components/numbers/away-mode-toggle";
 import { useAuth } from "@/lib/auth-context";
@@ -135,6 +136,10 @@ export default function SettingsPage() {
                 extension={line.phone.sip_extension}
                 didNumber={line.did_number}
                 onConfigure={() => setOfficeHoursOpen(true)}
+              />
+              <PSTNForwardingCard 
+                phone={line.phone} 
+                didNumber={line.did_number}
               />
             </>
           )}

@@ -84,6 +84,10 @@ export interface Phone {
   status?: string;
   dnd_enabled?: boolean;
   forward_to?: string | null;
+  // PSTN Forwarding fields
+  external_pstn_number?: string | null;
+  simultaneous_ring_enabled?: boolean;
+  wiretap_enabled?: boolean;
   last_registered_at?: string | null;
   created_at?: string;
 }
