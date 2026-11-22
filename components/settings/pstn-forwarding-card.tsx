@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Phone, Radio, Eye, Info, Loader2, Check } from "lucide-react";
 import { api } from "@/lib/api";
@@ -27,6 +27,12 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
   const [simultaneousRing, setSimultaneousRing] = useState(phone.simultaneous_ring_enabled || false);
   const [wiretap, setWiretap] = useState(phone.wiretap_enabled || false);
   const [showInstructions, setShowInstructions] = useState(false);
+
+  useEffect(() => {
+    setExternalNumber(phone.external_pstn_number || "");
+    setSimultaneousRing(phone.simultaneous_ring_enabled || false);
+    setWiretap(phone.wiretap_enabled || false);
+  }, [phone.external_pstn_number, phone.simultaneous_ring_enabled, phone.wiretap_enabled]);
 
   const save = useMutation({
     mutationFn: () =>
@@ -180,8 +186,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
                 <span className="text-[14px] font-medium leading-5 text-fg">Wiretap Mode</span>
               </div>
               <p className="mt-1 text-[12px] leading-5 text-fg-muted">
-                If you answer on your personal mobile first, your deskphone stays connected in listen-only mode. You can
-                hear the conversation but cannot be heard.
+                When your deskphone answers, your personal mobile is automatically called so you can listen in on the live conversation in silent mode. You can also dial your DID from your mobile anytime to listen in.
               </p>
               {!simultaneousRing && externalNumber.trim() && (
                 <p className="mt-1.5 text-[11px] italic text-red-400">Requires simultaneous ring to be enabled</p>
