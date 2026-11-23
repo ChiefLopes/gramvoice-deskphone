@@ -62,8 +62,8 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
             <Phone className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-[16px] font-semibold text-fg">PSTN Forwarding</h2>
-            <p className="text-[12px] text-fg-muted">Forward calls from your personal mobile to this deskphone</p>
+            <h2 className="text-[16px] font-semibold text-fg">Call Forwarding</h2>
+            <p className="text-[12px] text-fg-muted">Forward calls or ring your personal mobile alongside this deskphone</p>
           </div>
         </div>
         <button
@@ -186,7 +186,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
                 <span className="text-[14px] font-medium leading-5 text-fg">Wiretap Mode</span>
               </div>
               <p className="mt-1 text-[12px] leading-5 text-fg-muted">
-                When your deskphone answers, your personal mobile is automatically called so you can listen in on the live conversation in silent mode. You can also dial your DID from your mobile anytime to listen in.
+                When your deskphone is answered, your mobile keeps ringing so you can pick up and listen in on the live call in silent mode (listen-only). You can also dial your DID from your mobile anytime to listen in.
               </p>
               {!simultaneousRing && externalNumber.trim() && (
                 <p className="mt-1.5 text-[11px] italic text-red-400">Requires simultaneous ring to be enabled</p>
@@ -199,7 +199,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
         {save.isSuccess && !hasChanges && (
           <div className="mb-4 flex items-center gap-2 rounded-[10px] border border-green-500/20 bg-green-500/5 px-4 py-3 text-[12px] text-green-400">
             <Check className="h-4 w-4 shrink-0" />
-            PSTN forwarding settings saved successfully
+            Call forwarding settings saved successfully
           </div>
         )}
 
@@ -221,7 +221,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
               Saving...
             </>
           ) : (
-            <>Save PSTN Settings</>
+            <>Save Forwarding Settings</>
           )}
         </button>
 
