@@ -166,7 +166,7 @@ function ConfigureContent() {
                 </span>
                 <span className="text-fg/70" style={{ fontSize: "16px", lineHeight: "24px" }}>
                   Choose {maxNumbers} number{maxNumbers > 1 ? "s" : ""} for this line.{" "}
-                  {device.id === "standard" ? "GramVoice Connect supports up to two numbers." : "GramVoice Go supports one number."}
+                  {device.id === "standard" ? "GramVoice Connect supports up to two numbers." : "Gramvoice Go supports one number."}
                 </span>
               </div>
 
