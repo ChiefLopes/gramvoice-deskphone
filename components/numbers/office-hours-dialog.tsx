@@ -103,10 +103,19 @@ export default function OfficeHoursDialog({
       formData.append("file", file);
       const url = `/api/phones/${phoneId}/out-of-office/upload`;
       console.log("Upload URL:", url);
-      return api.upload(url, formData);
+      return api.upload<{ audio_filename: string; original_filename?: string }>(url, formData);
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       qc.invalidateQueries({ queryKey: ["office-hours", phoneId] });
+      if (data?.audio_filename) {
+        setConfig((prev) => ({
+          ...prev,
+          out_of_office_audio: data.audio_filename,
+        }));
+      }
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
     },
     onError: (error: any) => {
       console.error("Upload failed:", error);
