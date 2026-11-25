@@ -45,6 +45,9 @@ export default function CheckoutPage() {
       return;
     }
     setOrder(saved);
+    if (saved.organizationId) {
+      setCustomer((c) => ({ ...c, companyName: c.companyName || saved.organizationId || "" }));
+    }
   }, [router]);
 
   // Start from the address typed on the landing page, if any.
@@ -192,6 +195,8 @@ export default function CheckoutPage() {
           {/* Right column */}
           <OrderSummaryCard
             summary={summary}
+            selectedNumbers={order.numbers}
+            organizationName={order.organizationId || customer.companyName}
             ctaLabel={placing ? "Placing order…" : "Place order"}
             onCtaClick={handleSubmit}
             ctaDisabled={placing}

@@ -1,13 +1,14 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRates } from "@/lib/use-rates";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
-import { Minus, Pencil, Plus, Wifi, ChevronDown, Check } from "lucide-react";
+import { Minus, Pencil, Plus, Wifi, Building2 } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import OrderSummaryCard from "@/components/devices/order-summary";
+import NumberSelection, { type AvailableNumber } from "@/components/devices/number-selection";
 import {
   DEVICES,
   INTERNET_ADDON,
@@ -54,37 +55,91 @@ function ConfigureContent() {
 
   const maxNumbers = device ? (device.id === "standard" ? 2 : 1) : 1;
   const [numbers, setNumbers] = useState<string[]>(order?.numbers ?? []);
-  const [availableNumbers, setAvailableNumbers] = useState<Array<{ id: string; number: string }>>([]);
-  const [org, setOrgState] = useState(order?.organizationId ?? "");
+  const [availableNumbers, setAvailableNumbers] = useState<AvailableNumber[]>([]);
+  const [loadingNumbers, setLoadingNumbers] = useState(true);
   const [numbersError, setNumbersError] = useState<string | null>(null);
 
-  useEffect(() => {
+  const [org, setOrgState] = useState(order?.organizationId ?? "");
+  const [validationError, setValidationError] = useState<string | null>(null);
+  const [showLine1Highlight, setShowLine1Highlight] = useState(false);
+  const [showOrgHighlight, setShowOrgHighlight] = useState(false);
+
+  const orgInputRef = useRef<HTMLInputElement>(null);
+  const numberSectionRef = useRef<HTMLDivElement>(null);
+
+  const fetchNumbers = () => {
     let cancelled = false;
+    setLoadingNumbers(true);
+    setNumbersError(null);
+
     api
-      .get<{ dids: Array<{ id: string; number: string }> }>("/api/store/dids")
+      .get<{ dids: AvailableNumber[] }>("/api/store/dids?limit=100")
       .then(({ dids }) => {
-        if (!cancelled) setAvailableNumbers(dids);
+        if (!cancelled) {
+          setAvailableNumbers(dids || []);
+          setLoadingNumbers(false);
+        }
       })
       .catch((err) => {
-        if (!cancelled) setNumbersError(err instanceof Error ? err.message : "Could not load numbers");
+        if (!cancelled) {
+          setNumbersError(err instanceof Error ? err.message : "Could not load numbers");
+          setLoadingNumbers(false);
+        }
       });
+
     return () => {
       cancelled = true;
     };
+  };
+
+  useEffect(() => {
+    return fetchNumbers();
   }, []);
 
   if (!order || !device || !summary) return null;
 
-  const setQuantity = (quantity: number) => setOrder({ ...order, quantity: Math.max(1, quantity) });
+  const setQuantity = (quantity: number) =>
+    setOrder({ ...order, quantity: Math.max(1, quantity) });
 
-  const setSelectedNumbers = (ids: string[]) => {
-    setNumbers(ids);
-    setOrder({ ...order, numbers: ids });
+  const setSelectedNumbers = (selectedList: string[]) => {
+    setNumbers(selectedList);
+    setOrder({ ...order, numbers: selectedList });
+    if (selectedList.length > 0) {
+      setShowLine1Highlight(false);
+      setValidationError(null);
+    }
   };
 
   const setOrganization = (value: string) => {
     setOrgState(value);
     setOrder({ ...order, organizationId: value || undefined });
+    if (value.trim()) {
+      setShowOrgHighlight(false);
+      setValidationError(null);
+    }
+  };
+
+  const handleProceedToCheckout = () => {
+    setValidationError(null);
+    setShowLine1Highlight(false);
+    setShowOrgHighlight(false);
+
+    if (!org.trim()) {
+      setValidationError("Please enter your organization or business name.");
+      setShowOrgHighlight(true);
+      orgInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      orgInputRef.current?.focus();
+      return;
+    }
+
+    if (numbers.length === 0) {
+      setValidationError("Please select at least 1 phone number for Line 1.");
+      setShowLine1Highlight(true);
+      numberSectionRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    router.push("/devices/checkout");
   };
 
   return (
@@ -95,7 +150,13 @@ function ConfigureContent() {
         <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-3">
           <h1
             className="max-w-[650px] text-fg"
-            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(28px, 4.5vw, 52px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
+            style={{
+              fontFamily: "Arial",
+              fontWeight: 400,
+              fontSize: "clamp(28px, 4.5vw, 52px)",
+              lineHeight: "1.15",
+              letterSpacing: "-0.03em",
+            }}
           >
             Configure your {device.name}.
           </h1>
@@ -103,8 +164,8 @@ function ConfigureContent() {
             className="max-w-[650px] text-fg/70"
             style={{ fontFamily: "Arial", fontSize: "18px", lineHeight: "24px", letterSpacing: "-0.16px" }}
           >
-            Optional managed internet, and set the number of phones your business needs. Your
-            total updates instantly.
+            Select your direct phone numbers, optional managed internet, and phone quantity.
+            Your total updates instantly.
           </p>
         </div>
       </section>
@@ -158,73 +219,50 @@ function ConfigureContent() {
               </div>
             </div>
 
-            {/* Phone numbers */}
-            <div className="flex flex-col gap-6 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
-              <div className="flex flex-col gap-[6px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.3" }}>
-                  Phone numbers
-                </span>
-                <span className="text-fg/70" style={{ fontSize: "16px", lineHeight: "24px" }}>
-                  Choose {maxNumbers} number{maxNumbers > 1 ? "s" : ""} for this line.{" "}
-                  {device.id === "standard" ? "GramVoice Connect supports up to two numbers." : "Gramvoice Go supports one number."}
-                </span>
+            {/* Organization */}
+            <div
+              className={`flex flex-col gap-4 rounded-[20px] border-[0.3px] ${
+                showOrgHighlight
+                  ? "border-accent ring-2 ring-accent/30 bg-accent/5"
+                  : "border-[rgba(79,79,79,0.8)] bg-surface-raised"
+              } p-6 sm:p-9 transition-all`}
+            >
+              <div className="flex items-center gap-2">
+                <Building2 className="h-5 w-5 text-accent" />
+                <h2 className="text-fg font-bold" style={{ fontSize: "22px", letterSpacing: "-0.5px" }}>
+                  Organization Details
+                </h2>
               </div>
-
-              {/* Organization */}
-              <div className="mt-4 flex flex-col gap-2">
-                <label className="text-fg" style={{ fontFamily: "Arial", fontSize: "16px" }}>
-                  Organization *
+              <div className="flex flex-col gap-2">
+                <label className="text-sm font-semibold text-fg">
+                  Organization / Business Name <span className="text-accent">*</span>
                 </label>
                 <input
+                  ref={orgInputRef}
                   value={org}
                   onChange={(e) => setOrganization(e.target.value)}
-                  placeholder="Your organization / business name"
+                  placeholder="e.g. Acme Logistics Ltd"
                   className={inputClass}
                 />
-                <p className="text-fg/60" style={{ fontFamily: "Arial", fontSize: "13px", lineHeight: "1.5" }}>
-                  One IP phone per organization. An account can belong to multiple organizations.
+                <p className="text-fg/60 text-xs sm:text-sm">
+                  One IP phone is provisioned per organization. You can create or manage multiple organizations under one account.
                 </p>
               </div>
+            </div>
 
-              {/* Number dropdown */}
-              {numbersError ? (
-                <p className="text-accent/80" style={{ fontFamily: "Arial", fontSize: "14px" }}>
-                  Couldn't load numbers: {numbersError}. Enter a number manually on checkout instead.
-                </p>
-              ) : availableNumbers.length === 0 ? (
-                <p className="text-fg/60" style={{ fontFamily: "Arial", fontSize: "14px" }}>
-                  No numbers available right now.
-                </p>
-              ) : (
-                <div className="mt-4">
-                  <NumberSelect
-                    value={numbers}
-                    onChange={setSelectedNumbers}
-                    options={availableNumbers}
-                    max={maxNumbers}
-                    placeholder={
-                      maxNumbers === 1
-                        ? "Choose a number"
-                        : `Choose up to ${maxNumbers} numbers`
-                    }
-                  />
-                </div>
-              )}
-              {numbers.length > 0 && (
-                <p className="mt-2 text-fg/70" style={{ fontFamily: "Arial", fontSize: "14px" }}>
-                  Selected:{numbers.map((n) => " " + n).join(",")}
-                </p>
-              )}
-              {numbers.length > 0 && numbers.length < maxNumbers && (
-                <p className="mt-1 text-accent/70 text-[13px]" style={{ fontFamily: "Arial" }}>
-                  You can select {maxNumbers - numbers.length} more number{numbers.length === maxNumbers - 1 ? "" : "s"}.
-                </p>
-              )}
-              {numbers.length === maxNumbers && maxNumbers > 1 && (
-                <p className="mt-1 text-accent/70 text-[13px]" style={{ fontFamily: "Arial" }}>
-                  Maximum number of lines reached for this device.
-                </p>
-              )}
+            {/* Phone numbers selection */}
+            <div ref={numberSectionRef}>
+              <NumberSelection
+                selectedNumbers={numbers}
+                onChange={setSelectedNumbers}
+                availableNumbers={availableNumbers}
+                maxNumbers={maxNumbers}
+                deviceName={device.name}
+                loading={loadingNumbers}
+                error={numbersError}
+                onRetry={fetchNumbers}
+                hasErrorHighlight={showLine1Highlight}
+              />
             </div>
 
             {/* Internet addon */}
@@ -247,14 +285,16 @@ function ConfigureContent() {
               </div>
               <Toggle checked={order.internet} onChange={(internet) => setOrder({ ...order, internet })} />
             </div>
-
           </div>
 
           {/* Right column — order summary */}
           <OrderSummaryCard
             summary={summary}
+            selectedNumbers={numbers}
+            organizationName={org}
+            errorMessage={validationError}
             ctaLabel="Continue to Checkout"
-            onCtaClick={() => router.push("/devices/checkout")}
+            onCtaClick={handleProceedToCheckout}
           />
         </div>
       </section>
@@ -314,99 +354,6 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean
 
 const inputClass =
   "h-[61px] w-full rounded-[10px] border-[0.5px] border-line bg-surface-raised px-4 text-fg placeholder-fg-muted outline-none transition-colors focus:border-[#FF9C4B]/50";
-
-function NumberSelect({
-  value,
-  onChange,
-  options,
-  max,
-  placeholder,
-  disabled = false,
-}: {
-  value: string[];
-  onChange: (ids: string[]) => void;
-  options: Array<{ id: string; number: string }>;
-  max: number;
-  placeholder: string;
-  disabled?: boolean;
-}) {
-  const [open, setOpen] = useState(false);
-  const selectedIds = new Set(value);
-
-  const toggle = (id: string) => {
-    if (disabled) return;
-    if (selectedIds.has(id)) {
-      onChange(value.filter((n) => n !== id));
-    } else if (max === 1) {
-      onChange([id]);
-    } else if (value.length < max) {
-      onChange([...value, id]);
-    }
-  };
-
-  return (
-    <div className="relative w-full" style={{ fontFamily: "Arial" }}>
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        className="relative w-full h-[61px] items-center gap-3 rounded-[10px] border-[0.5px] border-line bg-surface-raised px-4 text-fg outline-none transition-colors focus-visible:border-[#FF9C4B]/50 focus-visible:ring-1 focus-visible:ring-[#FF9C4B]/50 disabled:bg-surface-raised/50 disabled:text-fg/30 disabled:cursor-not-allowed"
-        disabled={disabled}
-        style={{
-          fontSize: "16px",
-          letterSpacing: "-0.16px",
-          textAlign: "left",
-        }}
-      >
-        <span className="max-w-[calc(100%-40px)] truncate">
-          {value.length === 0 ? placeholder : value.join(", ")}
-        </span>
-        <ChevronDown className={`h-4 w-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-
-      <div
-        className={`absolute z-50 w-full overflow-hidden rounded-[10px] border border-line bg-surface-raised shadow-lg text-fg transition-all duration-300 ease-out ${
-          open
-            ? "mt-1 opacity-100 max-h-[500px] pointer-events-auto"
-            : "mt-0 opacity-0 max-h-0 -translate-y-1 pointer-events-none"
-        }`}
-        role="listbox"
-        aria-label="Available phone numbers"
-      >
-          {options.length === 0 ? (
-            <div className="px-4 py-3 text-fg/60 text-sm">No numbers available.</div>
-          ) : (
-            options.map((opt) => {
-              const selected = selectedIds.has(opt.id);
-              const atMax = value.length >= max && !selected;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  role="option"
-                  aria-selected={selected}
-                  onClick={() => toggle(opt.id)}
-                  disabled={disabled || atMax}
-                  className={`w-full flex items-center justify-between px-4 py-3 text-sm transition-colors ${
-                    selected
-                      ? "bg-[#FF9C4B]/10 text-accent"
-                      : atMax || disabled
-                        ? "text-fg/30 cursor-not-allowed"
-                        : "text-fg hover:bg-[#FFE2C6] hover:text-[#161719]"
-                  }`}
-                  style={{ fontFamily: "Arial", fontSize: "15px", letterSpacing: "-0.16px" }}
-                >
-                  <span>{opt.number}</span>
-                  {selected && <Check className="h-4 w-4 text-accent" />}
-                </button>
-              );
-            })
-          )}
-        </div>
-    </div>
-  );
-}
 
 export default function ConfigurePage() {
   return (
