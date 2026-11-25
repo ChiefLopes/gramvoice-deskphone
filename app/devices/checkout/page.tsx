@@ -176,7 +176,7 @@ export default function CheckoutPage() {
                 >
                   Service Agreement (Terms and Conditions)
                 </button>{" "}
-                and authorize the one-time charge of {formatNaira(summary.oneTimeTotal)}.
+                and authorize the charge of {formatNaira(summary.oneTimeTotal)} for device and setup.
               </p>
             </div>
 

@@ -7,7 +7,6 @@ import ServiceLocation from "@/components/devices/service-location";
 import OfferingsTabs from "@/components/devices/offerings-tabs";
 import OrderSidebar from "@/components/devices/order-sidebar";
 import ScrollToOfferings from "@/components/devices/scroll-to-offerings";
-import MonthlyFee from "@/components/monthly-fee";
 
 export const metadata = {
   title: "Office Phones — GramVoice Deskphone",
@@ -28,7 +27,8 @@ const phones = [
       { label: "Audio", value: "Wideband HD" },
       { label: "Footprint", value: "260 × 210 mm" },
     ],
-    oneTime: "₦300,000",
+    monthlyService: "₦15,000",
+    deviceCost: "₦75,000",
   },
   {
     id: "mobile",
@@ -44,7 +44,8 @@ const phones = [
       { label: "Audio", value: "HD narrowband" },
       { label: "Footprint", value: "160 × 140 mm" },
     ],
-    oneTime: "₦100,000",
+    monthlyService: "₦15,000",
+    deviceCost: "₦75,000",
   },
 ];
 
@@ -158,18 +159,36 @@ export default function DevicesPage() {
                     </div>
 
                     <div className="mt-auto flex flex-col gap-4 border-t border-line pt-5">
-                      <div className="flex items-end justify-between gap-4">
-                        <div className="flex flex-col gap-0.5">
-                          <span className="text-fg/60" style={{ fontSize: "13px", letterSpacing: "-0.16px" }}>
-                            One-time
-                          </span>
-                          <span className="font-bold text-fg" style={{ fontSize: "24px", letterSpacing: "-0.4px" }}>
-                            {phone.oneTime}
-                          </span>
+                      <div className="flex flex-col gap-3">
+                        {/* Service Cost - Primary */}
+                        <div className="flex items-end justify-between gap-4 pb-3 border-b border-line/50">
+                          <div className="flex flex-col gap-1">
+                            <span className="text-fg/60" style={{ fontSize: "12px", letterSpacing: "-0.16px", textTransform: "uppercase", fontWeight: "600" }}>
+                              Monthly Service
+                            </span>
+                            <span className="font-bold text-[#FF9C4B]" style={{ fontSize: "20px", letterSpacing: "-0.4px" }}>
+                              {phone.monthlyService}
+                            </span>
+                            <span className="text-fg/50" style={{ fontSize: "11px", letterSpacing: "-0.16px" }}>
+                              per line, recurring
+                            </span>
+                          </div>
                         </div>
-                        <span className="text-right text-fg/80" style={{ fontSize: "14px", letterSpacing: "-0.28px" }}>
-                          <span className="text-fg"><MonthlyFee />/mo</span> service
-                        </span>
+                        
+                        {/* Device Cost - Optional */}
+                        <div className="flex items-end justify-between gap-4">
+                          <div className="flex flex-col gap-1">
+                            <span className="text-fg/60" style={{ fontSize: "12px", letterSpacing: "-0.16px", textTransform: "uppercase", fontWeight: "600" }}>
+                              Device (Optional)
+                            </span>
+                            <span className="font-bold text-fg" style={{ fontSize: "20px", letterSpacing: "-0.4px" }}>
+                              {phone.deviceCost}
+                            </span>
+                            <span className="text-fg/50" style={{ fontSize: "11px", letterSpacing: "-0.16px" }}>
+                              one-time purchase • skip to use your own device
+                            </span>
+                          </div>
+                        </div>
                       </div>
 
                       <Link
@@ -187,7 +206,7 @@ export default function DevicesPage() {
           </div>
 
           <aside className="hidden lg:flex flex-col gap-6 lg:w-[2/5]">
-            <OrderSidebar deposit={phones[0].oneTime} />
+            <OrderSidebar deposit={phones[0].deviceCost} />
           </aside>
         </div>
       </div>

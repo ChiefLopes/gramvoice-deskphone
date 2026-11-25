@@ -5,13 +5,12 @@ import Image from "next/image";
 import { useRates } from "@/lib/use-rates";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api } from "@/lib/api";
-import { Minus, Pencil, Plus, Wifi, Building2 } from "lucide-react";
+import { Minus, Pencil, Plus, Building2 } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import OrderSummaryCard from "@/components/devices/order-summary";
 import NumberSelection, { type AvailableNumber } from "@/components/devices/number-selection";
 import {
   DEVICES,
-  INTERNET_ADDON,
   computeOrderSummary,
   defaultOrder,
   formatNaira,
@@ -189,7 +188,7 @@ function ConfigureContent() {
                       {device.name}
                     </span>
                     <span className="text-fg/80" style={{ fontSize: "18px", lineHeight: "1.2" }}>
-                      {formatNaira(device.oneTime)} one-time · {monthlyFeeLabel}/mo Monthly Unlimited plan
+                      Device: {formatNaira(device.deviceCost)} (optional) · Service: {formatNaira(device.monthlyService)}/mo
                     </span>
                   </div>
                 </div>
@@ -264,27 +263,6 @@ function ConfigureContent() {
                 hasErrorHighlight={showLine1Highlight}
               />
             </div>
-
-            {/* Internet addon */}
-            <div className="flex flex-col gap-5 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:flex-row sm:items-center sm:justify-between sm:p-9">
-              <div className="flex items-start gap-[21px]">
-                <div className="flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-[31.5px] bg-surface-raised">
-                  <Wifi className="h-10 w-10 text-fg" />
-                </div>
-                <div className="flex max-w-[533px] flex-col gap-[6px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                  <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.1" }}>
-                    {INTERNET_ADDON.name}
-                  </span>
-                  <span className="text-fg/80" style={{ fontSize: "16px", lineHeight: "24px" }}>
-                    {INTERNET_ADDON.description}
-                  </span>
-                  <span className="text-fg/70" style={{ fontSize: "18px", lineHeight: "1.4" }}>
-                    {formatNaira(INTERNET_ADDON.monthly)}/mo · {formatNaira(INTERNET_ADDON.installFee)} installation
-                  </span>
-                </div>
-              </div>
-              <Toggle checked={order.internet} onChange={(internet) => setOrder({ ...order, internet })} />
-            </div>
           </div>
 
           {/* Right column — order summary */}
@@ -329,26 +307,6 @@ function Stepper({ value, onChange, min }: { value: number; onChange: (v: number
         <Plus className="h-6 w-6" />
       </button>
     </div>
-  );
-}
-
-function Toggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className={`relative h-[46px] w-[101px] shrink-0 rounded-full transition-colors ${
-        checked ? "bg-[#FF9C4B]" : "bg-surface-elevated"
-      }`}
-    >
-      <span
-        className={`absolute left-0 top-[5px] h-[36px] w-[36px] rounded-full bg-fg transition-transform ${
-          checked ? "translate-x-[60px]" : "translate-x-[5px]"
-        }`}
-      />
-    </button>
   );
 }
 
