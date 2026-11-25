@@ -5,6 +5,7 @@ import { useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import SiteHeader from "@/components/landing/site-header";
 import OrderSummaryCard from "@/components/devices/order-summary";
+import ServiceAgreementDialog from "@/components/legal/service-agreement-dialog";
 import { api, ApiError } from "@/lib/api";
 import { useRates } from "@/lib/use-rates";
 import {
@@ -32,6 +33,7 @@ export default function CheckoutPage() {
   const [order, setOrder] = useState<OrderState | null>(null);
   const [customer, setCustomer] = useState<CustomerInfo>(EMPTY_CUSTOMER);
   const [agreed, setAgreed] = useState(false);
+  const [showTermsModal, setShowTermsModal] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -167,10 +169,23 @@ export default function CheckoutPage() {
               </button>
               <p className="text-fg" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.5" }}>
                 I agree to the GramVoice{" "}
-                <span className="cursor-pointer underline underline-offset-2">Service Agreement</span> and
-                authorize the one-time charge of {formatNaira(summary.oneTimeTotal)}.
+                <button
+                  type="button"
+                  onClick={() => setShowTermsModal(true)}
+                  className="font-semibold text-accent underline underline-offset-2 hover:text-[#FF9C4B]/80 transition-colors"
+                >
+                  Service Agreement (Terms and Conditions)
+                </button>{" "}
+                and authorize the one-time charge of {formatNaira(summary.oneTimeTotal)}.
               </p>
             </div>
+
+            {/* Service Agreement Dialog */}
+            <ServiceAgreementDialog
+              isOpen={showTermsModal}
+              onClose={() => setShowTermsModal(false)}
+              onAccept={() => setAgreed(true)}
+            />
             {error && (
               <p className="text-sm text-red-400" style={{ fontFamily: "Arial" }}>
                 {error}{" "}
