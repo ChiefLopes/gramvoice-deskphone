@@ -39,3 +39,23 @@ export function formatDate(iso?: string | null) {
     timeStyle: "short",
   });
 }
+
+/** Formats a Nigerian or E.164 phone number into standard spacing: +234 208 591 5201 */
+export function formatPhoneNumber(val?: string | null): string {
+  if (!val) return "";
+  const digits = val.replace(/\D/g, "");
+  if (digits.startsWith("234") && digits.length >= 12) {
+    const local = digits.slice(3);
+    return `+234 ${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`;
+  }
+  if (digits.length === 10) {
+    return `+234 ${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+  }
+  if (digits.length === 11 && digits.startsWith("0")) {
+    const local = digits.slice(1);
+    return `+234 ${local.slice(0, 3)} ${local.slice(3, 6)} ${local.slice(6)}`;
+  }
+  if (val.startsWith("+")) return val;
+  return `+${val}`;
+}
+

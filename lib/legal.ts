@@ -99,65 +99,50 @@ export const privacyPolicy: LegalDoc = {
 
 export const termsOfService: LegalDoc = {
   badge: "Legal",
-  title: "Terms of Service.",
-  updated: "October 13, 2026",
+  title: "Terms and Conditions",
+  updated: "July 22, 2026",
   sections: [
     {
       title: "01. Introduction",
       blocks: [
-        p('Welcome to GramVoice Deskphone ("GramVoice," "we," "us," or "our").'),
-        p("These Terms of Service govern your access to and use of the GramVoice Deskphone website, dashboard, and related services available at https://deskphone.gramvoice.com/. GramVoice Deskphone provides digital telephony services that help businesses manage calls, access phone numbers, use SIP credentials, and handle communication activities through an online platform."),
-        p("By creating an account on our website, or using any of our services, you agree to these Terms of Service. If you do not agree with these terms, you should not use our services."),
+        p("Please read these terms and conditions carefully before using our service."),
+        p("Welcome to Gramvoice. These Terms and Conditions govern your use of our website and services. By accessing or using Gramvoice, you agree to be bound by these terms. If you do not agree with any part of these terms, you may not use our services."),
       ],
     },
     {
-      title: "02. Eligibility and Account Registration",
+      title: "02. User Accounts",
       blocks: [
-        p("To use GramVoice Deskphone, you must provide accurate, complete, and up-to-date information during registration and keep your account information current."),
-        p("You agree to:"),
-        list(
-          "Provide truthful information when creating an account.",
-          "Keep your login credentials confidential.",
-          "Maintain the security of your account and connected devices.",
-          "Notify us promptly if you suspect unauthorised access.",
-          "Accept responsibility for activities carried out through your account, except where applicable law provides otherwise.",
-        ),
-        p("You must have the legal capacity to enter into a binding agreement. If you create an account on behalf of a business, you confirm that you are authorised to act on its behalf."),
-        p("We reserve the right to restrict or suspend accounts where we reasonably suspect fraud, unauthorised access, false registration details, or a violation of these Terms."),
+        p("To access certain features of Gramvoice, you may be required to create an account. You are responsible for maintaining the confidentiality of your account information, including your password, and for all activity that occurs under your account. You agree to notify us immediately of any unauthorized use of your account."),
       ],
     },
     {
-      title: "03. Our Services",
+      title: "03. Acceptable Use",
       blocks: [
-        p("GramVoice Deskphone provides digital communication tools designed to help businesses manage their phone services online. Depending on your account and subscription, our services may include:"),
-        list(
-          "Access to Nigerian phone numbers.",
-          "SIP credentials and connection details.",
-          "Incoming and outgoing calling capabilities.",
-          "Call logs and call history.",
-          "An online dashboard for managing phone services.",
-          "Wallet funding, transaction records, and billing tools.",
-          "Account management and customer support.",
-        ),
-        p("The availability of individual features may depend on your plan, account status, technical requirements, service providers, and applicable telecommunications regulations."),
-        p("We may introduce, modify, or discontinue features from time to time, subject to applicable law and any relevant contractual commitments."),
+        p("You agree to use Gramvoice only for lawful purposes and in accordance with these Terms. You shall not use our services to transmit any material that is defamatory, offensive, or otherwise objectionable, or that infringes on the intellectual property rights of others."),
       ],
     },
     {
-      title: "04. Phone Numbers and SIP Credentials",
+      title: "04. Intellectual Property",
       blocks: [
-        p("Phone numbers and SIP credentials provided through GramVoice are made available for use in connection with our services and remain subject to applicable provider requirements and telecommunications regulations."),
-        p("You agree to:"),
-        list(
-          "Use assigned phone numbers and SIP credentials only for lawful purposes.",
-          "Keep your SIP username, password, and other access credentials secure.",
-          "Avoid sharing credentials with unauthorised individuals.",
-          "Avoid attempting to access phone numbers, accounts, or communication services that do not belong to you.",
-          "Comply with any applicable usage limits and service-specific requirements.",
-        ),
-        p("Phone numbers may be subject to availability, allocation rules, regulatory requirements, and restrictions imposed by telecommunications providers."),
-        p("We do not guarantee that a particular phone number will remain available indefinitely. Where permitted, a number may be suspended, withdrawn, or reassigned due to regulatory requirements, provider restrictions, prolonged inactivity, account termination, or other legitimate operational reasons."),
-        p("You must not resell, transfer, or assign phone numbers or SIP credentials unless we expressly authorise you to do so and the transfer is permitted by applicable law."),
+        p("All content on Gramvoice, including text, graphics, logos, and software, is the property of Gramvoice or its content suppliers and is protected by international copyright and intellectual property laws. You may not reproduce, distribute, or create derivative works from any content without our express written permission."),
+      ],
+    },
+    {
+      title: "05. Termination",
+      blocks: [
+        p("We reserve the right to terminate or suspend your access to Gramvoice at our sole discretion, without notice, for conduct that we believe violates these Terms or is harmful to other users or our business interests."),
+      ],
+    },
+    {
+      title: "06. Limitation of Liability",
+      blocks: [
+        p("In no event shall Gramvoice be liable for any indirect, incidental, special, or consequential damages arising out of or in connection with your use of our services. Our total liability to you for all claims arising from your use of Gramvoice shall not exceed the amount paid by you, if any, for accessing our services."),
+      ],
+    },
+    {
+      title: "07. Contact Us",
+      blocks: [
+        p("If you have any questions about these Terms and Conditions, please contact us at info@gramvoice.com."),
       ],
     },
   ],

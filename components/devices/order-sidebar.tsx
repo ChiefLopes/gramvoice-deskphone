@@ -34,17 +34,8 @@ export default function OrderSidebar({
       </div>
 
       <div>
-        <h4 className="text-fg font-semibold text-[14px] mb-3">
-          Frequently Asked Questions
-        </h4>
-        <div className="border border-line rounded-xl overflow-hidden">
-          <button
-            className="w-full flex items-center justify-between px-5 py-4 border-b border-line text-fg/70 text-[13px] hover:bg-surface-raised hover:text-fg"
-          >
-            <span>What is needed to order?</span>
-            <span className="text-[10px]">▸</span>
-          </button>
-        </div>
+        
+        
 
         <a
           href="/support"

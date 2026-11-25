@@ -12,7 +12,7 @@ export interface DeviceCatalogItem {
 }
 
 export const DEVICES: Record<DeviceId, DeviceCatalogItem> = {
-  compact: { id: "compact", name: "GramVoice Go", image: "/device-compact.png", oneTime: 100000 },
+  compact: { id: "compact", name: "Gramvoice Go", image: "/gramvoicego.jpeg", oneTime: 100000 },
   medium: { id: "medium", name: "GramVoice Medium", image: "/device-medium.png", oneTime: 200000 },
   standard: { id: "standard", name: "GramVoice Connect", image: "/device-standard.png", oneTime: 300000 },
 };

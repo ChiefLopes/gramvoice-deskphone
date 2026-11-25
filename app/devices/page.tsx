@@ -32,9 +32,9 @@ const phones = [
   },
   {
     id: "mobile",
-    service: "GramVoice Go",
+    service: "Gramvoice Go",
     model: "compact",
-    image: "/device-compact.png",
+    image: "/gramvoicego.jpeg",
     description:
       "A portable office phone that goes wherever the work is — vehicles, site visits, and client meetings.",
     specs: [

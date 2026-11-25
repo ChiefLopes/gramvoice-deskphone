@@ -1,17 +1,24 @@
 "use client";
 
 import { formatNaira, type OrderSummary } from "@/lib/device-order";
+import { formatPhoneNumber } from "@/lib/utils";
 
 export default function OrderSummaryCard({
   summary,
   ctaLabel,
   onCtaClick,
   ctaDisabled,
+  selectedNumbers,
+  organizationName,
+  errorMessage,
 }: {
   summary: OrderSummary;
   ctaLabel: string;
   onCtaClick: () => void;
   ctaDisabled?: boolean;
+  selectedNumbers?: string[];
+  organizationName?: string;
+  errorMessage?: string | null;
 }) {
   const monthlyLines = summary.monthlyLines ?? [];
 
@@ -36,6 +43,30 @@ export default function OrderSummaryCard({
           </div>
         ))}
       </div>
+
+      {/* Selected Numbers & Org Preview */}
+      {((selectedNumbers && selectedNumbers.length > 0) || organizationName) && (
+        <>
+          <div className="h-px w-full bg-fg/10" />
+          <div className="flex flex-col gap-2" style={{ fontFamily: "Arial" }}>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-fg/50">
+              Provisioning Details
+            </span>
+            {organizationName && (
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-fg/70">Organization</span>
+                <span className="truncate max-w-[220px] font-medium text-fg">{organizationName}</span>
+              </div>
+            )}
+            {selectedNumbers && selectedNumbers.length > 0 && selectedNumbers.map((num, i) => (
+              <div key={num} className="flex items-center justify-between text-sm">
+                <span className="text-fg/70">Line {i + 1}</span>
+                <span className="font-mono text-fg font-medium">{formatPhoneNumber(num)}</span>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
 
       <div className="h-px w-full bg-fg/10" />
 
@@ -74,6 +105,12 @@ export default function OrderSummaryCard({
             Not charged today. Turn it on per number after you order, or choose Pay As You Go instead.
           </p>
         </>
+      )}
+
+      {errorMessage && (
+        <div className="rounded-[8px] bg-accent/10 border border-accent/30 p-2.5 text-center">
+          <p className="text-xs font-semibold text-accent">{errorMessage}</p>
+        </div>
       )}
 
       <button
