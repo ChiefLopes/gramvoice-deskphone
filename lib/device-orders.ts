@@ -50,7 +50,6 @@ export interface ApiDeviceOrder {
   device_id: string;
   device_name: string;
   quantity: number;
-  internet: boolean;
   one_time_total: number;
   monthly_total: number;
   lines: ApiLine[];
@@ -94,7 +93,6 @@ export function placeDeviceOrder({ order, summary, customer, clientRef }: PlaceO
   return api.post<ApiDeviceOrder>("/api/device-orders", {
     device_id: order.deviceId,
     quantity: order.quantity,
-    internet: order.internet,
     numbers: order.numbers,
     organization: order.organizationId ?? "",
     company_name: customer.companyName.trim(),

@@ -8,25 +8,19 @@ export interface DeviceCatalogItem {
   id: DeviceId;
   name: string;
   image: string;
-  oneTime: number;
+  monthlyService: number;
+  deviceCost: number;
 }
 
 export const DEVICES: Record<DeviceId, DeviceCatalogItem> = {
-  compact: { id: "compact", name: "Gramvoice Go", image: "/gramvoicego.jpeg", oneTime: 100000 },
-  medium: { id: "medium", name: "GramVoice Medium", image: "/device-medium.png", oneTime: 200000 },
-  standard: { id: "standard", name: "GramVoice Connect", image: "/device-standard.png", oneTime: 300000 },
+  compact: { id: "compact", name: "Gramvoice Go", image: "/gramvoicego.jpeg", monthlyService: 15000, deviceCost: 75000 },
+  medium: { id: "medium", name: "GramVoice Medium", image: "/device-medium.png", monthlyService: 15000, deviceCost: 75000 },
+  standard: { id: "standard", name: "GramVoice Connect", image: "/device-standard.png", monthlyService: 15000, deviceCost: 75000 },
 };
 
 export function isDeviceId(value: string | null): value is DeviceId {
   return value === "compact" || value === "medium" || value === "standard";
 }
-
-export const INTERNET_ADDON = {
-  name: "GramVoice Internet",
-  description: "Managed business internet supplied and installed by GramVoice, where available at your location.",
-  installFee: 15000,
-  monthly: 10000,
-};
 
 export const DELIVERY_FEE = 50000;
 export const ESTIMATED_TAX = 5000;
@@ -34,7 +28,6 @@ export const ESTIMATED_TAX = 5000;
 export interface OrderState {
   deviceId: DeviceId;
   quantity: number;
-  internet: boolean;
   /** DID numbers selected at configure time (local pool form, e.g. "2085915201"). */
   numbers: string[];
   /** Organization this phone is provisioned under (one IP phone per org). */
@@ -42,7 +35,7 @@ export interface OrderState {
 }
 
 export function defaultOrder(deviceId: DeviceId): OrderState {
-  return { deviceId, quantity: 1, internet: false, numbers: [], organizationId: undefined };
+  return { deviceId, quantity: 1, numbers: [], organizationId: undefined };
 }
 
 const ORDER_KEY = "gv_device_order";
@@ -83,22 +76,14 @@ export interface OrderSummary {
 export function computeOrderSummary(order: OrderState, monthlyFee: number): OrderSummary {
   const device = DEVICES[order.deviceId];
   const lines: OrderSummaryLine[] = [
-    { label: `${device.name} × ${order.quantity}`, amount: device.oneTime * order.quantity },
+    { label: `${device.name} device (optional) × ${order.quantity}`, amount: device.deviceCost * order.quantity },
+    { label: "Delivery", amount: DELIVERY_FEE },
+    { label: "Estimated tax", amount: ESTIMATED_TAX },
   ];
-
-  if (order.internet) {
-    lines.push({ label: "GramVoice Internet installation", amount: INTERNET_ADDON.installFee });
-  }
-
-  lines.push({ label: "Delivery", amount: DELIVERY_FEE });
-  lines.push({ label: "Estimated tax", amount: ESTIMATED_TAX });
 
   const monthlyLines: OrderSummaryLine[] = [
-    { label: `Monthly Unlimited plan × ${order.quantity}`, amount: monthlyFee * order.quantity },
+    { label: `Monthly service × ${order.quantity}`, amount: device.monthlyService * order.quantity },
   ];
-  if (order.internet) {
-    monthlyLines.push({ label: INTERNET_ADDON.name, amount: INTERNET_ADDON.monthly });
-  }
 
   const oneTimeTotal = lines.reduce((sum, line) => sum + line.amount, 0);
   const monthlyTotal = monthlyLines.reduce((sum, line) => sum + line.amount, 0);
