@@ -1,0 +1,356 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { X, Trash2, GripVertical } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+interface PhoneDevice {
+  id: string;
+  contact_uri: string;
+  ip_address: string;
+  port: number;
+  nickname?: string;
+}
+
+interface DepartmentDevice {
+  device_id: string;
+  ring_order: number;
+}
+
+interface Department {
+  id: string;
+  dtmf_key: string;
+  name: string;
+  enabled: boolean;
+  devices?: DepartmentDevice[];
+}
+
+interface ConfigureDepartmentDialogProps {
+  phoneId: string;
+  department: Department;
+  allDevices: PhoneDevice[];
+  onClose: () => void;
+  onSuccess: () => void;
+}
+
+export function ConfigureDepartmentDialog({
+  phoneId,
+  department,
+  allDevices,
+  onClose,
+  onSuccess,
+}: ConfigureDepartmentDialogProps) {
+  const [name, setName] = useState(department.name);
+  const [enabled, setEnabled] = useState(department.enabled);
+  const [assignedDevices, setAssignedDevices] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Load assigned devices
+    const loadDevices = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const response = await fetch(
+          `/api/phones/${phoneId}/departments/${department.id}/devices`,
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          }
+        );
+
+        if (response.ok) {
+          const data = await response.json();
+          setAssignedDevices(data.devices?.map((d: any) => d.device_id) || []);
+        }
+      } catch (err) {
+        console.error("Failed to load devices:", err);
+      }
+    };
+
+    loadDevices();
+  }, [phoneId, department.id]);
+
+  const handleToggleDevice = (deviceId: string) => {
+    setAssignedDevices((prev) =>
+      prev.includes(deviceId)
+        ? prev.filter((id) => id !== deviceId)
+        : [...prev, deviceId]
+    );
+  };
+
+  const handleSave = async () => {
+    if (!name.trim()) {
+      setError("Department name is required");
+      return;
+    }
+
+    try {
+      setSaving(true);
+      setError(null);
+
+      const token = localStorage.getItem("token");
+
+      // Update department name and enabled status
+      const updateResponse = await fetch(
+        `/api/phones/${phoneId}/departments/${department.id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: name.trim(),
+            enabled,
+          }),
+        }
+      );
+
+      if (!updateResponse.ok) {
+        throw new Error("Failed to update department");
+      }
+
+      // Update device assignments
+      // First, get current assignments
+      const currentResponse = await fetch(
+        `/api/phones/${phoneId}/departments/${department.id}/devices`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+
+      if (currentResponse.ok) {
+        const currentData = await currentResponse.json();
+        const currentDeviceIds = currentData.devices?.map((d: any) => d.device_id) || [];
+
+        // Remove devices that are no longer assigned
+        for (const deviceId of currentDeviceIds) {
+          if (!assignedDevices.includes(deviceId)) {
+            await fetch(
+              `/api/phones/${phoneId}/departments/${department.id}/devices/${deviceId}`,
+              {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${token}` },
+              }
+            );
+          }
+        }
+
+        // Add newly assigned devices
+        for (const deviceId of assignedDevices) {
+          if (!currentDeviceIds.includes(deviceId)) {
+            await fetch(
+              `/api/phones/${phoneId}/departments/${department.id}/devices`,
+              {
+                method: "POST",
+                headers: {
+                  "Authorization": `Bearer ${token}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  device_id: deviceId,
+                  ring_order: assignedDevices.indexOf(deviceId) + 1,
+                }),
+              }
+            );
+          }
+        }
+      }
+
+      onSuccess();
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save changes");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!confirm(`Are you sure you want to delete the "${department.name}" department?`)) {
+      return;
+    }
+
+    try {
+      setDeleting(true);
+      setError(null);
+
+      const token = localStorage.getItem("token");
+      const response = await fetch(
+        `/api/phones/${phoneId}/departments/${department.id}`,
+        {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to delete department");
+      }
+
+      onSuccess();
+      onClose();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to delete department");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+      <div className="bg-surface-elevated rounded-2xl border border-line shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 flex items-center justify-between p-6 border-b border-line bg-surface-elevated">
+          <div>
+            <h2 className="text-xl font-semibold text-fg">
+              Configure Department
+            </h2>
+            <p className="text-sm text-fg-muted mt-1">
+              Press {department.dtmf_key}
+            </p>
+          </div>
+          <button
+            onClick={onClose}
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:bg-fg/10 hover:text-fg transition-colors"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <div className="p-6 space-y-6">
+          {error && (
+            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+              {error}
+            </div>
+          )}
+
+          {/* Department Name */}
+          <div>
+            <label className="block text-sm font-medium text-fg mb-2">
+              Department Name
+            </label>
+            <Input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="e.g., Sales, Support"
+              disabled={saving || deleting}
+              maxLength={50}
+            />
+          </div>
+
+          {/* Enabled Toggle */}
+          <div className="flex items-center justify-between p-4 rounded-lg bg-surface border border-line">
+            <div>
+              <p className="font-medium text-fg">Enable this department</p>
+              <p className="text-sm text-fg-muted mt-1">
+                Callers can select this option in the IVR menu
+              </p>
+            </div>
+            <button
+              onClick={() => setEnabled(!enabled)}
+              disabled={saving || deleting}
+              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
+                enabled ? "bg-[#34b778]" : "bg-fg/20"
+              }`}
+            >
+              <span
+                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                  enabled ? "translate-x-6" : "translate-x-1"
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Device Assignment */}
+          <div>
+            <label className="block text-sm font-medium text-fg mb-3">
+              Assign Devices
+            </label>
+            <p className="text-sm text-fg-muted mb-4">
+              Select which phones should ring when callers press {department.dtmf_key}
+            </p>
+
+            {allDevices.length === 0 ? (
+              <div className="p-8 text-center rounded-lg bg-surface border border-line">
+                <p className="text-fg-muted">
+                  No devices found. Sync devices first.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {allDevices.map((device) => {
+                  const isAssigned = assignedDevices.includes(device.id);
+                  return (
+                    <label
+                      key={device.id}
+                      className={`flex items-center gap-3 p-4 rounded-lg border cursor-pointer transition-colors ${
+                        isAssigned
+                          ? "bg-[#FF9C4B]/10 border-[#FF9C4B]/30"
+                          : "bg-surface border-line hover:bg-fg/5"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isAssigned}
+                        onChange={() => handleToggleDevice(device.id)}
+                        disabled={saving || deleting}
+                        className="h-4 w-4 rounded border-line text-[#FF9C4B] focus:ring-[#FF9C4B]"
+                      />
+                      <div className="flex-1">
+                        <p className="font-medium text-fg">
+                          {device.nickname || `Device ${device.ip_address}`}
+                        </p>
+                        <p className="text-sm text-fg-muted">
+                          {device.ip_address}:{device.port}
+                        </p>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
+
+            {assignedDevices.length === 0 && allDevices.length > 0 && (
+              <p className="mt-3 text-sm text-fg-muted">
+                💡 If no devices are assigned, all devices will ring (fallback behavior)
+              </p>
+            )}
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex gap-3 pt-4 border-t border-line">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleDelete}
+              disabled={saving || deleting}
+              className="text-red-400 hover:bg-red-500/10 hover:border-red-500/30"
+            >
+              <Trash2 className="h-4 w-4 mr-2" />
+              {deleting ? "Deleting..." : "Delete"}
+            </Button>
+            <div className="flex-1" />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onClose}
+              disabled={saving || deleting}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              onClick={handleSave}
+              disabled={saving || deleting || !name.trim()}
+            >
+              {saving ? "Saving..." : "Save Changes"}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
