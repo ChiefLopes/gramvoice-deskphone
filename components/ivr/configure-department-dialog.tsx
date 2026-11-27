@@ -54,6 +54,8 @@ export function ConfigureDepartmentDialog({
     const loadDevices = async () => {
       try {
         const token = tokenStore.access;
+        console.log("🔍 Loading devices for department:", department.id);
+        
         const response = await fetch(
           `/api/phones/${phoneId}/departments/${department.id}/devices`,
           {
@@ -61,12 +63,29 @@ export function ConfigureDepartmentDialog({
           }
         );
 
+        console.log("📡 Load devices response:", response.status, response.ok);
+
         if (response.ok) {
-          const data = await response.json();
-          setAssignedDevices(data.devices?.map((d: any) => d.device_id) || []);
+          const result = await response.json();
+          console.log("📋 Raw response:", result);
+          
+          // Unwrap the {success: true, data: [...]} envelope
+          const devicesData = result.data || result.devices || result;
+          console.log("📋 Devices data:", devicesData);
+          
+          // Extract device IDs - the response should have an 'id' field
+          const deviceIds = Array.isArray(devicesData) 
+            ? devicesData.map((d: any) => d.id) 
+            : [];
+          console.log("✅ Extracted device IDs:", deviceIds);
+          
+          setAssignedDevices(deviceIds);
+        } else {
+          const errorText = await response.text();
+          console.error("❌ Failed to load devices:", response.status, errorText);
         }
       } catch (err) {
-        console.error("Failed to load devices:", err);
+        console.error("💥 Exception loading devices:", err);
       }
     };
 
@@ -140,19 +159,27 @@ export function ConfigureDepartmentDialog({
       );
 
       if (currentResponse.ok) {
-        const currentData = await currentResponse.json();
-        const currentDeviceIds = currentData.devices?.map((d: any) => d.device_id) || [];
+        const currentResult = await currentResponse.json();
+        const currentDevicesData = currentResult.data || currentResult.devices || currentResult;
+        const currentDeviceIds = Array.isArray(currentDevicesData)
+          ? currentDevicesData.map((d: any) => d.id)
+          : [];
+
+        console.log("🔄 Current device IDs:", currentDeviceIds);
+        console.log("🔄 New assigned device IDs:", assignedDevices);
 
         // Remove devices that are no longer assigned
         for (const deviceId of currentDeviceIds) {
           if (!assignedDevices.includes(deviceId)) {
-            await fetch(
+            console.log("🗑️ Removing device:", deviceId);
+            const deleteResponse = await fetch(
               `/api/phones/${phoneId}/departments/${department.id}/devices/${deviceId}`,
               {
                 method: "DELETE",
                 headers: { Authorization: `Bearer ${token}` },
               }
             );
+            console.log("📡 Delete response:", deleteResponse.status, deleteResponse.ok);
           }
         }
 
