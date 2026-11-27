@@ -13,6 +13,8 @@ export interface Customer {
   /** False until the questionnaire is completed; gates the onboarding route. */
   onboarded?: boolean;
   onboarded_at?: string | null;
+  /** Admin-controlled: whether this user can access IVR features */
+  ivr_feature_enabled?: boolean;
 }
 
 export interface AuthResponse {

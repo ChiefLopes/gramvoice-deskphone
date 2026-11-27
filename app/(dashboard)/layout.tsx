@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FileText, Hash, Home, LogOut, Menu, PhoneCall, Settings, Truck, X } from "lucide-react";
+import { FileText, Hash, Home, LogOut, Menu, PhoneCall, Settings, Truck, X, GitBranch } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
 import { useDashboard } from "@/lib/use-dashboard";
@@ -21,6 +21,7 @@ const nav = [
   { href: "/dashboard", label: "Overview", icon: Home },
   { href: "/numbers", label: "My Numbers", icon: Hash },
   { href: "/calls", label: "Call Logs", icon: PhoneCall },
+  { href: "/ivr", label: "IVR & Routing", icon: GitBranch, requiresIVR: true },
   { href: "/track", label: "Track Package", icon: Truck },
   { href: "/manual", label: "Setup Manual", icon: FileText },
   { href: "/settings", label: "Settings", icon: Settings },
@@ -289,7 +290,16 @@ function SidebarContent({
   onTopUp: () => void;
   onHistory: () => void;
 }) {
+  const { user } = useAuth();
   const totalNumbers = summary?.stats.total_numbers ?? 0;
+
+  // Filter nav items based on user feature access
+  const visibleNav = nav.filter((item) => {
+    if (item.requiresIVR && !user?.ivr_feature_enabled) {
+      return false;
+    }
+    return true;
+  });
 
   return (
     <>
@@ -301,7 +311,7 @@ function SidebarContent({
       </Link>
 
       <nav className="mt-[30px] flex flex-col gap-3">
-        {nav.map((item) => {
+        {visibleNav.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + "/");
           return (
             <Link
