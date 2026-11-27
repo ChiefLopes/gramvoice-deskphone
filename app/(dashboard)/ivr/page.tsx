@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GitBranch, Plus, RefreshCw, Settings as SettingsIcon, Phone, Edit2, Save, X } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { tokenStore } from "@/lib/api";
 import { Loader3D } from "@/components/ui/loader-3d";
 import { Button } from "@/components/ui/button";
 import { AddDepartmentDialog } from "@/components/ivr/add-department-dialog";
@@ -54,62 +55,103 @@ export default function IVRPage() {
   const [configuringDepartment, setConfiguringDepartment] = useState<Department | null>(null);
 
   useEffect(() => {
+    console.log("👤 Current user:", user);
+    console.log("🔐 IVR feature enabled:", user?.ivr_feature_enabled);
+    
     if (!user?.ivr_feature_enabled) {
+      console.warn("⚠️ User does not have IVR feature enabled, redirecting to dashboard");
       router.replace("/dashboard");
       return;
     }
+    
+    console.log("✅ User has IVR access, loading phones...");
     loadPhones();
   }, [user, router]);
 
   const loadPhones = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
+      console.log("🔑 Token from tokenStore:", token ? `${token.substring(0, 20)}...` : "NULL");
+      
+      console.log("📞 Fetching phones from /api/phones...");
       const response = await fetch("/api/phones", {
         headers: { Authorization: `Bearer ${token}` },
       });
       
-      if (!response.ok) throw new Error("Failed to load phones");
+      console.log("📡 Response status:", response.status, response.statusText);
+      console.log("📡 Response headers:", Object.fromEntries(response.headers.entries()));
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error("❌ Failed to load phones:", response.status, errorText);
+        throw new Error(`Failed to load phones: ${response.status}`);
+      }
       
       const data = await response.json();
+      console.log("📦 Raw API response:", data);
+      
       // Backend returns array directly wrapped in { success: true, data: [...] }
       const phonesArray = data.success ? data.data : data;
+      console.log("📱 Parsed phones array:", phonesArray);
+      console.log("📊 Number of phones:", phonesArray?.length || 0);
+      
       setPhones(phonesArray || []);
       
       if (phonesArray?.length > 0) {
+        console.log("✅ Setting selected phone:", phonesArray[0]);
         setSelectedPhone(phonesArray[0]);
         await loadPhoneData(phonesArray[0].id);
+      } else {
+        console.warn("⚠️ No phones found in response");
       }
     } catch (error) {
-      console.error("Failed to load phones:", error);
+      console.error("💥 Error in loadPhones:", error);
     } finally {
       setLoading(false);
     }
   };
 
   const loadPhoneData = async (phoneId: string) => {
+    console.log("🔄 Loading data for phone:", phoneId);
     try {
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       
       // Load devices
+      console.log("📱 Fetching devices from /api/phones/" + phoneId + "/devices");
       const devicesRes = await fetch(`/api/phones/${phoneId}/devices`, {
         headers: { Authorization: `Bearer ${token}` },
       });
+      console.log("📡 Devices response status:", devicesRes.status);
+      
       if (devicesRes.ok) {
         const devicesData = await devicesRes.json();
-        setDevices(devicesData.devices || []);
+        console.log("📦 Raw devices response:", devicesData);
+        const devicesArray = devicesData.success ? devicesData.data : devicesData;
+        console.log("📱 Parsed devices:", devicesArray);
+        setDevices(devicesArray || []);
+      } else {
+        console.error("❌ Failed to load devices:", devicesRes.status, await devicesRes.text());
       }
       
       // Load departments
+      console.log("🏢 Fetching departments from /api/phones/" + phoneId + "/departments");
       const deptsRes = await fetch(`/api/phones/${phoneId}/departments`, {
         headers: { Authorization: `Bearer ${token}` },
       });
+      console.log("📡 Departments response status:", deptsRes.status);
+      
       if (deptsRes.ok) {
         const deptsData = await deptsRes.json();
-        setDepartments(deptsData.departments || []);
+        console.log("📦 Raw departments response:", deptsData);
+        const deptsArray = deptsData.success ? deptsData.data : deptsData;
+        console.log("🏢 Parsed departments:", deptsArray);
+        setDepartments(deptsArray || []);
+      } else {
+        console.error("❌ Failed to load departments:", deptsRes.status, await deptsRes.text());
       }
     } catch (error) {
-      console.error("Failed to load phone data:", error);
+      console.error("💥 Error in loadPhoneData:", error);
     }
   };
 
@@ -118,7 +160,7 @@ export default function IVRPage() {
     
     try {
       setSyncing(true);
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(`/api/phones/${selectedPhone.id}/devices/sync`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
@@ -127,7 +169,9 @@ export default function IVRPage() {
       if (!response.ok) throw new Error("Failed to sync devices");
       
       const data = await response.json();
-      setDevices(data.devices || []);
+      // Backend returns SyncDevicesResponse with devices array
+      const result = data.success ? data.data : data;
+      setDevices(result.devices || []);
     } catch (error) {
       console.error("Failed to sync devices:", error);
       alert("Failed to sync devices. Please try again.");
@@ -140,7 +184,7 @@ export default function IVRPage() {
     if (!selectedPhone) return;
     
     try {
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(`/api/phones/${selectedPhone.id}/devices/${deviceId}/nickname`, {
         method: "PATCH",
         headers: {
@@ -166,7 +210,7 @@ export default function IVRPage() {
     if (!selectedPhone) return;
     
     try {
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(`/api/phones/${selectedPhone.id}/ivr`, {
         method: "POST",
         headers: {

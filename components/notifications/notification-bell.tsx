@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, CheckCheck, Hash, PackageCheck, PhoneCall, ShieldAlert, Wallet } from "lucide-react";
-import { api } from "@/lib/api";
+import { api, tokenStore } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { AppNotification, NotificationsResponse } from "@/lib/types";
 
@@ -38,6 +38,7 @@ export default function NotificationBell() {
   const query = useQuery({
     queryKey: KEY,
     queryFn: () => api.get<NotificationsResponse>("/api/notifications?limit=20"),
+    enabled: Boolean(tokenStore.access),
     refetchInterval: 60_000,
     refetchOnWindowFocus: true,
     staleTime: 20_000,

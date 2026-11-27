@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { X, Trash2, GripVertical } from "lucide-react";
+import { tokenStore } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -52,7 +53,9 @@ export function ConfigureDepartmentDialog({
     // Load assigned devices
     const loadDevices = async () => {
       try {
-        const token = localStorage.getItem("token");
+        const token = tokenStore.access;
+        console.log("🔍 Loading devices for department:", department.id);
+        
         const response = await fetch(
           `/api/phones/${phoneId}/departments/${department.id}/devices`,
           {
@@ -60,12 +63,29 @@ export function ConfigureDepartmentDialog({
           }
         );
 
+        console.log("📡 Load devices response:", response.status, response.ok);
+
         if (response.ok) {
-          const data = await response.json();
-          setAssignedDevices(data.devices?.map((d: any) => d.device_id) || []);
+          const result = await response.json();
+          console.log("📋 Raw response:", result);
+          
+          // Unwrap the {success: true, data: [...]} envelope
+          const devicesData = result.data || result.devices || result;
+          console.log("📋 Devices data:", devicesData);
+          
+          // Extract device IDs - the response should have an 'id' field
+          const deviceIds = Array.isArray(devicesData) 
+            ? devicesData.map((d: any) => d.id) 
+            : [];
+          console.log("✅ Extracted device IDs:", deviceIds);
+          
+          setAssignedDevices(deviceIds);
+        } else {
+          const errorText = await response.text();
+          console.error("❌ Failed to load devices:", response.status, errorText);
         }
       } catch (err) {
-        console.error("Failed to load devices:", err);
+        console.error("💥 Exception loading devices:", err);
       }
     };
 
@@ -90,9 +110,21 @@ export function ConfigureDepartmentDialog({
       setSaving(true);
       setError(null);
 
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
 
       // Update department name and enabled status
+      const updatePayload = {
+        name: name.trim(),
+        dtmf_key: department.dtmf_key,
+        display_order: department.display_order,
+        enabled,
+      };
+      console.log("🔧 Updating department:", {
+        phoneId,
+        departmentId: department.id,
+        payload: updatePayload,
+      });
+
       const updateResponse = await fetch(
         `/api/phones/${phoneId}/departments/${department.id}`,
         {
@@ -101,15 +133,20 @@ export function ConfigureDepartmentDialog({
             "Authorization": `Bearer ${token}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            name: name.trim(),
-            enabled,
-          }),
+          body: JSON.stringify(updatePayload),
         }
       );
 
+      console.log("📡 Update response status:", updateResponse.status);
+      
       if (!updateResponse.ok) {
-        throw new Error("Failed to update department");
+        const errorText = await updateResponse.text();
+        console.error("❌ Update failed:", {
+          status: updateResponse.status,
+          statusText: updateResponse.statusText,
+          body: errorText,
+        });
+        throw new Error(`Failed to update department: ${errorText}`);
       }
 
       // Update device assignments
@@ -122,26 +159,44 @@ export function ConfigureDepartmentDialog({
       );
 
       if (currentResponse.ok) {
-        const currentData = await currentResponse.json();
-        const currentDeviceIds = currentData.devices?.map((d: any) => d.device_id) || [];
+        const currentResult = await currentResponse.json();
+        const currentDevicesData = currentResult.data || currentResult.devices || currentResult;
+        const currentDeviceIds = Array.isArray(currentDevicesData)
+          ? currentDevicesData.map((d: any) => d.id)
+          : [];
+
+        console.log("🔄 Current device IDs:", currentDeviceIds);
+        console.log("🔄 New assigned device IDs:", assignedDevices);
 
         // Remove devices that are no longer assigned
         for (const deviceId of currentDeviceIds) {
           if (!assignedDevices.includes(deviceId)) {
-            await fetch(
+            console.log("🗑️ Removing device:", deviceId);
+            const deleteResponse = await fetch(
               `/api/phones/${phoneId}/departments/${department.id}/devices/${deviceId}`,
               {
                 method: "DELETE",
                 headers: { Authorization: `Bearer ${token}` },
               }
             );
+            console.log("📡 Delete response:", deleteResponse.status, deleteResponse.ok);
           }
         }
 
         // Add newly assigned devices
         for (const deviceId of assignedDevices) {
           if (!currentDeviceIds.includes(deviceId)) {
-            await fetch(
+            const addPayload = {
+              phone_device_id: deviceId,
+              ring_order: assignedDevices.indexOf(deviceId) + 1,
+            };
+            console.log("➕ Adding device to department:", {
+              phoneId,
+              departmentId: department.id,
+              payload: addPayload,
+            });
+
+            const addResponse = await fetch(
               `/api/phones/${phoneId}/departments/${department.id}/devices`,
               {
                 method: "POST",
@@ -149,12 +204,19 @@ export function ConfigureDepartmentDialog({
                   "Authorization": `Bearer ${token}`,
                   "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                  device_id: deviceId,
-                  ring_order: assignedDevices.indexOf(deviceId) + 1,
-                }),
+                body: JSON.stringify(addPayload),
               }
             );
+
+            console.log("📡 Add device response:", {
+              status: addResponse.status,
+              ok: addResponse.ok,
+            });
+
+            if (!addResponse.ok) {
+              const errorText = await addResponse.text();
+              console.error("❌ Failed to add device:", errorText);
+            }
           }
         }
       }
@@ -177,7 +239,7 @@ export function ConfigureDepartmentDialog({
       setDeleting(true);
       setError(null);
 
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(
         `/api/phones/${phoneId}/departments/${department.id}`,
         {
