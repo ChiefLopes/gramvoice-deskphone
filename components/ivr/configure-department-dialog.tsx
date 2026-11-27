@@ -94,6 +94,18 @@ export function ConfigureDepartmentDialog({
       const token = tokenStore.access;
 
       // Update department name and enabled status
+      const updatePayload = {
+        name: name.trim(),
+        dtmf_key: department.dtmf_key,
+        display_order: department.display_order,
+        enabled,
+      };
+      console.log("🔧 Updating department:", {
+        phoneId,
+        departmentId: department.id,
+        payload: updatePayload,
+      });
+
       const updateResponse = await fetch(
         `/api/phones/${phoneId}/departments/${department.id}`,
         {
@@ -102,15 +114,20 @@ export function ConfigureDepartmentDialog({
             "Authorization": `Bearer ${token}`,
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({
-            name: name.trim(),
-            enabled,
-          }),
+          body: JSON.stringify(updatePayload),
         }
       );
 
+      console.log("📡 Update response status:", updateResponse.status);
+      
       if (!updateResponse.ok) {
-        throw new Error("Failed to update department");
+        const errorText = await updateResponse.text();
+        console.error("❌ Update failed:", {
+          status: updateResponse.status,
+          statusText: updateResponse.statusText,
+          body: errorText,
+        });
+        throw new Error(`Failed to update department: ${errorText}`);
       }
 
       // Update device assignments
