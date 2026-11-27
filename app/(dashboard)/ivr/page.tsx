@@ -33,10 +33,10 @@ interface Department {
 
 interface Phone {
   id: string;
-  extension: string;
-  did: string;
-  ivr_enabled: boolean;
-  ivr_menu_audio?: string;
+  sip_extension: string;
+  did_number: string;
+  ivr_enabled?: boolean | null;
+  ivr_menu_audio?: string | null;
 }
 
 export default function IVRPage() {
@@ -72,11 +72,13 @@ export default function IVRPage() {
       if (!response.ok) throw new Error("Failed to load phones");
       
       const data = await response.json();
-      setPhones(data.phones || []);
+      // Backend returns array directly wrapped in { success: true, data: [...] }
+      const phonesArray = data.success ? data.data : data;
+      setPhones(phonesArray || []);
       
-      if (data.phones?.length > 0) {
-        setSelectedPhone(data.phones[0]);
-        await loadPhoneData(data.phones[0].id);
+      if (phonesArray?.length > 0) {
+        setSelectedPhone(phonesArray[0]);
+        await loadPhoneData(phonesArray[0].id);
       }
     } catch (error) {
       console.error("Failed to load phones:", error);
@@ -240,7 +242,7 @@ export default function IVRPage() {
         >
           {phones.map((phone) => (
             <option key={phone.id} value={phone.id}>
-              {phone.did} (Ext. {phone.extension})
+              {phone.did_number} (Ext. {phone.sip_extension})
             </option>
           ))}
         </select>
@@ -286,7 +288,7 @@ export default function IVRPage() {
                   Physical Devices ({devices.length})
                 </h3>
                 <p className="text-sm text-fg-muted mt-1">
-                  Devices registered to extension {selectedPhone.extension}
+                  Devices registered to extension {selectedPhone.sip_extension}
                 </p>
               </div>
               <Button
