@@ -159,7 +159,17 @@ export function ConfigureDepartmentDialog({
         // Add newly assigned devices
         for (const deviceId of assignedDevices) {
           if (!currentDeviceIds.includes(deviceId)) {
-            await fetch(
+            const addPayload = {
+              phone_device_id: deviceId,
+              ring_order: assignedDevices.indexOf(deviceId) + 1,
+            };
+            console.log("➕ Adding device to department:", {
+              phoneId,
+              departmentId: department.id,
+              payload: addPayload,
+            });
+
+            const addResponse = await fetch(
               `/api/phones/${phoneId}/departments/${department.id}/devices`,
               {
                 method: "POST",
@@ -167,12 +177,19 @@ export function ConfigureDepartmentDialog({
                   "Authorization": `Bearer ${token}`,
                   "Content-Type": "application/json",
                 },
-                body: JSON.stringify({
-                  device_id: deviceId,
-                  ring_order: assignedDevices.indexOf(deviceId) + 1,
-                }),
+                body: JSON.stringify(addPayload),
               }
             );
+
+            console.log("📡 Add device response:", {
+              status: addResponse.status,
+              ok: addResponse.ok,
+            });
+
+            if (!addResponse.ok) {
+              const errorText = await addResponse.text();
+              console.error("❌ Failed to add device:", errorText);
+            }
           }
         }
       }
