@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GitBranch, Plus, RefreshCw, Settings as SettingsIcon, Phone, Edit2, Save, X } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { tokenStore } from "@/lib/api";
 import { Loader3D } from "@/components/ui/loader-3d";
 import { Button } from "@/components/ui/button";
 import { AddDepartmentDialog } from "@/components/ivr/add-department-dialog";
@@ -70,8 +71,8 @@ export default function IVRPage() {
   const loadPhones = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem("token");
-      console.log("🔑 Token from localStorage:", token ? `${token.substring(0, 20)}...` : "NULL");
+      const token = tokenStore.access;
+      console.log("🔑 Token from tokenStore:", token ? `${token.substring(0, 20)}...` : "NULL");
       
       console.log("📞 Fetching phones from /api/phones...");
       const response = await fetch("/api/phones", {
@@ -114,7 +115,7 @@ export default function IVRPage() {
   const loadPhoneData = async (phoneId: string) => {
     console.log("🔄 Loading data for phone:", phoneId);
     try {
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       
       // Load devices
       console.log("📱 Fetching devices from /api/phones/" + phoneId + "/devices");
@@ -159,7 +160,7 @@ export default function IVRPage() {
     
     try {
       setSyncing(true);
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(`/api/phones/${selectedPhone.id}/devices/sync`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}` },
@@ -183,7 +184,7 @@ export default function IVRPage() {
     if (!selectedPhone) return;
     
     try {
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(`/api/phones/${selectedPhone.id}/devices/${deviceId}/nickname`, {
         method: "PATCH",
         headers: {
@@ -209,7 +210,7 @@ export default function IVRPage() {
     if (!selectedPhone) return;
     
     try {
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(`/api/phones/${selectedPhone.id}/ivr`, {
         method: "POST",
         headers: {

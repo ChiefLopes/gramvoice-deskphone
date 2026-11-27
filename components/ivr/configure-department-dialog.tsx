@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { X, Trash2, GripVertical } from "lucide-react";
+import { tokenStore } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -52,7 +53,7 @@ export function ConfigureDepartmentDialog({
     // Load assigned devices
     const loadDevices = async () => {
       try {
-        const token = localStorage.getItem("token");
+        const token = tokenStore.access;
         const response = await fetch(
           `/api/phones/${phoneId}/departments/${department.id}/devices`,
           {
@@ -90,7 +91,7 @@ export function ConfigureDepartmentDialog({
       setSaving(true);
       setError(null);
 
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
 
       // Update department name and enabled status
       const updateResponse = await fetch(
@@ -177,7 +178,7 @@ export function ConfigureDepartmentDialog({
       setDeleting(true);
       setError(null);
 
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(
         `/api/phones/${phoneId}/departments/${department.id}`,
         {

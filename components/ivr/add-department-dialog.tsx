@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { X } from "lucide-react";
+import { tokenStore } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -44,7 +45,7 @@ export function AddDepartmentDialog({
       setSaving(true);
       setError(null);
       
-      const token = localStorage.getItem("token");
+      const token = tokenStore.access;
       const response = await fetch(`/api/phones/${phoneId}/departments`, {
         method: "POST",
         headers: {
