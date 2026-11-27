@@ -22,6 +22,7 @@ interface DepartmentDevice {
 interface Department {
   id: string;
   dtmf_key: string;
+  display_order?: number;
   name: string;
   enabled: boolean;
   devices?: DepartmentDevice[];
@@ -116,7 +117,7 @@ export function ConfigureDepartmentDialog({
       const updatePayload = {
         name: name.trim(),
         dtmf_key: department.dtmf_key,
-        display_order: department.display_order,
+        display_order: department.display_order ?? 0,
         enabled,
       };
       console.log("🔧 Updating department:", {
