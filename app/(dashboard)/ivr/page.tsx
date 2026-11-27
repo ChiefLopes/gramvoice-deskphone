@@ -97,7 +97,8 @@ export default function IVRPage() {
       });
       if (devicesRes.ok) {
         const devicesData = await devicesRes.json();
-        setDevices(devicesData.devices || []);
+        const devicesArray = devicesData.success ? devicesData.data : devicesData;
+        setDevices(devicesArray || []);
       }
       
       // Load departments
@@ -106,7 +107,8 @@ export default function IVRPage() {
       });
       if (deptsRes.ok) {
         const deptsData = await deptsRes.json();
-        setDepartments(deptsData.departments || []);
+        const deptsArray = deptsData.success ? deptsData.data : deptsData;
+        setDepartments(deptsArray || []);
       }
     } catch (error) {
       console.error("Failed to load phone data:", error);
@@ -127,7 +129,9 @@ export default function IVRPage() {
       if (!response.ok) throw new Error("Failed to sync devices");
       
       const data = await response.json();
-      setDevices(data.devices || []);
+      // Backend returns SyncDevicesResponse with devices array
+      const result = data.success ? data.data : data;
+      setDevices(result.devices || []);
     } catch (error) {
       console.error("Failed to sync devices:", error);
       alert("Failed to sync devices. Please try again.");
