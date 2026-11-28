@@ -91,9 +91,6 @@ export default function NumberSelection({
             <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.3" }}>
               Assigned Phone Numbers
             </span>
-            <span className="inline-flex items-center rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">
-              {maxNumbers === 1 ? "1 Line" : `Up to ${maxNumbers} Lines`}
-            </span>
           </div>
 
           {availableNumbers.length > 0 && !line1 && (
