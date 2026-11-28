@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Trash2, GripVertical } from "lucide-react";
+import { X, Trash2, GripVertical, Upload } from "lucide-react";
+import { useNotification } from "@/lib/notifications";
 import { tokenStore } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,12 +44,17 @@ export function ConfigureDepartmentDialog({
   onClose,
   onSuccess,
 }: ConfigureDepartmentDialogProps) {
+  const { addToast } = useNotification();
   const [name, setName] = useState(department.name);
   const [enabled, setEnabled] = useState(department.enabled);
   const [assignedDevices, setAssignedDevices] = useState<string[]>([]);
+  const [ivrAudioFile, setIvrAudioFile] = useState<File | null>(null);
+  const [ivrAudioPreview, setIvrAudioPreview] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [deptAudioUploaded, setDeptAudioUploaded] = useState(false);
 
   useEffect(() => {
     // Load assigned devices
@@ -101,6 +107,40 @@ export function ConfigureDepartmentDialog({
     );
   };
 
+  const handleAudioFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type and size
+    const validTypes = ["audio/mpeg", "audio/wav", "audio/ogg", "audio/webm", "audio/aac"];
+    const maxSize = 15 * 1024 * 1024; // 15MB
+
+    if (!validTypes.includes(file.type)) {
+      setError("Please upload a valid audio file (MP3, WAV, OGG, WebM, or AAC)");
+      return;
+    }
+
+    if (file.size > maxSize) {
+      setError("Audio file must be smaller than 15MB");
+      return;
+    }
+
+    setIvrAudioFile(file);
+    setError(null);
+    
+    // Create preview URL
+    const preview = URL.createObjectURL(file);
+    setIvrAudioPreview(preview);
+  };
+
+  const removeAudioFile = () => {
+    if (ivrAudioPreview) {
+      URL.revokeObjectURL(ivrAudioPreview);
+    }
+    setIvrAudioFile(null);
+    setIvrAudioPreview(null);
+  };
+
   const handleSave = async () => {
     if (!name.trim()) {
       setError("Department name is required");
@@ -113,12 +153,62 @@ export function ConfigureDepartmentDialog({
 
       const token = tokenStore.access;
 
+      // Upload IVR audio if provided
+      let audioFilename: string | null = null;
+      if (ivrAudioFile) {
+        try {
+          setUploading(true);
+          const formData = new FormData();
+          formData.append("audio", ivrAudioFile);
+
+          const uploadResponse = await fetch(
+            `/api/phones/${phoneId}/ivr-audio/upload`,
+            {
+              method: "POST",
+              headers: { Authorization: `Bearer ${token}` },
+              body: formData,
+            }
+          );
+
+          if (!uploadResponse.ok) {
+            const errorText = await uploadResponse.text();
+            throw new Error(`Failed to upload audio: ${errorText}`);
+          }
+
+          const uploadResult = await uploadResponse.json();
+          audioFilename = uploadResult.filename || uploadResult.data?.filename;
+          
+          addToast({
+            type: "success",
+            title: "Audio Uploaded",
+            message: "Department audio has been uploaded successfully",
+            duration: 3000,
+          });
+          
+          console.log("✅ Audio uploaded:", audioFilename);
+          setDeptAudioUploaded(true);
+          setIvrAudioFile(null);
+        } catch (err) {
+          const message = err instanceof Error ? err.message : "Failed to upload IVR audio";
+          addToast({
+            type: "error",
+            title: "Upload Failed",
+            message,
+            duration: 5000,
+          });
+          throw err;
+        } finally {
+          setUploading(false);
+        }
+      }
+
       // Update department name and enabled status
       const updatePayload = {
         name: name.trim(),
         dtmf_key: department.dtmf_key,
         display_order: department.display_order ?? 0,
         enabled,
+        ...(audioFilename && { ivr_menu_audio: audioFilename }),
       };
       console.log("🔧 Updating department:", {
         phoneId,
@@ -225,7 +315,14 @@ export function ConfigureDepartmentDialog({
       onSuccess();
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save changes");
+      const message = err instanceof Error ? err.message : "Failed to save changes";
+      setError(message);
+      addToast({
+        type: "error",
+        title: "Save Failed",
+        message,
+        duration: 5000,
+      });
     } finally {
       setSaving(false);
     }
@@ -299,7 +396,7 @@ export function ConfigureDepartmentDialog({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Sales, Support"
-              disabled={saving || deleting}
+              disabled={saving || deleting || uploading}
               maxLength={50}
             />
           </div>
@@ -314,7 +411,7 @@ export function ConfigureDepartmentDialog({
             </div>
             <button
               onClick={() => setEnabled(!enabled)}
-              disabled={saving || deleting}
+              disabled={saving || deleting || uploading}
               className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
                 enabled ? "bg-[#34b778]" : "bg-fg/20"
               }`}
@@ -325,6 +422,86 @@ export function ConfigureDepartmentDialog({
                 }`}
               />
             </button>
+          </div>
+
+          {/* IVR Menu Audio Upload */}
+          <div>
+            <label className="block text-sm font-medium text-fg mb-3">
+              Custom Department Audio
+            </label>
+            <p className="text-sm text-fg-muted mb-4">
+              Upload optional audio specific to this department
+            </p>
+
+            {deptAudioUploaded && !ivrAudioFile ? (
+              <div className="p-4 rounded-lg bg-[#34b778]/10 border border-[#34b778]/30">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <p className="font-medium text-fg">✓ Audio Uploaded</p>
+                    <p className="text-sm text-fg-muted">Your custom audio is active</p>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setDeptAudioUploaded(false);
+                      removeAudioFile();
+                    }}
+                    disabled={saving || uploading}
+                    className="p-2 hover:bg-fg/10 rounded transition-colors text-fg-muted hover:text-fg"
+                    title="Replace audio"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            ) : ivrAudioFile ? (
+              <div className="p-4 rounded-lg bg-[#34b778]/10 border border-[#34b778]/30">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="font-medium text-fg">{ivrAudioFile.name}</p>
+                    <p className="text-sm text-fg-muted">
+                      {(ivrAudioFile.size / 1024 / 1024).toFixed(2)} MB
+                    </p>
+                  </div>
+                  <button
+                    onClick={removeAudioFile}
+                    disabled={saving || uploading}
+                    className="p-2 hover:bg-fg/10 rounded transition-colors"
+                  >
+                    <X className="h-4 w-4 text-fg-muted" />
+                  </button>
+                </div>
+                {ivrAudioPreview && (
+                  <div className="mt-3 pt-3 border-t border-line">
+                    <audio
+                      src={ivrAudioPreview}
+                      controls
+                      className="w-full h-8"
+                    />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <label className="block p-4 rounded-lg border-2 border-dashed border-line hover:border-[#FF9C4B] hover:bg-fg/5 cursor-pointer transition-colors">
+                <input
+                  type="file"
+                  accept="audio/*"
+                  onChange={handleAudioFileSelect}
+                  disabled={saving || uploading}
+                  className="hidden"
+                />
+                <div className="flex items-center justify-center gap-2">
+                  <Upload className="h-4 w-4 text-fg-muted" />
+                  <div className="text-sm">
+                    <p className="font-medium text-fg">
+                      Click to upload audio
+                    </p>
+                    <p className="text-fg-muted">
+                      MP3, WAV, OGG, WebM, AAC (max 15MB)
+                    </p>
+                  </div>
+                </div>
+              </label>
+            )}
           </div>
 
           {/* Device Assignment */}
@@ -359,7 +536,7 @@ export function ConfigureDepartmentDialog({
                         type="checkbox"
                         checked={isAssigned}
                         onChange={() => handleToggleDevice(device.id)}
-                        disabled={saving || deleting}
+                        disabled={saving || deleting || uploading}
                         className="h-4 w-4 rounded border-line text-[#FF9C4B] focus:ring-[#FF9C4B]"
                       />
                       <div className="flex-1">
@@ -389,7 +566,7 @@ export function ConfigureDepartmentDialog({
               type="button"
               variant="outline"
               onClick={handleDelete}
-              disabled={saving || deleting}
+              disabled={saving || deleting || uploading}
               className="text-red-400 hover:bg-red-500/10 hover:border-red-500/30"
             >
               <Trash2 className="h-4 w-4 mr-2" />
@@ -400,16 +577,16 @@ export function ConfigureDepartmentDialog({
               type="button"
               variant="outline"
               onClick={onClose}
-              disabled={saving || deleting}
+              disabled={saving || deleting || uploading}
             >
               Cancel
             </Button>
             <Button
               type="button"
               onClick={handleSave}
-              disabled={saving || deleting || !name.trim()}
+              disabled={saving || deleting || uploading || !name.trim()}
             >
-              {saving ? "Saving..." : "Save Changes"}
+              {uploading ? "Uploading..." : saving ? "Saving..." : "Save Changes"}
             </Button>
           </div>
         </div>
