@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { AuthProvider } from "@/lib/auth-context";
 import { ThemeProvider } from "@/lib/theme";
+import { NotificationProvider } from "@/lib/notifications";
 import SmoothScroll from "@/components/smooth-scroll";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -20,7 +21,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={client}>
       <ThemeProvider>
         <AuthProvider>
-          <SmoothScroll>{children}</SmoothScroll>
+          <NotificationProvider>
+            <SmoothScroll>{children}</SmoothScroll>
+          </NotificationProvider>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>

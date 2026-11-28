@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { GitBranch, Plus, RefreshCw, Settings as SettingsIcon, Phone, Edit2, Save, X } from "lucide-react";
+import { GitBranch, Plus, RefreshCw, Settings as SettingsIcon, Phone, Edit2, Save, X, Upload } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { useNotification } from "@/lib/notifications";
 import { tokenStore } from "@/lib/api";
 import { Loader3D } from "@/components/ui/loader-3d";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,7 @@ interface Phone {
 export default function IVRPage() {
   const { user } = useAuth();
   const router = useRouter();
+  const { addToast } = useNotification();
   const [loading, setLoading] = useState(true);
   const [phones, setPhones] = useState<Phone[]>([]);
   const [selectedPhone, setSelectedPhone] = useState<Phone | null>(null);
@@ -53,6 +55,10 @@ export default function IVRPage() {
   const [nicknameValue, setNicknameValue] = useState("");
   const [showAddDepartment, setShowAddDepartment] = useState(false);
   const [configuringDepartment, setConfiguringDepartment] = useState<Department | null>(null);
+  const [ivrMenuAudioFile, setIvrMenuAudioFile] = useState<File | null>(null);
+  const [ivrMenuAudioPreview, setIvrMenuAudioPreview] = useState<string | null>(null);
+  const [uploadingIvrAudio, setUploadingIvrAudio] = useState(false);
+  const [ivrAudioUploaded, setIvrAudioUploaded] = useState(false);
 
   useEffect(() => {
     console.log("👤 Current user:", user);
@@ -174,7 +180,12 @@ export default function IVRPage() {
       setDevices(result.devices || []);
     } catch (error) {
       console.error("Failed to sync devices:", error);
-      alert("Failed to sync devices. Please try again.");
+      addToast({
+        type: "error",
+        title: "Sync Failed",
+        message: "Failed to sync devices. Please try again.",
+        duration: 5000,
+      });
     } finally {
       setSyncing(false);
     }
@@ -202,7 +213,12 @@ export default function IVRPage() {
       setEditingNickname(null);
     } catch (error) {
       console.error("Failed to save nickname:", error);
-      alert("Failed to save nickname. Please try again.");
+      addToast({
+        type: "error",
+        title: "Failed to Save",
+        message: "Failed to save nickname. Please try again.",
+        duration: 5000,
+      });
     }
   };
 
@@ -228,7 +244,95 @@ export default function IVRPage() {
       ));
     } catch (error) {
       console.error("Failed to toggle IVR:", error);
-      alert("Failed to update IVR setting. Please try again.");
+      addToast({
+        type: "error",
+        title: "Failed to Update",
+        message: "Failed to update IVR setting. Please try again.",
+        duration: 5000,
+      });
+    }
+  };
+
+  const handleIvrMenuAudioSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const validTypes = ["audio/mpeg", "audio/wav", "audio/ogg", "audio/webm", "audio/aac"];
+    const maxSize = 15 * 1024 * 1024;
+
+    if (!validTypes.includes(file.type)) {
+      addToast({
+        type: "error",
+        title: "Invalid File Type",
+        message: "Please upload a valid audio file (MP3, WAV, OGG, WebM, or AAC)",
+        duration: 5000,
+      });
+      return;
+    }
+
+    if (file.size > maxSize) {
+      addToast({
+        type: "error",
+        title: "File Too Large",
+        message: "Audio file must be smaller than 15MB",
+        duration: 5000,
+      });
+      return;
+    }
+
+    setIvrMenuAudioFile(file);
+    const preview = URL.createObjectURL(file);
+    setIvrMenuAudioPreview(preview);
+  };
+
+  const removeIvrMenuAudio = () => {
+    if (ivrMenuAudioPreview) {
+      URL.revokeObjectURL(ivrMenuAudioPreview);
+    }
+    setIvrMenuAudioFile(null);
+    setIvrMenuAudioPreview(null);
+  };
+
+  const uploadIvrMenuAudio = async () => {
+    if (!selectedPhone || !ivrMenuAudioFile) return;
+
+    try {
+      setUploadingIvrAudio(true);
+      const token = tokenStore.access;
+      const formData = new FormData();
+      formData.append("audio", ivrMenuAudioFile);
+
+      const response = await fetch(`/api/phones/${selectedPhone.id}/ivr-menu-audio/upload`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Failed to upload audio: ${errorText}`);
+      }
+
+      addToast({
+        type: "success",
+        title: "Audio Uploaded Successfully",
+        message: "Your IVR menu audio has been uploaded and is now active",
+        duration: 5000,
+      });
+
+      setIvrAudioUploaded(true);
+      // Keep the file shown but clear the file input
+      setIvrMenuAudioFile(null);
+    } catch (error) {
+      console.error("Failed to upload IVR menu audio:", error);
+      addToast({
+        type: "error",
+        title: "Upload Failed",
+        message: error instanceof Error ? error.message : "Failed to upload audio. Please try again.",
+        duration: 5000,
+      });
+    } finally {
+      setUploadingIvrAudio(false);
     }
   };
 
@@ -322,6 +426,113 @@ export default function IVRPage() {
               </button>
             </div>
           </div>
+
+          {/* IVR Menu Audio Upload - Only show if IVR is enabled */}
+          {selectedPhone.ivr_enabled && (
+            <div className="bg-surface-elevated rounded-xl p-6 border border-line">
+              <h3 className="text-lg font-semibold text-fg flex items-center gap-2 mb-2">
+                <Upload className="h-5 w-5" />
+                IVR Menu Audio
+              </h3>
+              <p className="text-sm text-fg-muted mb-4">
+                Upload custom audio that plays when callers reach the IVR menu (e.g., "Press 1 for Sales, Press 2 for Support")
+              </p>
+
+              {ivrAudioUploaded && !ivrMenuAudioFile ? (
+                <div className="p-4 rounded-lg bg-[#34b778]/10 border border-[#34b778]/30">
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                      <p className="font-medium text-fg">✓ Audio Uploaded</p>
+                      <p className="text-sm text-fg-muted">Your custom IVR menu audio is active</p>
+                    </div>
+                    <button
+                      onClick={() => {
+                        setIvrAudioUploaded(false);
+                        removeIvrMenuAudio();
+                      }}
+                      disabled={uploadingIvrAudio}
+                      className="p-2 hover:bg-fg/10 rounded transition-colors text-fg-muted hover:text-fg"
+                      title="Replace audio"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                  <div className="mt-3 pt-3 border-t border-line">
+                    <audio
+                      src={`/api/phones/${selectedPhone.id}/ivr-menu-audio`}
+                      controls
+                      className="w-full h-8"
+                    />
+                  </div>
+                </div>
+              ) : ivrMenuAudioFile ? (
+                <div className="p-4 rounded-lg bg-[#34b778]/10 border border-[#34b778]/30">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="font-medium text-fg">{ivrMenuAudioFile.name}</p>
+                      <p className="text-sm text-fg-muted">
+                        {(ivrMenuAudioFile.size / 1024 / 1024).toFixed(2)} MB
+                      </p>
+                    </div>
+                    <button
+                      onClick={removeIvrMenuAudio}
+                      disabled={uploadingIvrAudio}
+                      className="p-2 hover:bg-fg/10 rounded transition-colors"
+                    >
+                      <X className="h-4 w-4 text-fg-muted" />
+                    </button>
+                  </div>
+                  {ivrMenuAudioPreview && (
+                    <div className="mt-3 pt-3 border-t border-line">
+                      <audio
+                        src={ivrMenuAudioPreview}
+                        controls
+                        className="w-full h-8"
+                      />
+                    </div>
+                  )}
+                  <div className="mt-4 flex gap-3">
+                    <Button
+                      onClick={uploadIvrMenuAudio}
+                      disabled={uploadingIvrAudio}
+                      size="sm"
+                    >
+                      {uploadingIvrAudio ? "Uploading..." : "Upload Audio"}
+                    </Button>
+                    <Button
+                      onClick={removeIvrMenuAudio}
+                      disabled={uploadingIvrAudio}
+                      variant="outline"
+                      size="sm"
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <label className="block p-4 rounded-lg border-2 border-dashed border-line hover:border-[#FF9C4B] hover:bg-fg/5 cursor-pointer transition-colors">
+                  <input
+                    type="file"
+                    accept="audio/*"
+                    onChange={handleIvrMenuAudioSelect}
+                    disabled={uploadingIvrAudio}
+                    className="hidden"
+                  />
+                  <div className="flex items-center justify-center gap-2">
+                    <Upload className="h-4 w-4 text-fg-muted" />
+                    <div className="text-sm">
+                      <p className="font-medium text-fg">
+                        Click to upload audio
+                      </p>
+                      <p className="text-fg-muted">
+                        MP3, WAV, OGG, WebM, AAC (max 15MB)
+                      </p>
+                    </div>
+                  </div>
+                </label>
+              )}
+            </div>
+          )}
 
           {/* Devices Section */}
           <div className="bg-surface-elevated rounded-xl p-6 border border-line">
