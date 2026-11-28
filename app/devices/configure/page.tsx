@@ -174,43 +174,44 @@ function ConfigureContent() {
           {/* Left column */}
           <div className="flex w-full flex-col gap-8 lg:max-w-[986px]">
             {/* Selected device + quantity */}
-            <div className="flex flex-col gap-7 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
+            <div className="flex flex-col gap-5 sm:gap-7 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
               <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-                <div className="flex items-center gap-[21px]">
-                  <div className="relative h-[120px] w-[132px] shrink-0 overflow-hidden rounded-[12px] sm:h-[140px] sm:w-[154px]">
+                <div className="flex items-center gap-4 sm:gap-[21px]">
+                  <div className="relative h-[140px] w-[140px] shrink-0 overflow-hidden rounded-[12px] sm:h-[140px] sm:w-[154px]">
                     <Image src={device.image} alt={device.name} fill className="object-cover" sizes="154px" />
                   </div>
                   <div className="flex flex-col gap-[10px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                    <span className="text-fg/70" style={{ fontSize: "18px", lineHeight: "1.2" }}>
+                    <span className="text-fg/70" style={{ fontSize: "14px", lineHeight: "1.2" }}>
                       Selected device
                     </span>
-                    <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.1" }}>
+                    <span className="text-fg" style={{ fontSize: "20px", lineHeight: "1.1", fontWeight: 500 }}>
                       {device.name}
                     </span>
-                    <span className="text-fg/80" style={{ fontSize: "18px", lineHeight: "1.2" }}>
-                      Device: {formatNaira(device.deviceCost)} (optional) · Service: {formatNaira(device.monthlyService)}/mo
-                    </span>
+                    <div className="flex flex-col gap-1 text-fg/80" style={{ fontSize: "13px", lineHeight: "1.3" }}>
+                      <span>Device: {formatNaira(device.deviceCost)} (optional)</span>
+                      <span>Service: {formatNaira(device.monthlyService)}/mo</span>
+                    </div>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => router.push("/devices")}
-                  className="flex h-[58px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[100px] bg-fg text-surface transition-colors hover:bg-[#FF9C4B] hover:text-white sm:w-[138px]"
-                  style={{ fontFamily: "Arial", fontSize: "20px", letterSpacing: "-0.32px" }}
+                  className="flex h-[48px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[100px] bg-fg text-surface transition-colors hover:bg-[#FF9C4B] hover:text-white sm:h-[52px] sm:w-[130px]"
+                  style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.24px" }}
                 >
-                  <Pencil className="h-6 w-6" />
+                  <Pencil className="h-5 w-5" />
                   Change
                 </button>
               </div>
 
               <div className="h-px w-full bg-fg/10" />
 
-              <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-                <div className="flex flex-col gap-[10px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                  <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.1" }}>
+              <div className="flex flex-col items-start justify-between gap-3 sm:gap-5 sm:flex-row sm:items-center">
+                <div className="flex flex-col gap-1 sm:gap-[10px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
+                  <span className="text-fg" style={{ fontSize: "18px", lineHeight: "1.1", fontWeight: 500 }}>
                     Quantity
                   </span>
-                  <span className="text-fg/70" style={{ fontSize: "18px", lineHeight: "1.2" }}>
+                  <span className="text-fg/70" style={{ fontSize: "13px", lineHeight: "1.2" }}>
                     Number of phones for your business
                   </span>
                 </div>
@@ -228,12 +229,12 @@ function ConfigureContent() {
             >
               <div className="flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-accent" />
-                <h2 className="text-fg font-bold" style={{ fontSize: "22px", letterSpacing: "-0.5px" }}>
+                <h2 className="text-fg font-bold" style={{ fontSize: "18px", letterSpacing: "-0.5px" }}>
                   Organization Details
                 </h2>
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold text-fg">
+                <label className="text-xs sm:text-sm font-semibold text-fg">
                   Organization / Business Name <span className="text-accent">*</span>
                 </label>
                 <input
@@ -243,7 +244,7 @@ function ConfigureContent() {
                   placeholder="e.g. Acme Logistics Ltd"
                   className={inputClass}
                 />
-                <p className="text-fg/60 text-xs sm:text-sm">
+                <p className="text-fg/60" style={{ fontSize: "11px", lineHeight: "1.4" }}>
                   One IP phone is provisioned per organization. You can create or manage multiple organizations under one account.
                 </p>
               </div>
