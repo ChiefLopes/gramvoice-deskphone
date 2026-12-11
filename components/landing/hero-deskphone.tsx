@@ -133,8 +133,7 @@ export default function HeroDeskphone({
           dark
             ? "border-white/15 bg-[#16181F] shadow-[0_24px_0_#0A0B0E,0_36px_70px_rgba(0,0,0,0.75)]"
             : "border-[#161719] bg-[#FFFFFF] shadow-[0_14px_0_#26172E,0_30px_60px_rgba(38,23,46,0.22)]"
-        }`}
-      >
+        }`}>
         {/* Top Hardware Bezel Strip */}
         <div className="mb-3.5 flex items-center justify-between px-1">
           <div className="flex items-center gap-2">
@@ -142,8 +141,7 @@ export default function HeroDeskphone({
             <span
               className={`font-display text-xs font-extrabold tracking-tight ${
                 dark ? "text-white" : "text-[#161719]"
-              }`}
-            >
+              }`}>
               GRAMVOICE
             </span>
             <span className="rounded-md bg-[#0C513F] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
@@ -175,7 +173,11 @@ export default function HeroDeskphone({
                   initial={{ opacity: 0, scale: 0.75 }}
                   animate={{ opacity: [0.65, 0], scale: [0.85, 1.35] }}
                   exit={{ opacity: 0 }}
-                  transition={{ repeat: Infinity, duration: 1.4, ease: "easeOut" }}
+                  transition={{
+                    repeat: Infinity,
+                    duration: 1.4,
+                    ease: "easeOut",
+                  }}
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-2 left-1/2 h-14 w-14 -translate-x-1/2 rounded-full border-2 border-[#FF9C4B]"
                 />
@@ -186,8 +188,7 @@ export default function HeroDeskphone({
             <div
               className={`relative flex h-full w-full flex-col items-center justify-center rounded-2xl p-2 ${
                 dark ? "bg-[#0B0C10]" : "bg-[#FAF6F3]"
-              }`}
-            >
+              }`}>
               {/* Sculpted Orange Handset */}
               <motion.button
                 type="button"
@@ -205,8 +206,7 @@ export default function HeroDeskphone({
                     : { y: 0, rotate: 0, scale: 1 }
                 }
                 transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                className="relative flex h-[220px] w-full max-w-[82px] cursor-pointer flex-col items-center justify-between rounded-[26px] border-2 border-[#161719] bg-gradient-to-b from-[#FFAD66] via-[#FF9C4B] to-[#E88A3F] p-2.5 shadow-[0_10px_20px_rgba(209,120,51,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C513F]"
-              >
+                className="relative flex h-[220px] w-full max-w-[82px] cursor-pointer flex-col items-center justify-between rounded-[26px] border-2 border-[#161719] bg-gradient-to-b from-[#FFAD66] via-[#FF9C4B] to-[#E88A3F] p-2.5 shadow-[0_10px_20px_rgba(209,120,51,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0C513F]">
                 {/* Earpiece grille */}
                 <div className="flex flex-col items-center gap-1 pt-1">
                   <span className="h-1 w-7 rounded-full bg-[#161719]/25" />
@@ -228,8 +228,7 @@ export default function HeroDeskphone({
               <span
                 className={`mt-2 text-center font-mono text-[10px] font-semibold ${
                   dark ? "text-white/55" : "text-[#67676A]"
-                }`}
-              >
+                }`}>
                 {handsetLifted ? "Handset lifted" : "Hover or tap"}
               </span>
             </div>
@@ -247,17 +246,17 @@ export default function HeroDeskphone({
                       ? activeRoute.label
                       : "Line 1"
                     : callState === "connecting"
-                    ? "Connecting to Lagos HQ..."
-                    : muted
-                    ? "Mic Muted"
-                    : "Crystal HD Voice Active"}
+                      ? "Connecting to Lagos HQ..."
+                      : muted
+                        ? "Mic Muted"
+                        : "Crystal HD Voice Active"}
                 </span>
                 <span className="font-mono tabular-nums text-[#FF9C4B]">
                   {callState === "active"
                     ? formatTimer(elapsed)
                     : callState === "connecting"
-                    ? "Dialing"
-                    : "Ready"}
+                      ? "Dialing"
+                      : "Ready"}
                 </span>
               </div>
 
@@ -270,8 +269,7 @@ export default function HeroDeskphone({
                     type="button"
                     aria-label="Backspace digit"
                     onClick={handleBackspace}
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white active:scale-90"
-                  >
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-white/60 transition-colors hover:bg-white/10 hover:text-white active:scale-90">
                     <Delete className="h-3.5 w-3.5" />
                   </button>
                 )}
@@ -327,10 +325,9 @@ export default function HeroDeskphone({
                       selected
                         ? "bg-[#0C513F] text-white"
                         : dark
-                        ? "bg-white/10 text-white/80 hover:bg-white/15"
-                        : "bg-[#FAF6F3] text-[#161719] ring-1 ring-[#E4DFDA] hover:bg-[#FF9C4B]/15"
-                    }`}
-                  >
+                          ? "bg-white/10 text-white/80 hover:bg-white/15"
+                          : "bg-[#FAF6F3] text-[#161719] ring-1 ring-[#E4DFDA] hover:bg-[#FF9C4B]/15"
+                    }`}>
                     {route.label}
                   </button>
                 );
@@ -351,10 +348,9 @@ export default function HeroDeskphone({
                       pressed
                         ? "border-[#FF9C4B] bg-[#FF9C4B] text-[#161719]"
                         : dark
-                        ? "border-white/10 bg-[#22252E] text-white shadow-[0_2px_0_#090A0D] hover:bg-[#2B2F3A]"
-                        : "border-[#E4DFDA] bg-[#FAF6F3] text-[#161719] shadow-[0_2px_0_#D0CAC4] hover:bg-white"
-                    }`}
-                  >
+                          ? "border-white/10 bg-[#22252E] text-white shadow-[0_2px_0_#090A0D] hover:bg-[#2B2F3A]"
+                          : "border-[#E4DFDA] bg-[#FAF6F3] text-[#161719] shadow-[0_2px_0_#D0CAC4] hover:bg-white"
+                    }`}>
                     <span className="font-mono text-xs font-bold leading-none">
                       {digit}
                     </span>
@@ -379,11 +375,14 @@ export default function HeroDeskphone({
                   muted
                     ? "border-[#26172E] bg-[#26172E] text-white"
                     : dark
-                    ? "border-white/10 bg-[#22252E] text-white/80 hover:bg-[#2B2F3A]"
-                    : "border-[#E4DFDA] bg-[#FAF6F3] text-[#161719] hover:bg-white"
-                }`}
-              >
-                {muted ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+                      ? "border-white/10 bg-[#22252E] text-white/80 hover:bg-[#2B2F3A]"
+                      : "border-[#E4DFDA] bg-[#FAF6F3] text-[#161719] hover:bg-white"
+                }`}>
+                {muted ? (
+                  <MicOff className="h-4 w-4" />
+                ) : (
+                  <Mic className="h-4 w-4" />
+                )}
               </motion.button>
 
               <motion.button
@@ -394,8 +393,7 @@ export default function HeroDeskphone({
                   callState === "idle"
                     ? "bg-[#0C513F] text-white hover:bg-[#093e30]"
                     : "bg-[#EF4444] text-white hover:bg-[#dc2626]"
-                }`}
-              >
+                }`}>
                 {callState === "idle" ? (
                   <>
                     <Phone className="h-3.5 w-3.5" />
@@ -413,15 +411,16 @@ export default function HeroDeskphone({
                 type="button"
                 whileTap={{ scale: 0.94 }}
                 onClick={() => setSpeaker((s) => !s)}
-                aria-label={speaker ? "Switch to handset" : "Switch to speakerphone"}
+                aria-label={
+                  speaker ? "Switch to handset" : "Switch to speakerphone"
+                }
                 className={`flex h-10 items-center justify-center rounded-xl border transition-colors ${
                   speaker
                     ? "border-[#FF9C4B] bg-[#FF9C4B]/20 text-[#A85F28] dark:text-[#FF9C4B]"
                     : dark
-                    ? "border-white/10 bg-[#22252E] text-white/80 hover:bg-[#2B2F3A]"
-                    : "border-[#E4DFDA] bg-[#FAF6F3] text-[#161719] hover:bg-white"
-                }`}
-              >
+                      ? "border-white/10 bg-[#22252E] text-white/80 hover:bg-[#2B2F3A]"
+                      : "border-[#E4DFDA] bg-[#FAF6F3] text-[#161719] hover:bg-white"
+                }`}>
                 {speaker ? (
                   <Volume2 className="h-4 w-4" />
                 ) : (
