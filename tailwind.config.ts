@@ -37,6 +37,8 @@ const config: Config = {
           DEFAULT: "rgb(var(--accent) / <alpha-value>)",
           success: "rgb(var(--accent-success) / <alpha-value>)",
           info: "rgb(var(--accent-info) / <alpha-value>)",
+          forest: "rgb(var(--accent-forest) / <alpha-value>)",
+          plum: "rgb(var(--accent-plum) / <alpha-value>)",
         },
         line: {
           DEFAULT: "rgb(var(--line) / <alpha-value>)",
@@ -63,6 +65,8 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
         // Theme-dependent: a 40%-black card shadow is right on near-black but

@@ -56,6 +56,8 @@
   --accent: 168 95 40;        /* #A85F28, 4.85:1 on white */
   --accent-success: 4 120 87; /* #047857, 5.48:1 */
   --accent-info: 14 116 144;  /* #0E7490, 5.36:1 */
+  --accent-forest: 12 81 63;  /* #0C513F — Chow-inspired deep forest green */
+  --accent-plum: 38 23 46;    /* #26172E — Espresso plum for bold editorial badges */
 }
 
 :root[data-theme="dark"],
@@ -74,6 +76,8 @@
   --accent: 255 156 75;        /* #FF9C4B */
   --accent-success: 52 211 153; /* #34D399 */
   --accent-info: 34 211 238;    /* #22D3EE */
+  --accent-forest: 12 81 63;    /* #0C513F */
+  --accent-plum: 38 23 46;      /* #26172E */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -92,6 +96,8 @@
     --accent: 255 156 75;
     --accent-success: 52 211 153;
     --accent-info: 34 211 238;
+    --accent-forest: 12 81 63;
+    --accent-plum: 38 23 46;
   }
 }
 
@@ -101,6 +107,26 @@
    transparent over artwork, and the overlay site header must stay fully
    see-through. Painting a background here would break those. */
 [data-surface="dark"] {
+  color: rgb(var(--fg));
+}
+
+[data-surface="light"] {
+  --surface: 255 255 255;
+  --surface-raised: 250 246 243;
+  --surface-sunken: 241 237 233;
+  --surface-elevated: 255 255 255;
+  --fg: 22 23 25;
+  --fg-muted: 103 103 106;
+  --line: 228 223 218;
+  --line-strong: 208 202 196;
+  --overlay: 0 0 0;
+  --shadow-card: 0 1px 2px rgb(22 23 25 / 0.04), 0 4px 16px rgb(22 23 25 / 0.07);
+  --shadow-feature: 0 2px 4px rgb(22 23 25 / 0.03), 0 12px 32px rgb(22 23 25 / 0.08);
+  --accent: 168 95 40;
+  --accent-success: 4 120 87;
+  --accent-info: 14 116 144;
+  --accent-forest: 12 81 63;
+  --accent-plum: 38 23 46;
   color: rgb(var(--fg));
 }
 

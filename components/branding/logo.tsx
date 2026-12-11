@@ -27,6 +27,7 @@ function ThemedImage({
   height,
   className,
   priority,
+  forceSurface,
 }: {
   light: string;
   dark: string;
@@ -35,7 +36,32 @@ function ThemedImage({
   height: number;
   className?: string;
   priority?: boolean;
+  forceSurface?: "light" | "dark";
 }) {
+  if (forceSurface === "light") {
+    return (
+      <Image
+        src={light}
+        alt={alt}
+        width={width}
+        height={height}
+        className={className}
+        priority={priority}
+      />
+    );
+  }
+  if (forceSurface === "dark") {
+    return (
+      <Image
+        src={dark}
+        alt={alt}
+        width={width}
+        height={height}
+        className={className}
+        priority={priority}
+      />
+    );
+  }
   return (
     <>
       <Image
@@ -100,11 +126,13 @@ export function NavLogo({
   width = 220,
   height = 45,
   priority,
+  forceSurface,
 }: {
   className?: string;
   width?: number;
   height?: number;
   priority?: boolean;
+  forceSurface?: "light" | "dark";
 }) {
   return (
     <ThemedImage
@@ -115,6 +143,7 @@ export function NavLogo({
       height={height}
       className={className}
       priority={priority}
+      forceSurface={forceSurface}
     />
   );
 }

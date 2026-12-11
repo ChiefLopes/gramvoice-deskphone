@@ -6,7 +6,7 @@ import AddressInput from "@/components/address-input";
 import { saveServiceLocation } from "@/lib/service-location";
 
 /** The hero's "Enter business delivery address" bar. Saves the address and opens the devices page. */
-export default function AddressSearch() {
+export default function AddressSearch({ className }: { className?: string }) {
   const router = useRouter();
   const [value, setValue] = useState("");
   const [note, setNote] = useState("");
@@ -23,7 +23,7 @@ export default function AddressSearch() {
   };
 
   return (
-    <form onSubmit={submit} className="mx-auto w-full max-w-[690px]">
+    <form onSubmit={submit} className={className ?? "mx-auto w-full max-w-[690px]"}>
       <div
         className="animate-fade-in-up flex flex-col gap-2 rounded-2xl border-[0.5px] border-line bg-surface-raised p-2 sm:flex-row sm:items-center sm:gap-0 sm:rounded-[20px] sm:p-0"
         style={{ minHeight: "72px", animationDelay: "0.55s" }}
