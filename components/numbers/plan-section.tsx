@@ -62,8 +62,8 @@ export default function PlanSection({
   const expiredMonthly = plan.type === "monthly" && !plan.active;
 
   const card = (selected: boolean) =>
-    cn("flex flex-col gap-2 rounded-[12px] p-4", selected ? "border border-[#FF9C4B] bg-surface-elevated" : "bg-surface-elevated");
-  const btn = "h-9 rounded-[8px] px-4 text-[12px] font-semibold transition-colors disabled:opacity-50";
+    cn("flex flex-col gap-2 rounded-2xl border-2 p-4", selected ? "border-[#161719] bg-[#FF9C4B]/15 dark:border-brand" : "border-line bg-surface-elevated");
+  const btn = "toon-btn toon-btn-sm";
 
   return (
     <div className="border-t border-line px-5 py-5 sm:px-8">
@@ -73,10 +73,10 @@ export default function PlanSection({
         {/* Monthly Unlimited */}
         <div className={card(activeMonthly)}>
           <div className="flex items-center justify-between">
-            <p className="text-[14px] font-semibold text-fg">Monthly Unlimited</p>
+            <p className="text-[15px] font-bold text-fg">Monthly Unlimited</p>
             {activeMonthly && <Check className="h-4 w-4 text-accent" />}
           </div>
-          <p className="text-[18px] font-bold text-fg">{fee}<span className="text-[12px] font-normal text-fg-muted"> / month</span></p>
+          <p className="toon-title text-xl">{fee}<span className="text-[12px] font-normal text-fg-muted"> / month</span></p>
           <p className="text-[12px] text-fg-muted">Unlimited outbound calls to Nigerian numbers.</p>
           {activeMonthly ? (
             <>
@@ -93,10 +93,10 @@ export default function PlanSection({
           ) : (
             <>
               {expiredMonthly && (
-                <p className="text-[12px] text-red-400">Expired {when(plan.expires_at)} — outbound calls are off.</p>
+                <p className="text-[12px] text-red-700 dark:text-red-400">Expired {when(plan.expires_at)} — outbound calls are off.</p>
               )}
               <button type="button" disabled={busy || !rates} onClick={() => choose.mutate({ plan: "monthly" })}
-                className={cn(btn, "bg-[#FF9C4B] text-fg hover:opacity-90")}>
+                className={cn(btn, "toon-btn-primary")}>
                 {choose.isPending && choose.variables?.plan === "monthly"
                   ? <Loader2 className="mx-auto h-4 w-4 animate-spin" />
                   : expiredMonthly ? `Renew for ${fee}` : `Subscribe for ${fee}`}
@@ -108,10 +108,10 @@ export default function PlanSection({
         {/* Pay As You Go */}
         <div className={card(plan.type === "payg")}>
           <div className="flex items-center justify-between">
-            <p className="text-[14px] font-semibold text-fg">Pay As You Go</p>
+            <p className="text-[15px] font-bold text-fg">Pay As You Go</p>
             {plan.type === "payg" && <Check className="h-4 w-4 text-accent" />}
           </div>
-          <p className="text-[18px] font-bold text-fg">{perMin}</p>
+          <p className="toon-title text-xl">{perMin}</p>
           <p className="text-[12px] text-fg-muted">No monthly fee. Outbound calls are charged from your wallet by the second, and need a balance to dial.</p>
           {plan.type === "payg" ? (
             <p className="text-[12px] text-fg">Current plan</p>
@@ -122,14 +122,14 @@ export default function PlanSection({
               </p>
               <div className="flex gap-2">
                 <button type="button" disabled={busy} onClick={() => choose.mutate({ plan: "payg", confirm_forfeit: true })}
-                  className={cn(btn, "bg-fg text-surface hover:bg-fg/90")}>Switch anyway</button>
-                <button type="button" onClick={() => setConfirmSwitch(false)} className={cn(btn, "text-fg/80 hover:text-fg")}>Cancel</button>
+                  className={cn(btn, "toon-btn-plain")}>Switch anyway</button>
+                <button type="button" onClick={() => setConfirmSwitch(false)} className={"px-3 text-xs font-bold text-fg-muted hover:text-fg"}>Cancel</button>
               </div>
             </div>
           ) : (
             <button type="button" disabled={busy || !rates}
               onClick={() => (activeMonthly ? setConfirmSwitch(true) : choose.mutate({ plan: "payg" }))}
-              className={cn(btn, "bg-fg text-surface hover:bg-fg/90")}>
+              className={cn(btn, "toon-btn-plain")}>
               {choose.isPending && choose.variables?.plan === "payg"
                 ? <Loader2 className="mx-auto h-4 w-4 animate-spin" />
                 : "Use Pay As You Go"}
@@ -143,7 +143,7 @@ export default function PlanSection({
           No plan chosen yet — calls from this line aren&apos;t being charged. Pick a plan above.
         </p>
       )}
-      {error && <p className="mt-3 text-[12px] text-red-400">{error}</p>}
+      {error && <p className="mt-3 text-[12px] text-red-700 dark:text-red-400">{error}</p>}
     </div>
   );
 }

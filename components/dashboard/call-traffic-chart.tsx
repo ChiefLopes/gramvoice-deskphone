@@ -20,10 +20,10 @@ export default function CallTrafficChart({
   const change = traffic?.changePct;
 
   return (
-    <div className="flex flex-col rounded-[12px] bg-surface-raised p-5">
+    <div className="flex flex-col toon-card p-5">
       <div className="flex items-center gap-2 pb-3">
-        <TrendingUp className="h-[14px] w-[14px] text-[rgba(210,210,210,0.8)]" />
-        <span className="text-[12px] leading-4 text-[rgba(210,210,210,0.8)]">Call Traffic &amp; Minutes</span>
+        <span className="toon-icon h-8 w-8 rounded-lg"><TrendingUp className="h-4 w-4" /></span>
+        <span className="text-[13px] font-bold text-fg">Call Traffic &amp; Minutes</span>
       </div>
 
       <div className="flex items-start justify-between pb-6">
@@ -31,18 +31,18 @@ export default function CallTrafficChart({
           <div className="flex flex-col gap-0.5">
             <div className="flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-fg/90" />
-              <span className="text-[11px] leading-[16.5px] text-fg-muted">Last 24h</span>
+              <span className="text-xs text-fg-muted">Last 24h</span>
             </div>
             {loading || !traffic ? (
               <Skeleton className="h-8 w-28" />
             ) : (
-              <span className="text-[24px] leading-8 tracking-[-0.6px] text-fg">{mins(traffic.todayMinutes)}</span>
+              <span className="toon-title text-2xl leading-8">{mins(traffic.todayMinutes)}</span>
             )}
           </div>
           <div className="flex flex-col gap-0.5">
             <div className="flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-fg-muted/60" />
-              <span className="text-[11px] leading-[16.5px] text-fg-muted/70">Previous 24h</span>
+              <span className="text-xs text-fg-muted">Previous 24h</span>
             </div>
             {loading || !traffic ? (
               <Skeleton className="h-8 w-28" />
@@ -65,7 +65,7 @@ export default function CallTrafficChart({
         )}
       </div>
 
-      <div className="border-t-[0.3px] border-[rgba(210,210,210,0.2)] pt-4">
+      <div className="border-t border-line pt-4">
         {loading || !traffic ? (
           <Skeleton className="h-[200px] w-full" />
         ) : (
@@ -81,8 +81,8 @@ export default function CallTrafficChart({
                     title={`${b.label} · ${Math.round(b.minutes)} min · ${b.calls} ${b.calls === 1 ? "call" : "calls"}`}
                   >
                     <div
-                      className={`w-full max-w-[14px] rounded-t-[2px] transition-colors ${
-                        isPeak ? "bg-[#FF9C4B]" : "bg-fg/10 hover:bg-fg/25"
+                      className={`w-full max-w-[14px] rounded-t-[4px] transition-colors ${
+                        isPeak ? "bg-[#FF9C4B]" : "bg-[#0C513F]/75 hover:bg-[#0C513F] dark:bg-white/25 dark:hover:bg-white/40"
                       }`}
                       style={{ height: b.minutes > 0 ? `${height}%` : "2px", opacity: b.minutes > 0 ? 1 : 0.5 }}
                     />
@@ -90,7 +90,7 @@ export default function CallTrafficChart({
                 );
               })}
               {empty && (
-                <p className="absolute inset-0 flex items-center justify-center text-[13px] text-fg-muted/70">
+                <p className="absolute inset-0 flex items-center justify-center text-[13px] text-fg-muted">
                   No calls in the last 24 hours
                 </p>
               )}
@@ -104,7 +104,7 @@ export default function CallTrafficChart({
                     i % 4 === 0 ? "" : i % 2 === 0 ? "hidden sm:flex" : "invisible"
                   }`}
                 >
-                  <span className="whitespace-nowrap text-[10px] leading-[15px] text-[rgba(210,210,210,0.8)]">
+                  <span className="whitespace-nowrap text-xs text-fg-muted">
                     {b.label}
                   </span>
                 </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import {
   animate,
   AnimatePresence,
-  motion,
+  m,
   useInView,
 } from "framer-motion";
 import {
@@ -121,23 +121,19 @@ export default function TestimonialsSection({
   const [index, setIndex] = useState(0);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const [prefersReduced, setPrefersReduced] = useState(false);
   const isDark = surface === "dark";
 
   const current = TESTIMONIALS[index];
-  const autoAdvanceActive = !isPaused && playingId === null;
+  const autoAdvanceActive = !isPaused && playingId === null && !prefersReduced;
 
   useEffect(() => {
-    if (!autoAdvanceActive) return;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % TESTIMONIALS.length);
-    }, 3600);
-    return () => clearInterval(timer);
-  }, [autoAdvanceActive]);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReduced(mq.matches);
+    const onChange = () => setPrefersReduced(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   const selectCity = (i: number) => {
     setPlayingId(null);
@@ -228,7 +224,7 @@ export default function TestimonialsSection({
                   : "border-[#161719] bg-[#0C513F] text-white shadow-[0_5px_0_#161719]"
               }`}
             >
-              <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-[#34D399]">
+              <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-bold text-white">
                 Uptime guarantee
               </span>
               <p className="mt-2 font-mono text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
@@ -245,7 +241,7 @@ export default function TestimonialsSection({
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left: Tilted Editorial Photo Frame with Nigerian Business Locations */}
           <div className="relative mx-auto w-full max-w-[460px] lg:col-span-5 lg:mx-0">
-            <motion.div
+            <m.div
               whileHover={{ rotate: 0, scale: 1.01 }}
               transition={{ type: "spring", stiffness: 220, damping: 20 }}
               style={{ rotate: -2 }}
@@ -259,7 +255,7 @@ export default function TestimonialsSection({
                 {TESTIMONIALS.map((item, i) => {
                   const isActive = i === index;
                   return (
-                    <motion.div
+                    <m.div
                       key={item.id}
                       initial={false}
                       animate={{
@@ -274,11 +270,10 @@ export default function TestimonialsSection({
                         src={item.image}
                         alt={`GramVoice Deskphone in ${item.city}`}
                         fill
-                        priority
                         sizes="(max-width: 1024px) 100vw, 460px"
                         className="object-cover"
                       />
-                    </motion.div>
+                    </m.div>
                   );
                 })}
                 <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
@@ -289,20 +284,23 @@ export default function TestimonialsSection({
                   </span>
                 </div>
 
-                {/* Live Auto-Cycle Progress Bar */}
+                {/* Live Auto-Cycle Progress Bar — drives index advance on completion */}
                 {autoAdvanceActive && (
                   <div className="absolute bottom-0 left-0 right-0 z-10 h-1 bg-white/20">
-                    <motion.div
+                    <m.div
                       key={current.id}
                       initial={{ width: "0%" }}
                       animate={{ width: "100%" }}
                       transition={{ duration: 3.6, ease: "linear" }}
+                      onAnimationComplete={() => {
+                        setIndex((i) => (i + 1) % TESTIMONIALS.length);
+                      }}
                       className="h-full bg-[#FF9C4B]"
                     />
                   </div>
                 )}
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Interactive Nigerian City Pill Switcher + Pause/Resume Control */}
             <div className="mt-5 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
@@ -381,7 +379,7 @@ export default function TestimonialsSection({
               {/* Active Front Story Card (simultaneous overlap — zero blank flash) */}
               <div className="relative z-10 grid grid-cols-1 grid-rows-1">
                 <AnimatePresence initial={false} mode="popLayout">
-                  <motion.div
+                  <m.div
                     key={current.id}
                     initial={{ opacity: 0, x: 24, scale: 0.98 }}
                     animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -425,7 +423,7 @@ export default function TestimonialsSection({
                       </span>
                       <span className="flex items-end gap-0.5" aria-hidden="true">
                         {[6, 11, 8, 13, 7].map((h, i) => (
-                          <motion.span
+                          <m.span
                             key={i}
                             animate={
                               playingId === current.id
@@ -501,7 +499,7 @@ export default function TestimonialsSection({
                       </button>
                     </div>
                   </div>
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
             </div>

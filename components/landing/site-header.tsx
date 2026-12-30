@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
 import { NavLogo } from "@/components/branding/logo";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { useTheme } from "@/lib/theme";
 
 // Hash targets are anchored to "/" so the nav works from every page, not just
@@ -19,32 +18,13 @@ const navLinks = [
   { href: "/contact", label: "Contact Us" },
 ];
 
-/**
- * `onDark` pins the header to dark tokens regardless of the device theme. Only
- * the landing page needs it: there the header floats over a dark hero band in
- * both themes. Every other page that uses the overlay variant sits on the
- * ordinary page ground, so the header must follow the theme.
- */
-export default function SiteHeader({
-  sticky = false,
-  onDark = false,
-  surface,
-  onSurfaceChange,
-}: {
-  sticky?: boolean;
-  onDark?: boolean;
-  surface?: "light" | "dark";
-  onSurfaceChange?: (next: "light" | "dark") => void;
-}) {
+/** Fixed site header. Transparent at the top of the page, a floating pill once scrolled. */
+export default function SiteHeader() {
   const pathname = usePathname();
-  const { setPreference } = useTheme();
+  const { resolved: surface, setPreference } = useTheme();
+  const onDark = surface === "dark";
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-
-  const handleSurfaceSwitch = (next: "light" | "dark") => {
-    setPreference(next);
-    onSurfaceChange?.(next);
-  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -67,22 +47,16 @@ export default function SiteHeader({
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const isFloating = sticky && scrolled;
-
   return (
     <header
       data-surface={onDark ? "dark" : "light"}
-      className={
-        sticky
-          ? `fixed top-0 z-50 w-full px-3 sm:px-6 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-              isFloating ? "pt-3" : "pt-0"
-            }`
-          : "absolute top-0 z-50 w-full px-3 sm:px-6"
-      }
+      className={`fixed top-0 z-50 w-full px-3 sm:px-6 transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        scrolled ? "pt-3" : "pt-0"
+      }`}
     >
       <div
         className={`mx-auto flex items-center justify-between gap-3 transition-[max-width,padding,background-color,border-color,border-radius,box-shadow,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          isFloating
+          scrolled
             ? `max-w-[1260px] rounded-full border px-4 py-2 backdrop-blur-2xl sm:px-5 ${
                 onDark
                   ? "border-white/15 bg-[#111216]/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_20px_50px_-12px_rgba(0,0,0,0.7)]"
@@ -95,7 +69,7 @@ export default function SiteHeader({
         <Link
           href="/"
           className={`flex shrink-0 items-center rounded-lg transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9C4B] ${
-            isFloating ? "scale-95" : "scale-100"
+            scrolled ? "scale-95" : "scale-100"
           }`}
         >
           <NavLogo
@@ -109,7 +83,7 @@ export default function SiteHeader({
         <nav
           aria-label="Primary"
           className={`hidden items-center gap-0.5 rounded-full border p-1 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:flex ${
-            isFloating
+            scrolled
               ? "border-transparent bg-transparent p-0 shadow-none"
               : onDark
               ? "border-white/10 bg-white/[0.04] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
@@ -140,8 +114,7 @@ export default function SiteHeader({
 
         {/* Right Actions (Desktop) */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
-          {surface && onSurfaceChange ? (
-            <div
+          <div
               role="group"
               aria-label="Color theme"
               className={`inline-flex shrink-0 items-center rounded-full border p-0.5 text-xs font-bold transition-colors ${
@@ -152,7 +125,7 @@ export default function SiteHeader({
             >
               <button
                 type="button"
-                onClick={() => handleSurfaceSwitch("light")}
+                onClick={() => setPreference("light")}
                 aria-pressed={surface === "light"}
                 className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 transition-all ${
                   surface === "light"
@@ -165,7 +138,7 @@ export default function SiteHeader({
               </button>
               <button
                 type="button"
-                onClick={() => handleSurfaceSwitch("dark")}
+                onClick={() => setPreference("dark")}
                 aria-pressed={surface === "dark"}
                 className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 transition-all ${
                   surface === "dark"
@@ -177,9 +150,6 @@ export default function SiteHeader({
                 Dark
               </button>
             </div>
-          ) : (
-            <ThemeToggle />
-          )}
           <Link
             href="/login"
             className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-[0.97] ${
@@ -201,11 +171,10 @@ export default function SiteHeader({
 
         {/* Mobile: Theme + Menu Toggle */}
         <div className="flex items-center gap-1.5 lg:hidden">
-          {surface && onSurfaceChange ? (
-            <button
+          <button
               type="button"
               onClick={() =>
-                handleSurfaceSwitch(surface === "dark" ? "light" : "dark")
+                setPreference(surface === "dark" ? "light" : "dark")
               }
               aria-label={`Switch to ${surface === "dark" ? "light" : "dark"} mode`}
               className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-colors active:scale-95 ${
@@ -226,9 +195,6 @@ export default function SiteHeader({
                 </>
               )}
             </button>
-          ) : (
-            <ThemeToggle />
-          )}
           <button
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -258,7 +224,7 @@ export default function SiteHeader({
                   onClick={() => setMenuOpen(false)}
                   className={`flex min-h-[44px] items-center rounded-xl px-3.5 text-[15px] font-medium transition-colors ${
                     active
-                      ? "bg-[#FF9C4B]/15 text-[#FF9C4B]"
+                      ? "bg-[#FF9C4B]/20 text-accent"
                       : "text-fg/85 hover:bg-surface-raised hover:text-fg"
                   }`}
                 >

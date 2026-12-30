@@ -95,11 +95,11 @@ export default function NotificationBell() {
         aria-label={unread > 0 ? `Notifications, ${unread} unread` : "Notifications"}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="relative flex h-10 w-10 items-center justify-center rounded-full bg-surface-elevated text-fg/80 transition-colors hover:bg-line"
+        className="toon-round relative"
       >
         <Bell className="h-4 w-4" />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#FF9C4B] px-1 text-[10px] font-bold leading-none text-surface">
+          <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-[#161719] bg-[#FF9C4B] px-1 text-[10px] font-extrabold leading-none text-[#161719]">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -109,7 +109,7 @@ export default function NotificationBell() {
         <div
           role="dialog"
           aria-label="Notifications"
-          className="fixed inset-x-3 top-16 z-40 overflow-hidden rounded-xl border border-line bg-surface-raised shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[380px]"
+          className="fixed inset-x-3 top-16 z-40 overflow-hidden toon-card rounded-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-[380px]"
         >
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <p className="text-[14px] font-semibold text-fg">Notifications</p>
@@ -125,12 +125,12 @@ export default function NotificationBell() {
 
           <div className="max-h-[420px] overflow-y-auto">
             {query.isLoading ? (
-              <p className="px-4 py-10 text-center text-[13px] text-fg-muted/70">Loading…</p>
+              <p className="px-4 py-10 text-center text-[13px] text-fg-muted">Loading…</p>
             ) : query.isError && items.length === 0 ? (
-              <p className="px-4 py-10 text-center text-[13px] text-fg-muted/70">Couldn&apos;t load notifications.</p>
+              <p className="px-4 py-10 text-center text-[13px] text-fg-muted">Couldn&apos;t load notifications.</p>
             ) : items.length === 0 ? (
               <div className="flex flex-col items-center gap-2 px-4 py-12 text-center">
-                <Bell className="h-6 w-6 text-fg-muted/60" />
+                <Bell className="h-6 w-6 text-fg-muted" />
                 <p className="text-[13px] text-fg-muted">You&apos;re all caught up.</p>
               </div>
             ) : (
@@ -150,7 +150,7 @@ export default function NotificationBell() {
                         <span
                           className={cn(
                             "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
-                            n.kind === "security" ? "bg-red-500/10 text-red-400" : "bg-[#FF9C4B]/10 text-accent"
+                            n.kind === "security" ? "bg-red-500/10 text-red-700 dark:text-red-400" : "bg-[#FF9C4B]/10 text-accent"
                           )}
                         >
                           <Icon className="h-4 w-4" />
@@ -163,7 +163,7 @@ export default function NotificationBell() {
                             {!n.read && <span aria-label="Unread" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#FF9C4B]" />}
                           </span>
                           {n.body && <span className="mt-0.5 line-clamp-2 block text-[12px] leading-4 text-fg-muted">{n.body}</span>}
-                          <span className="mt-1 block text-[11px] text-fg-muted/70">{timeAgo(n.created_at)}</span>
+                          <span className="mt-1 block text-[11px] text-fg-muted">{timeAgo(n.created_at)}</span>
                         </span>
                       </button>
                     </li>

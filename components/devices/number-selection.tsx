@@ -83,12 +83,12 @@ export default function NumberSelection({
   };
 
   return (
-    <div className="flex flex-col gap-6 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
+    <div className="flex flex-col gap-6 toon-card p-6 sm:p-9">
       {/* Section Header */}
-      <div className="flex flex-col gap-1.5" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
+      <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="text-fg" style={{ fontSize: "24px", lineHeight: "1.3" }}>
+            <span className="toon-title text-2xl">
               Assigned Phone Numbers
             </span>
           </div>
@@ -97,7 +97,7 @@ export default function NumberSelection({
             <button
               type="button"
               onClick={() => handleAutoPick(0)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent/20"
+              className="toon-chip text-accent"
             >
               <Sparkles className="h-3.5 w-3.5" />
               Auto-assign Line 1
@@ -105,7 +105,7 @@ export default function NumberSelection({
           )}
         </div>
 
-        <p className="text-fg/70" style={{ fontSize: "15px", lineHeight: "22px" }}>
+        <p className="text-[15px] font-medium leading-relaxed text-fg-muted">
           {maxNumbers > 1
             ? `${deviceName} supports up to 2 direct lines. Line 1 is your primary business number, and Line 2 is optional for a dedicated direct extension.`
             : `${deviceName} includes 1 dedicated Nigerian business line. Choose your number below.`}
@@ -114,22 +114,22 @@ export default function NumberSelection({
 
       {/* Loading state */}
       {loading ? (
-        <div className="flex items-center justify-center gap-3 rounded-[14px] border border-line bg-surface-elevated/40 p-8 text-fg/60">
+        <div className="flex items-center justify-center gap-3 rounded-2xl border-2 border-line bg-surface-elevated p-8 text-fg-muted">
           <Loader2 className="h-5 w-5 animate-spin text-accent" />
           <span className="text-sm">Loading available phone numbers...</span>
         </div>
       ) : error ? (
-        <div className="flex flex-col items-start gap-3 rounded-[14px] border border-red-500/30 bg-red-500/10 p-5 text-sm text-red-200">
+        <div className="flex flex-col items-start gap-3 rounded-2xl border-2 border-red-500/40 bg-red-500/10 p-5 text-sm text-red-700 dark:text-red-400">
           <div className="flex items-center gap-2 font-medium">
-            <AlertCircle className="h-4 w-4 text-red-400" />
+            <AlertCircle className="h-4 w-4 text-red-700 dark:text-red-400" />
             <span>Could not load numbers from the inventory</span>
           </div>
-          <p className="text-xs text-red-300/80">{error}</p>
+          <p className="text-xs text-red-700 dark:text-red-400">{error}</p>
           {onRetry && (
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-1.5 rounded-[8px] bg-red-500/20 px-3 py-1.5 text-xs font-semibold text-red-100 transition-colors hover:bg-red-500/30"
+              className="toon-btn toon-btn-plain toon-btn-sm"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Try again
@@ -137,44 +137,44 @@ export default function NumberSelection({
           )}
         </div>
       ) : availableNumbers.length === 0 ? (
-        <div className="rounded-[14px] border border-line bg-surface-elevated/40 p-6 text-center text-sm text-fg/60">
+        <div className="rounded-2xl border-2 border-line bg-surface-elevated p-6 text-center text-sm text-fg-muted">
           No numbers available in the pool right now. Please check back shortly or continue to enter one at checkout.
         </div>
       ) : (
         <div className="flex flex-col gap-4">
           {/* Slot 1: Line 1 (Required) */}
           <div
-            className={`transition-all rounded-[16px] border ${
+            className={`transition-all rounded-2xl border-2 ${
               hasErrorHighlight && !line1
                 ? "border-accent bg-accent/5 ring-2 ring-accent/20"
                 : line1
-                ? "border-line bg-surface-elevated/60"
-                : "border-dashed border-fg/20 bg-surface-elevated/20 hover:border-fg/40"
+                ? "border-[#161719] bg-[#FF9C4B]/12 dark:border-white/20"
+                : "border-dashed border-line-strong bg-surface-elevated"
             } p-5 sm:p-6`}
           >
             {line1 ? (
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B]/20 text-accent">
+                  <div className="toon-icon">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-[6px] bg-[#FF9C4B]/20 px-2 py-0.5 text-xs font-semibold text-accent">
+                      <span className="rounded-full bg-[#0C513F] px-2.5 py-0.5 text-xs font-bold text-white">
                         Line 1 · Primary
                       </span>
-                      <span className="flex items-center gap-1 text-[12px] text-emerald-400">
+                      <span className="flex items-center gap-1 text-[12px] text-accent-success">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                         Selected
                       </span>
                     </div>
                     <span
-                      className="font-mono text-xl font-bold tracking-tight text-fg sm:text-2xl"
-                      style={{ fontFamily: "monospace, Arial" }}
+                      className="toon-title text-xl sm:text-2xl"
+                     
                     >
                       {formatPhoneNumber(line1)}
                     </span>
-                    <span className="text-xs text-fg/60">
+                    <span className="text-xs text-fg-muted">
                       🇳🇬 Nigeria Direct Dial · Ready to provision
                     </span>
                   </div>
@@ -184,7 +184,7 @@ export default function NumberSelection({
                   <button
                     type="button"
                     onClick={() => setActiveSlot(0)}
-                    className="inline-flex h-[42px] items-center gap-1.5 rounded-[100px] border border-line bg-surface-raised px-4 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+                    className="toon-btn toon-btn-plain toon-btn-sm"
                   >
                     <Pencil className="h-4 w-4" />
                     Change
@@ -194,7 +194,7 @@ export default function NumberSelection({
                       type="button"
                       aria-label="Remove Line 1"
                       onClick={() => handleRemoveSlot(0)}
-                      className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-line bg-surface-raised text-fg/60 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-400"
+                      className="toon-round h-9 w-9 hover:!bg-red-600 hover:!text-white"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -204,7 +204,7 @@ export default function NumberSelection({
             ) : (
               <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-raised text-fg/40">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-raised text-fg-muted">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div className="flex flex-col">
@@ -214,7 +214,7 @@ export default function NumberSelection({
                       </span>
                       <span className="text-xs text-accent font-medium">* Required</span>
                     </div>
-                    <span className="text-xs text-fg/60 sm:text-sm">
+                    <span className="text-xs text-fg-muted sm:text-sm">
                       Select your phone number from the available inventory.
                     </span>
                   </div>
@@ -224,7 +224,7 @@ export default function NumberSelection({
                   <button
                     type="button"
                     onClick={() => setActiveSlot(0)}
-                    className="flex h-[48px] w-full items-center justify-center gap-2 rounded-[100px] bg-fg px-6 text-sm font-medium text-surface transition-colors hover:bg-accent hover:text-white sm:w-auto"
+                    className="toon-btn toon-btn-forest w-full sm:w-auto"
                   >
                     <Plus className="h-4 w-4" />
                     Choose Number
@@ -237,35 +237,35 @@ export default function NumberSelection({
           {/* Slot 2: Line 2 (Optional, for 2-line deskphones) */}
           {maxNumbers > 1 && (
             <div
-              className={`transition-all rounded-[16px] border ${
+              className={`transition-all rounded-2xl border-2 ${
                 line2
-                  ? "border-line bg-surface-elevated/60"
-                  : "border-dashed border-fg/20 bg-surface-elevated/10 hover:border-fg/30"
+                  ? "border-[#161719] bg-[#FF9C4B]/12 dark:border-white/20"
+                  : "border-dashed border-line-strong bg-surface-elevated"
               } p-5 sm:p-6`}
             >
               {line2 ? (
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
+                    <div className="toon-icon">
                       <Phone className="h-5 w-5" />
                     </div>
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center gap-2">
-                        <span className="rounded-[6px] bg-accent/20 px-2 py-0.5 text-xs font-semibold text-accent">
+                        <span className="rounded-full bg-[#0C513F] px-2.5 py-0.5 text-xs font-bold text-white">
                           Line 2 · Secondary
                         </span>
-                        <span className="flex items-center gap-1 text-[12px] text-emerald-400">
+                        <span className="flex items-center gap-1 text-[12px] text-accent-success">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                           Selected
                         </span>
                       </div>
                       <span
-                        className="font-mono text-xl font-bold tracking-tight text-fg sm:text-2xl"
-                        style={{ fontFamily: "monospace, Arial" }}
+                        className="toon-title text-xl sm:text-2xl"
+                       
                       >
                         {formatPhoneNumber(line2)}
                       </span>
-                      <span className="text-xs text-fg/60">
+                      <span className="text-xs text-fg-muted">
                         🇳🇬 Nigeria Direct Dial · Secondary Extension
                       </span>
                     </div>
@@ -275,7 +275,7 @@ export default function NumberSelection({
                     <button
                       type="button"
                       onClick={() => setActiveSlot(1)}
-                      className="inline-flex h-[42px] items-center gap-1.5 rounded-[100px] border border-line bg-surface-raised px-4 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent"
+                      className="toon-btn toon-btn-plain toon-btn-sm"
                     >
                       <Pencil className="h-4 w-4" />
                       Change
@@ -284,7 +284,7 @@ export default function NumberSelection({
                       type="button"
                       aria-label="Remove Line 2"
                       onClick={() => handleRemoveSlot(1)}
-                      className="inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-line bg-surface-raised text-fg/60 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-400"
+                      className="toon-round h-9 w-9 hover:!bg-red-600 hover:!text-white"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -293,7 +293,7 @@ export default function NumberSelection({
               ) : (
                 <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-raised text-fg/30">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-raised text-fg-muted">
                       <Hash className="h-5 w-5" />
                     </div>
                     <div className="flex flex-col">
@@ -301,11 +301,11 @@ export default function NumberSelection({
                         <span className="text-sm font-semibold text-fg/80">
                           Line 2 — Second Number
                         </span>
-                        <span className="rounded-full bg-surface-raised px-2 py-0.5 text-[11px] text-fg/50 font-medium">
+                        <span className="rounded-full bg-surface-raised px-2 py-0.5 text-[11px] text-fg-muted font-medium">
                           Optional
                         </span>
                       </div>
-                      <span className="text-xs text-fg/50 sm:text-sm">
+                      <span className="text-xs text-fg-muted sm:text-sm">
                         Add a 2nd dedicated line for support, executives, or a separate department.
                       </span>
                     </div>
@@ -316,7 +316,7 @@ export default function NumberSelection({
                       type="button"
                       onClick={() => setActiveSlot(1)}
                       disabled={!line1}
-                      className="flex h-[44px] w-full items-center justify-center gap-2 rounded-[100px] border border-line bg-surface-raised px-5 text-sm font-medium text-fg transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+                      className="toon-btn toon-btn-plain w-full sm:w-auto"
                     >
                       <Plus className="h-4 w-4" />
                       Add Line 2
@@ -422,12 +422,12 @@ function NumberPickerModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="number-picker-title"
-      className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center bg-black/70 backdrop-blur-sm p-0 sm:p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[100] flex flex-col justify-end sm:justify-center items-center bg-[#161719]/70 backdrop-blur-sm p-0 sm:p-4 animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative flex w-full max-w-[620px] flex-col rounded-t-[24px] sm:rounded-[24px] border border-line bg-surface-raised shadow-2xl overflow-hidden max-h-[88vh] sm:max-h-[80vh]">
+      <div className="relative flex w-full max-w-[620px] flex-col toon-card rounded-b-none sm:rounded-b-[22px] overflow-hidden max-h-[88vh] sm:max-h-[80vh]">
         {/* Mobile drag bar */}
         <div className="flex sm:hidden w-full items-center justify-center pt-3 pb-1">
           <div className="h-1.5 w-12 rounded-full bg-fg/20" />
@@ -438,14 +438,14 @@ function NumberPickerModal({
           <div className="flex flex-col">
             <h2
               id="number-picker-title"
-              className="text-lg sm:text-xl font-bold text-fg flex items-center gap-2"
+              className="text-lg sm:toon-title text-xl flex items-center gap-2"
             >
               <span>Choose Line {slotIndex + 1} Number</span>
               <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
                 {availableNumbers.length} available
               </span>
             </h2>
-            <p className="text-xs sm:text-sm text-fg/60">
+            <p className="text-xs sm:text-sm text-fg-muted">
               Select a direct Nigerian business number for your deskphone.
             </p>
           </div>
@@ -454,7 +454,7 @@ function NumberPickerModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-surface-elevated text-fg/70 transition-colors hover:bg-fg hover:text-surface"
+            className="toon-round h-9 w-9"
           >
             <X className="h-4 w-4" />
           </button>
@@ -463,19 +463,19 @@ function NumberPickerModal({
         {/* Search & Actions Bar */}
         <div className="flex flex-col gap-3 border-b border-line bg-surface-elevated/40 p-4 sm:p-5">
           <div className="relative flex items-center">
-            <Search className="absolute left-3.5 h-4 w-4 text-fg/40" />
+            <Search className="absolute left-3.5 h-4 w-4 text-fg-muted" />
             <input
               ref={searchInputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search digits (e.g. 5122, 208, 00)..."
-              className="h-11 w-full rounded-[10px] border border-line bg-surface-raised pl-10 pr-10 text-sm text-fg placeholder:text-fg/40 outline-none transition-colors focus:border-accent/60"
+              className="toon-input pl-10 pr-10"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
-                className="absolute right-3 text-fg/40 hover:text-fg"
+                className="absolute right-3 text-fg-muted hover:text-fg"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -488,33 +488,24 @@ function NumberPickerModal({
               <button
                 type="button"
                 onClick={() => setFilterType("all")}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                  filterType === "all"
-                    ? "bg-fg text-surface"
-                    : "border border-line bg-surface-raised text-fg/70 hover:bg-surface-elevated"
-                }`}
+                aria-pressed={filterType === "all"}
+                className="toon-chip"
               >
                 All
               </button>
               <button
                 type="button"
                 onClick={() => setFilterType("prefix208")}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                  filterType === "prefix208"
-                    ? "bg-fg text-surface"
-                    : "border border-line bg-surface-raised text-fg/70 hover:bg-surface-elevated"
-                }`}
+                aria-pressed={filterType === "prefix208"}
+                className="toon-chip"
               >
                 Prefix 208
               </button>
               <button
                 type="button"
                 onClick={() => setFilterType("patterns")}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                  filterType === "patterns"
-                    ? "bg-fg text-surface"
-                    : "border border-line bg-surface-raised text-fg/70 hover:bg-surface-elevated"
-                }`}
+                aria-pressed={filterType === "patterns"}
+                className="toon-chip"
               >
                 Repeating / Pairs
               </button>
@@ -523,7 +514,7 @@ function NumberPickerModal({
             <button
               type="button"
               onClick={handleSurpriseMe}
-              className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent/20"
+              className="toon-chip text-accent"
             >
               <Sparkles className="h-3 w-3" />
               Surprise me
@@ -535,11 +526,11 @@ function NumberPickerModal({
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           {filteredNumbers.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-elevated text-fg/40">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-elevated text-fg-muted">
                 <Search className="h-6 w-6" />
               </div>
               <p className="text-sm font-semibold text-fg">No numbers matched your search</p>
-              <p className="max-w-[280px] text-xs text-fg/60">
+              <p className="max-w-[280px] text-xs text-fg-muted">
                 {query
                   ? `No available numbers contain "${query}". Try searching for fewer digits or clear your filters.`
                   : "No numbers in this filter category."}
@@ -551,7 +542,7 @@ function NumberPickerModal({
                     setQuery("");
                     setFilterType("all");
                   }}
-                  className="rounded-[8px] bg-surface-elevated border border-line px-3 py-1.5 text-xs font-medium text-fg hover:bg-fg hover:text-surface"
+                  className="toon-btn toon-btn-plain toon-btn-sm"
                 >
                   Clear Filters
                 </button>
@@ -571,19 +562,19 @@ function NumberPickerModal({
                     type="button"
                     disabled={isAssignedToOther}
                     onClick={() => onSelect(item.number)}
-                    className={`group relative flex items-center justify-between rounded-[12px] border p-3.5 text-left transition-all ${
+                    className={`group relative flex items-center justify-between rounded-2xl border-2 p-3.5 text-left transition-all ${
                       isSelected
-                        ? "border-accent bg-accent/15 ring-1 ring-accent text-accent"
+                        ? "border-[#161719] bg-[#FF9C4B]/20 text-fg shadow-[0_3px_0_#161719] dark:border-brand"
                         : isAssignedToOther
                         ? "border-line/40 bg-surface-elevated/20 opacity-40 cursor-not-allowed"
-                        : "border-line bg-surface-elevated/60 hover:border-accent/60 hover:bg-surface-elevated text-fg"
+                        : "border-line bg-surface-elevated hover:border-line-strong text-fg"
                     }`}
                   >
                     <div className="flex flex-col gap-0.5">
                       <span className="font-mono text-[15px] sm:text-[16px] font-semibold tracking-tight">
                         {formatPhoneNumber(item.number)}
                       </span>
-                      <span className="text-[11px] text-fg/50 flex items-center gap-1.5">
+                      <span className="text-[11px] text-fg-muted flex items-center gap-1.5">
                         <span>🇳🇬 Direct Line</span>
                         {isAssignedToOther && (
                           <span className="text-accent/80 font-medium">
@@ -594,7 +585,7 @@ function NumberPickerModal({
                     </div>
 
                     {isSelected ? (
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-white">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-[#161719] bg-[#FF9C4B] text-[#161719]">
                         <Check className="h-3.5 w-3.5 stroke-[3]" />
                       </span>
                     ) : !isAssignedToOther ? (
@@ -611,13 +602,13 @@ function NumberPickerModal({
 
         {/* Modal Footer */}
         <div className="flex items-center justify-between border-t border-line bg-surface-raised px-5 py-3.5 sm:px-6">
-          <span className="text-xs text-fg/50">
+          <span className="text-xs text-fg-muted">
             Showing {filteredNumbers.length} of {availableNumbers.length}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-[8px] border border-line bg-surface-elevated px-4 py-2 text-xs font-semibold text-fg transition-colors hover:bg-fg hover:text-surface"
+            className="toon-btn toon-btn-plain px-5"
           >
             Cancel
           </button>

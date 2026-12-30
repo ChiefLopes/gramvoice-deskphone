@@ -4,7 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  motion,
+  m,
   useMotionValue,
   useScroll,
   useSpring,
@@ -40,7 +40,7 @@ function MagneticButton({
   const y = useSpring(rawY, { stiffness: 260, damping: 18 });
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       style={{ x, y }}
       onPointerMove={(e) => {
@@ -57,7 +57,7 @@ function MagneticButton({
       }}
       className={`inline-block ${className}`}>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -114,7 +114,7 @@ export default function HeroSection({
       </div>
 
       {/* Decorative Hand-Drawn Vector Squiggles with Scroll Parallax */}
-      <motion.svg
+      <m.svg
         aria-hidden="true"
         style={{ y: squiggleY1, rotate: squiggleRotate }}
         viewBox="0 0 120 120"
@@ -126,9 +126,9 @@ export default function HeroSection({
           strokeWidth="4"
           strokeLinecap="round"
         />
-      </motion.svg>
+      </m.svg>
 
-      <motion.svg
+      <m.svg
         aria-hidden="true"
         style={{ y: squiggleY2 }}
         viewBox="0 0 80 80"
@@ -138,24 +138,24 @@ export default function HeroSection({
           d="M40 8L46 32L70 38L46 44L40 68L34 44L10 38L34 32L40 8Z"
           fill="currentColor"
         />
-      </motion.svg>
+      </m.svg>
 
       <div className="relative mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12">
         {/* Asymmetric 12-Column Hero Grid */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Playful Editorial Copy, Availability & Dual CTAs */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 200, damping: 24 }}
             className="mx-auto flex w-full max-w-[600px] flex-col items-start lg:col-span-6 lg:mx-0">
             {/* Sticker Badge */}
-            <motion.span
+            <m.span
               whileHover={{ rotate: -2, scale: 1.03 }}
               className="mb-5 inline-flex items-center gap-2 rounded-full border-2 border-[#161719] bg-[#0C513F] px-3.5 py-1.5 text-xs font-bold tracking-wide text-white shadow-[0_3px_0_#161719]">
               <Sparkles className="h-3.5 w-3.5 text-[#FF9C4B]" />
               NIGERIAN BUSINESS DID + INSTANT SIP
-            </motion.span>
+            </m.span>
 
             {/* Bold 800 Display Headline with Hand-Drawn SVG Squiggle Underline */}
             <h1
@@ -243,17 +243,17 @@ export default function HeroSection({
                 className={`rounded-full px-3 py-1 text-xs font-bold ${
                   isDark
                     ? "bg-white/10 text-[#FF9C4B]"
-                    : "bg-[#FF9C4B]/15 text-[#A85F28]"
+                    : "bg-[#FF9C4B]/15 text-accent"
                 }`}>
                 Plug &amp; play SIP
               </span>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right Column: Playable Deskphone + Draggable Floating Call Pills */}
           <div
             ref={stageConstraintsRef}
-            className="relative flex items-center justify-center py-8 lg:col-span-6 lg:min-h-[540px]">
+            className="relative flex flex-col items-center justify-center py-6 sm:py-8 lg:col-span-6 lg:min-h-[540px]">
             {/* Playful Curved Arrow SVG pointing to the interactive phone */}
             <svg
               aria-hidden="true"
@@ -272,8 +272,36 @@ export default function HeroSection({
             {/* Playable 2.5D Deskphone Centerpiece */}
             <HeroDeskphone dark={isDark} />
 
+            {/* Mobile Call Pills (< sm) so mobile users get full interactivity */}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:hidden">
+              <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#161719] bg-[#0C513F] px-3 py-1.5 text-[11px] font-bold text-white shadow-[0_3px_0_#161719]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#34D399]" />
+                <span>Incoming Call: VIP Client</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setVoicemailPlaying((p) => !p)}
+                className="inline-flex items-center gap-2 rounded-full border-2 border-[#161719] bg-[#26172E] px-3 py-1.5 text-[11px] font-bold text-white shadow-[0_3px_0_#161719] active:scale-95"
+              >
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF9C4B] text-[#161719]">
+                  {voicemailPlaying ? (
+                    <Pause className="h-2.5 w-2.5" />
+                  ) : (
+                    <Play className="h-2.5 w-2.5 translate-x-[0.5px]" />
+                  )}
+                </span>
+                <span>{voicemailPlaying ? "Playing VM" : "AI Voicemail"}</span>
+              </button>
+
+              <div className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#161719] bg-[#FF9C4B] px-3 py-1.5 text-[11px] font-extrabold text-[#161719] shadow-[0_3px_0_#161719]">
+                <ShieldCheck className="h-3 w-3" />
+                Zero Dropouts
+              </div>
+            </div>
+
             {/* Floating Pill 1: Incoming Call (Deep Forest Green, Draggable) */}
-            <motion.div
+            <m.div
               drag
               dragConstraints={stageConstraintsRef}
               dragElastic={0.2}
@@ -295,10 +323,10 @@ export default function HeroSection({
               </span>
               <PhoneIncoming className="h-3.5 w-3.5 text-[#34D399]" />
               <span>Incoming Call: VIP Client</span>
-            </motion.div>
+            </m.div>
 
             {/* Floating Pill 2: AI Voicemail Transcribed (Espresso Plum, Interactive Playable Waveform) */}
-            <motion.div
+            <m.div
               drag
               dragConstraints={stageConstraintsRef}
               dragElastic={0.2}
@@ -338,7 +366,7 @@ export default function HeroSection({
                 </span>
                 <div className="mt-1 flex items-end gap-1" aria-hidden="true">
                   {[6, 12, 8, 14, 9, 11].map((h, i) => (
-                    <motion.span
+                    <m.span
                       key={i}
                       animate={
                         voicemailPlaying
@@ -362,10 +390,10 @@ export default function HeroSection({
                   </span>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Floating Pill 3: Zero Dropouts Sticker Badge */}
-            <motion.div
+            <m.div
               drag
               dragConstraints={stageConstraintsRef}
               dragElastic={0.2}
@@ -383,7 +411,7 @@ export default function HeroSection({
               className="absolute right-2 top-2 z-20 hidden cursor-grab items-center gap-1.5 rounded-full border-2 border-[#161719] bg-[#FF9C4B] px-3 py-1.5 text-xs font-extrabold text-[#161719] shadow-[0_3px_0_#161719] md:flex">
               <ShieldCheck className="h-3.5 w-3.5" />
               Zero Dropouts
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </div>

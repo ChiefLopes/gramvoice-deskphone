@@ -12,9 +12,8 @@ import {
 /**
  * Theme preference.
  *
- * "system" is a real, first-class choice rather than just the initial value —
- * it is what makes the site follow the device, so the toggle cycles back to it
- * instead of stranding the visitor on a manual override forever.
+ * The site opens light. "system" is a real, first-class choice: it makes the
+ * site follow the device, and the toggle always cycles through it.
  *
  * The preference maps onto the `data-theme` attribute consumed by the token
  * layer in app/globals.css:
@@ -25,6 +24,9 @@ import {
 export type ThemePreference = "system" | "light" | "dark";
 
 export const THEME_STORAGE_KEY = "gv-theme";
+
+/** Used until the visitor picks one. Keep in step with THEME_BOOTSTRAP in app/layout.tsx. */
+const DEFAULT_THEME = "light" as const;
 
 type ThemeContextValue = {
   /** What the visitor chose. */
@@ -73,18 +75,18 @@ function readStored(): ThemePreference {
     const v = localStorage.getItem(THEME_STORAGE_KEY);
     if (v === "light" || v === "dark" || v === "system") return v;
   } catch {
-    // Private mode / blocked storage — fall back to following the device.
+    // Private mode / blocked storage — fall through to the default.
   }
-  return "system";
+  return DEFAULT_THEME;
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Start at "system" on both server and first client render so markup matches;
+  // Start at the default on both server and first client render so markup matches;
   // the stored value is read in the effect below. The inline bootstrap script
   // has already put the right attribute on <html>, so there is no visible flash
   // even though this state starts out neutral.
-  const [preference, setPref] = useState<ThemePreference>("system");
-  const [resolved, setResolved] = useState<"light" | "dark">("dark");
+  const [preference, setPref] = useState<ThemePreference>(DEFAULT_THEME);
+  const [resolved, setResolved] = useState<"light" | "dark">(DEFAULT_THEME);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

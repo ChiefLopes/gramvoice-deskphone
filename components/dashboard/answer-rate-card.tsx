@@ -17,27 +17,27 @@ export default function AnswerRateCard({
   const labelOnLeft = pct > 70;
 
   return (
-    <div className="flex flex-col rounded-[12px] bg-surface-raised p-5">
-      <div className="flex items-center gap-1.5 pb-3">
-        <PhoneIncoming className="h-[14px] w-[14px] text-fg-muted" />
-        <span className="text-[12px] leading-4 text-fg-muted">Answer rate · last 24h</span>
+    <div className="flex flex-col toon-card p-5">
+      <div className="flex items-center gap-2 pb-4">
+        <span className="toon-icon h-8 w-8 rounded-lg"><PhoneIncoming className="h-4 w-4" /></span>
+        <span className="text-[13px] font-bold text-fg">Answer rate · last 24h</span>
       </div>
 
       <div className="flex items-start justify-between">
         <div className="flex flex-col gap-0.5">
-          <span className="text-[11px] leading-[16.5px] text-fg-muted/70">Answered</span>
+          <span className="text-xs text-fg-muted">Answered</span>
           {loading ? (
             <Skeleton className="h-7 w-14" />
           ) : (
-            <span className="text-[20px] leading-7 tracking-[-0.5px] text-fg">{answered.toLocaleString("en-NG")}</span>
+            <span className="toon-title text-2xl leading-8">{answered.toLocaleString("en-NG")}</span>
           )}
         </div>
         <div className="flex flex-col items-end gap-0.5">
-          <span className="text-[11px] leading-[16.5px] text-fg-muted/70">Total calls</span>
+          <span className="text-xs text-fg-muted">Total calls</span>
           {loading ? (
             <Skeleton className="h-7 w-14" />
           ) : (
-            <span className="text-[20px] leading-7 tracking-[-0.5px] text-fg">{total.toLocaleString("en-NG")}</span>
+            <span className="toon-title text-2xl leading-8">{total.toLocaleString("en-NG")}</span>
           )}
         </div>
       </div>
@@ -64,9 +64,9 @@ export default function AnswerRateCard({
             </>
           )}
         </div>
-        <div className="flex h-3 overflow-hidden rounded-[2px] bg-line">
+        <div className="flex h-4 overflow-hidden rounded-full border-2 border-[#161719] bg-surface-elevated dark:border-white/20">
           <div
-            className="h-full bg-gradient-to-r from-[#ea8838] via-[#ff9c4b] to-[#ff9c4b] transition-[width] duration-500"
+            className="h-full bg-[#FF9C4B] transition-[width] duration-500"
             style={{ width: `${pct}%` }}
           />
         </div>

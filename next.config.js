@@ -17,6 +17,14 @@ const nextConfig = {
   // Lets a second dev server (e.g. one pointed at a local backend) run beside
   // the default one without the two fighting over the same .next folder.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  images: {
+    // WebP only (the default). AVIF took over 25s per image to encode on demand.
+    // Local artwork only changes with a deploy; keep optimized copies for 31 days.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
+  },
+  experimental: {
+    optimizePackageImports: ["framer-motion", "date-fns", "lucide-react"],
+  },
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
   },

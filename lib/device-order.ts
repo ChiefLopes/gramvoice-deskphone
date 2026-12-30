@@ -13,9 +13,9 @@ export interface DeviceCatalogItem {
 }
 
 export const DEVICES: Record<DeviceId, DeviceCatalogItem> = {
-  compact: { id: "compact", name: "Gramvoice Go", image: "/gramvoicego.jpeg", monthlyService: 15000, deviceCost: 75000 },
+  compact: { id: "compact", name: "GramVoice Go", image: "/ipphone_sm.png", monthlyService: 15000, deviceCost: 75000 },
   medium: { id: "medium", name: "GramVoice Medium", image: "/device-medium.png", monthlyService: 15000, deviceCost: 75000 },
-  standard: { id: "standard", name: "GramVoice Connect", image: "/device-standard.png", monthlyService: 15000, deviceCost: 75000 },
+  standard: { id: "standard", name: "GramVoice Connect", image: "/ipphone_lg.png", monthlyService: 15000, deviceCost: 75000 },
 };
 
 export function isDeviceId(value: string | null): value is DeviceId {
@@ -75,6 +75,8 @@ export interface OrderSummary {
 /** `monthlyFee` is the Monthly Unlimited fee per line, from the API (see lib/use-rates.ts). */
 export function computeOrderSummary(order: OrderState, monthlyFee: number): OrderSummary {
   const device = DEVICES[order.deviceId];
+  // Until the live rate arrives, fall back to the catalog price.
+  const monthlyService = monthlyFee || device.monthlyService;
   const lines: OrderSummaryLine[] = [
     { label: `${device.name} device (optional) × ${order.quantity}`, amount: device.deviceCost * order.quantity },
     { label: "Delivery", amount: DELIVERY_FEE },
@@ -82,7 +84,7 @@ export function computeOrderSummary(order: OrderState, monthlyFee: number): Orde
   ];
 
   const monthlyLines: OrderSummaryLine[] = [
-    { label: `Monthly service × ${order.quantity}`, amount: device.monthlyService * order.quantity },
+    { label: `Monthly service × ${order.quantity}`, amount: monthlyService * order.quantity },
   ];
 
   const oneTimeTotal = lines.reduce((sum, line) => sum + line.amount, 0);

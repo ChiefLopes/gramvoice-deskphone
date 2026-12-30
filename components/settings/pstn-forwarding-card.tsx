@@ -11,7 +11,7 @@ interface PSTNForwardingCardProps {
   didNumber: string;
 }
 
-const section = "rounded-[16px] bg-surface-raised";
+const section = "toon-card";
 
 /**
  * PSTN Forwarding Configuration Card (for Settings page)
@@ -54,22 +54,22 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
   const isConfigured = phone.external_pstn_number && phone.external_pstn_number.trim() !== "";
 
   return (
-    <section className={`${section} flex flex-col gap-6 border-[0.3px] border-line p-5 sm:p-8`}>
+    <section className={`${section} flex flex-col gap-6 p-5 sm:p-8`}>
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-elevated text-fg/80">
+          <span className="toon-icon">
             <Phone className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-[16px] font-semibold text-fg">Call Forwarding</h2>
+            <h2 className="toon-title text-lg">Call Forwarding</h2>
             <p className="text-[12px] text-fg-muted">Forward calls or ring your personal mobile alongside this deskphone</p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => setShowInstructions(!showInstructions)}
-          className="rounded-[10px] border border-line px-4 py-2 text-[12px] text-fg transition-colors hover:bg-fg/5"
+          className="toon-btn toon-btn-plain toon-btn-sm"
         >
           {showInstructions ? "Hide Guide" : "Setup Guide"}
         </button>
@@ -77,17 +77,17 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
 
       {/* Setup Instructions (Collapsible) */}
       {showInstructions && (
-        <div className="rounded-[12px] border border-[#FF9C4B]/20 bg-[#FF9C4B]/5 p-4">
+        <div className="toon-note">
           <h4 className="mb-3 text-[13px] font-semibold text-fg">How to Set Up Call Forwarding:</h4>
           <ol className="space-y-2.5 text-[12px] leading-5 text-fg-muted">
             <li className="flex gap-2.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B]/20 text-[10px] font-semibold text-accent">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B] text-[10px] font-extrabold text-[#161719]">
                 1
               </span>
               <span>Enter your personal mobile number below in E.164 format (e.g., +2348012345678)</span>
             </li>
             <li className="flex gap-2.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B]/20 text-[10px] font-semibold text-accent">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B] text-[10px] font-extrabold text-[#161719]">
                 2
               </span>
               <span>
@@ -99,7 +99,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
               </span>
             </li>
             <li className="flex gap-2.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B]/20 text-[10px] font-semibold text-accent">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B] text-[10px] font-extrabold text-[#161719]">
                 3
               </span>
               <span>
@@ -108,7 +108,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
               </span>
             </li>
             <li className="flex gap-2.5">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B]/20 text-[10px] font-semibold text-accent">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B] text-[10px] font-extrabold text-[#161719]">
                 4
               </span>
               <span className="text-[11px] italic">
@@ -131,7 +131,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
             value={externalNumber}
             onChange={(e) => setExternalNumber(e.target.value)}
             placeholder="+2348012345678"
-            className="h-11 w-full rounded-[10px] border border-line bg-surface px-4 text-[14px] text-fg placeholder:text-fg-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+            className="toon-input"
           />
           <p className="mt-1.5 text-[11px] leading-4 text-fg-muted">
             Must be in E.164 format (country code + number, e.g., +234...)
@@ -140,7 +140,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
 
         {/* Simultaneous Ring Toggle */}
         <div className="mb-4">
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-surface p-4 transition-colors hover:border-accent/20">
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-line bg-surface-raised p-4 transition-colors hover:border-accent/20">
             <div className="relative mt-0.5">
               <input
                 type="checkbox"
@@ -151,7 +151,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
                   if (!e.target.checked) setWiretap(false);
                 }}
                 disabled={!externalNumber.trim()}
-                className="peer h-5 w-5 cursor-pointer appearance-none rounded-[6px] border border-line bg-surface transition-all checked:border-[#FF9C4B] checked:bg-[#FF9C4B] disabled:cursor-not-allowed disabled:opacity-50"
+                className="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-line-strong bg-[rgb(var(--toon-card))] transition-all checked:border-[#161719] checked:bg-[#FF9C4B] disabled:cursor-not-allowed disabled:opacity-50"
               />
               <Check className="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 text-white opacity-0 transition-opacity peer-checked:opacity-100" />
             </div>
@@ -169,14 +169,14 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
 
         {/* Wiretap Toggle */}
         <div className="mb-5">
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-surface p-4 transition-colors hover:border-accent/20">
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-line bg-surface-raised p-4 transition-colors hover:border-accent/20">
             <div className="relative mt-0.5">
               <input
                 type="checkbox"
                 checked={wiretap}
                 onChange={(e) => setWiretap(e.target.checked)}
                 disabled={!externalNumber.trim() || !simultaneousRing}
-                className="peer h-5 w-5 cursor-pointer appearance-none rounded-[6px] border border-line bg-surface transition-all checked:border-[#FF9C4B] checked:bg-[#FF9C4B] disabled:cursor-not-allowed disabled:opacity-50"
+                className="peer h-5 w-5 cursor-pointer appearance-none rounded-md border-2 border-line-strong bg-[rgb(var(--toon-card))] transition-all checked:border-[#161719] checked:bg-[#FF9C4B] disabled:cursor-not-allowed disabled:opacity-50"
               />
               <Check className="pointer-events-none absolute left-0.5 top-0.5 h-4 w-4 text-white opacity-0 transition-opacity peer-checked:opacity-100" />
             </div>
@@ -189,7 +189,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
                 When your deskphone is answered, your mobile keeps ringing so you can pick up and listen in on the live call in silent mode (listen-only). You can also dial your DID from your mobile anytime to listen in.
               </p>
               {!simultaneousRing && externalNumber.trim() && (
-                <p className="mt-1.5 text-[11px] italic text-red-400">Requires simultaneous ring to be enabled</p>
+                <p className="mt-1.5 text-[11px] italic text-red-700 dark:text-red-400">Requires simultaneous ring to be enabled</p>
               )}
             </div>
           </label>
@@ -197,14 +197,14 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
 
         {/* Status Messages */}
         {save.isSuccess && !hasChanges && (
-          <div className="mb-4 flex items-center gap-2 rounded-[10px] border border-green-500/20 bg-green-500/5 px-4 py-3 text-[12px] text-green-400">
+          <div className="mb-4 flex items-center gap-2 rounded-xl border-2 border-emerald-600/40 bg-emerald-500/10 font-semibold px-4 py-3 text-[12px] text-accent-success">
             <Check className="h-4 w-4 shrink-0" />
             Call forwarding settings saved successfully
           </div>
         )}
 
         {save.isError && (
-          <div className="mb-4 rounded-[10px] border border-red-500/20 bg-red-500/5 px-4 py-3 text-[12px] text-red-400">
+          <div className="mb-4 rounded-xl border-2 border-red-500/40 bg-red-500/10 font-semibold px-4 py-3 text-[12px] text-red-700 dark:text-red-400">
             {save.error instanceof Error ? save.error.message : "Failed to save settings. Please try again."}
           </div>
         )}
@@ -213,7 +213,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
         <button
           onClick={() => save.mutate()}
           disabled={!hasChanges || save.isPending}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-[12px] bg-[#FF9C4B] px-5 text-[14px] font-medium text-white transition-colors hover:bg-fg hover:text-surface disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-[#FF9C4B] disabled:hover:text-white"
+          className="toon-btn toon-btn-primary w-full"
         >
           {save.isPending ? (
             <>
@@ -227,7 +227,7 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
 
         {/* Current Configuration Summary */}
         {isConfigured && !hasChanges && (
-          <div className="mt-5 flex gap-3 rounded-[12px] border border-line bg-surface-elevated p-4">
+          <div className="mt-5 flex gap-3 rounded-2xl border-2 border-line bg-surface-elevated p-4">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div className="flex-1">
               <p className="mb-2 text-[12px] font-semibold text-fg">Current Configuration:</p>
@@ -238,13 +238,13 @@ export function PSTNForwardingCard({ phone, didNumber }: PSTNForwardingCardProps
                 </div>
                 <div className="flex justify-between">
                   <span>Simultaneous Ring:</span>
-                  <span className={phone.simultaneous_ring_enabled ? "font-medium text-green-400" : ""}>
+                  <span className={phone.simultaneous_ring_enabled ? "font-medium text-accent-success" : ""}>
                     {phone.simultaneous_ring_enabled ? "Enabled" : "Disabled"}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Wiretap Mode:</span>
-                  <span className={phone.wiretap_enabled ? "font-medium text-green-400" : ""}>
+                  <span className={phone.wiretap_enabled ? "font-medium text-accent-success" : ""}>
                     {phone.wiretap_enabled ? "Enabled" : "Disabled"}
                   </span>
                 </div>

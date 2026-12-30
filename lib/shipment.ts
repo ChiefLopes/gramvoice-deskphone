@@ -81,7 +81,7 @@ export function toShipment(o: ApiDeviceOrder): Shipment {
     carrier: s.carrier || undefined,
     product: {
       name: o.device_name,
-      image: isDeviceId(o.device_id) ? DEVICES[o.device_id].image : "/device-standard.png",
+      image: isDeviceId(o.device_id) ? DEVICES[o.device_id].image : DEVICES.standard.image,
     },
     details,
     milestones,

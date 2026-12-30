@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView, useMotionValueEvent, useScroll } from "framer-motion";
+import { m, useInView, useMotionValueEvent, useScroll } from "framer-motion";
 import {
   ArrowRight,
   BarChart3,
@@ -112,7 +112,7 @@ export default function OverviewSection({
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (typeof window === "undefined" || window.innerWidth < 1024) return;
+    if (typeof window === "undefined") return;
     if (Date.now() < manualLockUntilRef.current) return;
     const stepIdx = Math.min(2, Math.max(0, Math.floor(latest * 2.99)));
     setActiveStep((prev) => (prev === stepIdx ? prev : stepIdx));
@@ -120,11 +120,7 @@ export default function OverviewSection({
 
   const selectStep = (idx: number) => {
     setActiveStep(idx);
-    if (
-      typeof window !== "undefined" &&
-      window.innerWidth >= 1024 &&
-      sectionRef.current
-    ) {
+    if (typeof window !== "undefined" && sectionRef.current) {
       manualLockUntilRef.current = Date.now() + 900;
       const rect = sectionRef.current.getBoundingClientRect();
       const sectionTop = window.scrollY + rect.top;
@@ -156,7 +152,7 @@ export default function OverviewSection({
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             {capabilities.map(({ icon: Icon, label }) => (
-              <motion.div
+              <m.div
                 key={label}
                 whileHover={{ y: -2, scale: 1.03 }}
                 transition={{ type: "spring", stiffness: 320, damping: 20 }}
@@ -165,7 +161,7 @@ export default function OverviewSection({
                   <Icon className="h-3 w-3" />
                 </span>
                 <span>{label}</span>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </ScrollReveal>
@@ -176,10 +172,10 @@ export default function OverviewSection({
         ref={sectionRef}
         id="how"
         data-surface={isDark ? "dark" : "light"}
-        className={`relative transition-colors duration-300 lg:h-[210vh] ${
+        className={`relative h-[210vh] transition-colors duration-300 ${
           isDark ? "bg-[#090A0D] text-white" : "bg-[#FAF6F3] text-[#161719]"
         }`}>
-        <div className="relative overflow-hidden py-16 lg:sticky lg:top-14 lg:flex lg:min-h-[calc(100svh-3.5rem)] lg:items-center lg:py-12">
+        <div className="sticky top-14 flex min-h-[calc(100svh-3.5rem)] items-center overflow-hidden py-6 lg:py-12">
         {/* Playful, Mature Editorial Soundwave & Handset Backdrop */}
         <div
           className="pointer-events-none absolute inset-0"
@@ -242,16 +238,52 @@ export default function OverviewSection({
           </ScrollReveal>
 
           {/* Interactive 12-Column Split: Tactile Step Selector + Desktop Dashboard Frame */}
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left: Interactive Step Cards */}
+          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-10">
+            {/* Mobile Compact Step Switcher (< lg) */}
+            <div className="flex flex-col gap-2.5 lg:hidden">
+              <div className="grid grid-cols-3 gap-2">
+                {workflowSteps.map((step, idx) => {
+                  const active = idx === activeStep;
+                  return (
+                    <button
+                      key={step.id}
+                      type="button"
+                      onClick={() => selectStep(idx)}
+                      aria-pressed={active}
+                      className={`rounded-full border-2 px-2.5 py-1.5 text-[11px] font-extrabold transition-all active:scale-95 ${
+                        active
+                          ? "border-[#161719] bg-[#FF9C4B] text-[#161719] shadow-[0_2px_0_#161719]"
+                          : isDark
+                          ? "border-white/15 bg-[#14151B] text-white/75"
+                          : "border-[#E4DFDA] bg-white text-[#67676A]"
+                      }`}
+                    >
+                      0{idx + 1} · {step.badge.split(" ")[0]}
+                    </button>
+                  );
+                })}
+              </div>
+              <p
+                className={`rounded-xl border px-3.5 py-2 text-xs font-medium ${
+                  isDark
+                    ? "border-white/15 bg-[#14151B]/90 text-white/80"
+                    : "border-[#161719]/15 bg-white/90 text-[#161719]"
+                }`}
+              >
+                <strong className="font-extrabold">{current.title}:</strong>{" "}
+                {current.summary}
+              </p>
+            </div>
+
+            {/* Left: Interactive Step Cards (Desktop) */}
             <ScrollReveal
               variant="rise"
-              className="flex flex-col gap-3.5 lg:col-span-5">
+              className="hidden flex-col gap-3.5 lg:col-span-5 lg:flex">
               {workflowSteps.map((step, idx) => {
                 const Icon = step.icon;
                 const active = idx === activeStep;
                 return (
-                  <motion.button
+                  <m.button
                     key={step.id}
                     type="button"
                     whileHover={active ? undefined : { x: 4 }}
@@ -313,7 +345,7 @@ export default function OverviewSection({
                         </div>
                       )}
                     </div>
-                  </motion.button>
+                  </m.button>
                 );
               })}
             </ScrollReveal>
@@ -438,7 +470,7 @@ export default function OverviewSection({
                   <div className="col-span-12 space-y-3.5 sm:col-span-8">
                     <div className="grid grid-cols-3 gap-2.5">
                       {current.stats.map((stat) => (
-                        <motion.div
+                        <m.div
                           key={`${current.id}-${stat.label}`}
                           initial={{ opacity: 0.6, y: 4 }}
                           animate={{ opacity: 1, y: 0 }}
@@ -463,7 +495,7 @@ export default function OverviewSection({
                             }`}>
                             {stat.delta}
                           </p>
-                        </motion.div>
+                        </m.div>
                       ))}
                     </div>
 
@@ -493,7 +525,7 @@ export default function OverviewSection({
                         {current.bars.map((pct, idx) => {
                           const accentBar = current.accentBars.includes(idx);
                           return (
-                            <motion.div
+                            <m.div
                               key={idx}
                               initial={{ height: "12%" }}
                               animate={{

@@ -10,6 +10,7 @@ import {
   AuthField,
   AuthHeading,
   AuthPasswordInput,
+  AuthNotice,
   AuthSubmit,
 } from "@/components/auth/auth-fields";
 
@@ -38,14 +39,12 @@ function ResetPasswordForm() {
     }
   }
 
-  const body = { fontFamily: "Arial", fontSize: "14px", lineHeight: "22px", letterSpacing: "-0.16px" } as const;
-
-  return (
-    <AuthLayout panelImage="/auth-forgot.png">
+    return (
+    <AuthLayout panelImage="/step-3-connect.jpg">
       <form onSubmit={onSubmit} className="flex w-full flex-col gap-5">
         <div className="flex max-w-[406px] flex-col gap-2.5">
           <AuthHeading>Reset Password</AuthHeading>
-          <p className="text-fg/70" style={body}>
+          <p className="text-base font-medium text-fg-muted">
             Choose a new password for your account.
           </p>
         </div>
@@ -53,20 +52,16 @@ function ResetPasswordForm() {
         {!token ? (
           <div className="flex flex-col gap-4">
             <AuthError>This reset link is incomplete. Request a new one.</AuthError>
-            <Link href="/forgot-password" className="text-fg hover:underline" style={body}>
+            <Link href="/forgot-password" className="text-sm font-bold text-accent hover:underline">
               Request a new link
             </Link>
           </div>
         ) : done ? (
-          <p
-            className="rounded-lg border border-emerald-900/50 bg-emerald-950/40 px-3 py-2 text-emerald-300"
-            style={body}
-            role="status"
-          >
+          <AuthNotice>
             Your password has been reset. Taking you to sign in…
-          </p>
+          </AuthNotice>
         ) : (
-          <div className="flex flex-col gap-[30px]">
+          <div className="flex flex-col gap-7">
             <AuthField label="New password *" htmlFor="password">
               <AuthPasswordInput
                 id="password"
@@ -92,7 +87,7 @@ function ResetPasswordForm() {
               <div className="flex flex-col gap-2">
                 <AuthError>{error}</AuthError>
                 {error.toLowerCase().includes("link") && (
-                  <Link href="/forgot-password" className="text-fg hover:underline" style={body}>
+                  <Link href="/forgot-password" className="text-sm font-bold text-accent hover:underline">
                     Request a new link
                   </Link>
                 )}

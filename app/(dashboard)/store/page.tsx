@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -7,7 +8,6 @@ import { AlertTriangle, Check, Loader2, Plus, RefreshCw, Search, Wallet as Walle
 import PageHeader from "@/components/dashboard/page-header";
 import { api, ApiError, ERR_INSUFFICIENT_FUNDS } from "@/lib/api";
 import { Skeleton, ErrorState } from "@/components/ui/states";
-import { FundWalletDialog } from "@/components/wallet/fund-wallet";
 import { formatNGN, cn } from "@/lib/utils";
 import type {
   DID,
@@ -15,6 +15,9 @@ import type {
   Pagination,
   Wallet as WalletType,
 } from "@/lib/types";
+
+// Dialogs load the first time they are opened.
+const FundWalletDialog = dynamic(() => import("@/components/wallet/fund-wallet").then((mod) => mod.FundWalletDialog));
 
 export default function StorePage() {
   const router = useRouter();
@@ -70,7 +73,7 @@ export default function StorePage() {
 
   return (
     <>
-      <div className="animate-fade-in-up" style={{ fontFamily: "Arial, Helvetica, sans-serif" }}>
+      <div className="animate-fade-in-up">
         <PageHeader
           title="Buy a Number"
           subtitle="Pick a Nigerian number. SIP credentials are issued instantly, paid straight from your wallet."
@@ -82,37 +85,37 @@ export default function StorePage() {
                 wallet.refetch();
               }}
               aria-label="Refresh numbers"
-              className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-elevated text-fg/80 transition-colors hover:text-fg"
+              className="toon-round"
             >
               <RefreshCw className={cn("h-4 w-4", refreshing && "animate-spin")} />
             </button>
           }
         />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:items-start">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <div className="min-w-0">
-            <div className="mb-8 flex h-[46px] items-center gap-2 rounded-[10px] bg-surface-raised px-4">
-              <Search className="h-4 w-4 shrink-0 text-fg-muted/70" />
+            <div className="toon-input mb-6 flex items-center gap-2 focus-within:border-[#FF9C4B]">
+              <Search className="h-4 w-4 shrink-0 text-fg-muted" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search Numbers"
                 aria-label="Search numbers"
-                className="min-w-0 flex-1 bg-transparent text-[13px] text-fg outline-none placeholder:text-fg-muted/70"
+                className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-fg-muted"
               />
             </div>
 
             {dids.isLoading ? (
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {[0, 1, 2, 3].map((i) => (
-                  <Skeleton key={i} className="h-[57px] w-full rounded-[10px]" />
+                  <Skeleton key={i} className="h-[72px] w-full rounded-[22px]" />
                 ))}
               </div>
             ) : dids.isError ? (
               <ErrorState message={dids.error instanceof Error ? dids.error.message : undefined} />
             ) : list.length === 0 ? (
-              <div className="rounded-[10px] bg-surface-raised px-6 py-12 text-center">
-                <p className="text-[16px] font-semibold text-fg">No numbers available</p>
+              <div className="toon-card px-6 py-12 text-center">
+                <p className="toon-title text-xl">No numbers available</p>
                 <p className="mt-1 text-[13px] text-fg-muted">
                   {query
                     ? "No number matches that search."
@@ -130,20 +133,20 @@ export default function StorePage() {
                       aria-pressed={active}
                       onClick={() => setSelected(d)}
                       className={cn(
-                        "flex min-h-[57px] items-center justify-between rounded-[10px] border px-4 py-3 text-left transition-colors",
+                        "flex min-h-[72px] items-center justify-between px-4 py-3 text-left transition-[transform,border-color] active:translate-y-px",
                         active
-                          ? "border-[#FF9C4B] bg-surface-elevated"
-                          : "border-transparent bg-surface-raised hover:border-line"
+                          ? "toon-card"
+                          : "toon-panel hover:border-line-strong"
                       )}
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-[18px] leading-6 text-fg">{fmtNumber(d.number)}</p>
+                        <p className="truncate font-display text-lg font-extrabold leading-6 tracking-tight text-fg">{fmtNumber(d.number)}</p>
                         <p className="text-[12px] text-fg-muted">
                           Nigeria - Voice - {formatNGN(d.monthly_cost)}/month
                         </p>
                       </div>
                       {active && (
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B] text-surface">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 border-[#161719] bg-[#FF9C4B] text-[#161719]">
                           <Check className="h-3.5 w-3.5" strokeWidth={3} />
                         </span>
                       )}
@@ -154,34 +157,31 @@ export default function StorePage() {
             )}
           </div>
 
-          <aside className="rounded-[20px] bg-surface-raised p-6 lg:sticky lg:top-8">
-            <h2 className="text-[16px] font-semibold text-fg">Summary</h2>
-            <p className="border-b border-line pb-3 text-[11px] text-fg-muted">
+          <aside className="toon-card p-6 lg:sticky lg:top-8">
+            <h2 className="toon-title text-lg">Summary</h2>
+            <p className="mt-1 border-b border-line pb-4 text-[13px] text-fg-muted">
               Review selection &amp; billing duration
             </p>
 
             {!selected ? (
-              <p className="py-8 text-[13px] text-fg-muted/70">Select a number to continue.</p>
+              <p className="py-8 text-[13px] text-fg-muted">Select a number to continue.</p>
             ) : (
               <div className="mt-4 space-y-5">
                 <div>
-                  <p className="text-[11px] text-fg-muted/70">Allocated Number</p>
-                  <p className="text-[18px] font-semibold text-fg">{fmtNumber(selected.number)}</p>
+                  <p className="text-[13px] font-semibold text-fg-muted">Allocated Number</p>
+                  <p className="toon-title text-xl">{fmtNumber(selected.number)}</p>
                 </div>
 
                 <div>
-                  <p className="mb-2 text-[11px] uppercase text-fg-muted/70">Duration</p>
-                  <div className="flex gap-1 rounded-[10px] bg-surface-raised p-1">
+                  <p className="mb-2 text-[13px] font-semibold text-fg-muted">Duration</p>
+                  <div className="flex gap-2">
                     {[1, 3, 6, 12].map((m) => (
                       <button
                         key={m}
                         type="button"
                         onClick={() => setMonths(m)}
                         aria-pressed={months === m}
-                        className={cn(
-                          "h-8 flex-1 rounded-lg text-[12px] transition-colors",
-                          months === m ? "bg-fg font-bold text-surface" : "text-fg-muted hover:text-fg"
-                        )}
+                        className="toon-chip flex-1 px-0"
                       >
                         {m}mo
                       </button>
@@ -189,7 +189,7 @@ export default function StorePage() {
                   </div>
                 </div>
 
-                <div className="space-y-2 text-[12px]">
+                <div className="space-y-2 text-sm">
                   <div className="flex justify-between text-fg-muted">
                     <span>{formatNGN(selected.monthly_cost)} × {months}</span>
                     <span className="text-fg">{formatNGN(total)}</span>
@@ -199,13 +199,13 @@ export default function StorePage() {
                     <span className="text-fg">{formatNGN(balance)}</span>
                   </div>
                   <div className="flex items-center justify-between border-t border-line pt-3">
-                    <span className="text-[14px] text-fg">Total</span>
-                    <span className="text-[22px] font-bold text-fg">{formatNGN(total)}</span>
+                    <span className="text-base font-bold text-fg">Total</span>
+                    <span className="toon-title text-2xl">{formatNGN(total)}</span>
                   </div>
                 </div>
 
                 {balance < total && (
-                  <p className="flex items-center gap-2 rounded-[10px] bg-[#FF9C4B]/10 px-3 py-3 text-[11px] text-amber-700 dark:text-[#facc15]">
+                  <p className="toon-note flex items-center gap-2 p-3 text-xs font-semibold text-accent">
                     <AlertTriangle className="h-4 w-4 shrink-0" />
                     You need {formatNGN(short)} more to complete this activation.
                   </p>
@@ -220,7 +220,7 @@ export default function StorePage() {
                   type="button"
                   disabled={buy.isPending}
                   onClick={() => (balance < total ? setShortfall(short) : buy.mutate())}
-                  className="flex h-[52px] w-full items-center justify-center gap-2 rounded-[12px] bg-[#FF9C4B] px-4 py-[14px] text-[14px] font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="toon-btn toon-btn-primary h-12 w-full"
                 >
                   {balance < total ? (
                     <><Plus className="h-4 w-4" /> Add funds</>

@@ -1,38 +1,26 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import FAQSection from "@/components/faq-section";
-import HeroSection, {
-  type HeroSurface,
-} from "@/components/landing/hero-section";
+import HeroSection from "@/components/landing/hero-section";
 import OverviewSection from "@/components/landing/overview-section";
 import StepsSection from "@/components/landing/steps-section";
 import TestimonialsSection from "@/components/landing/testimonials-section";
 import PricingCtaSection from "@/components/landing/pricing-cta-section";
-import { NavLogo } from "@/components/branding/logo";
 import SiteHeader from "@/components/landing/site-header";
 import SiteFooter from "@/components/landing/site-footer";
 import CTASection from "@/components/landing/cta-section";
 import ScrollReveal from "@/components/ui/scroll-reveal";
 import { useQuery } from "@tanstack/react-query";
+import PostCard from "@/components/blog/post-card";
+import { Underline } from "@/components/ui/toon";
 import { api } from "@/lib/api";
+import { useTheme } from "@/lib/theme";
 import { useRates } from "@/lib/use-rates";
 import type { BlogCard } from "@/lib/blog-api";
 
-const formatPostDate = (iso?: string | null) =>
-  iso
-    ? new Date(iso).toLocaleDateString("en-NG", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      })
-    : "";
-import { Calendar } from "lucide-react";
-
 export default function LandingPage() {
-  const [heroSurface, setHeroSurface] = useState<HeroSurface>("light");
+  const { resolved: heroSurface } = useTheme();
   const { monthlyFeeLabel } = useRates();
   const posts = useQuery({
     queryKey: ["home-blog"],
@@ -44,12 +32,7 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       {/* Nav */}
-      <SiteHeader
-        onDark={heroSurface === "dark"}
-        surface={heroSurface}
-        onSurfaceChange={setHeroSurface}
-        sticky
-      />
+      <SiteHeader />
 
       {/* Hero */}
       <HeroSection surface={heroSurface} />
@@ -67,90 +50,35 @@ export default function LandingPage() {
       <PricingCtaSection surface={heroSurface} monthlyFeeLabel={monthlyFeeLabel} />
 
       {/* FAQ Section */}
-      <FAQSection surface={heroSurface} />
+      <FAQSection />
 
       {/* Blog Section */}
       {recentPosts.length > 0 && (
-        <section className="bg-surface py-16 lg:py-24" id="blogs">
-          <div className="mx-auto flex w-full max-w-[1728px] flex-col gap-8 px-5 sm:px-8 lg:gap-[50px] lg:px-[99px]">
-            {/* Header with Title and Button */}
-            <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <section className="border-t-2 border-line bg-surface py-16 lg:py-24" id="blogs">
+          <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10 px-5 sm:px-8 lg:px-12">
+            <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
               <div className="max-w-[630px]">
                 <h2
-                  className="text-fg"
-                  style={{
-                    fontFamily: "Arial",
-                    fontWeight: 400,
-                    fontSize: "clamp(28px, 4.5vw, 52px)",
-                    lineHeight: "1.15",
-                    letterSpacing: "-0.03em",
-                  }}>
-                  Recent blog updates
+                  className="toon-title"
+                  style={{ fontSize: "clamp(30px, 4vw, 50px)", lineHeight: "1.06" }}>
+                  Recent blog <Underline>updates</Underline>
                 </h2>
-                <p
-                  className="mt-3 text-fg/70"
-                  style={{
-                    fontFamily: "Arial",
-                    fontWeight: 400,
-                    fontSize: "16px",
-                    lineHeight: "24px",
-                    letterSpacing: "-0.16px",
-                  }}>
+                <p className="mt-5 text-base font-medium leading-relaxed text-fg-muted">
                   Discover how GramVoice Deskphone helps businesses simplify
                   communication, manage customer calls, and create a more
                   professional calling experience.
                 </p>
               </div>
 
-              <Link href="/blogs" className="w-full sm:w-auto">
-                <button
-                  className="h-[58px] w-full rounded-[100px] bg-fg font-semibold text-surface transition-all hover:bg-[#FF9C4B] hover:text-white sm:w-[226px]"
-                  style={{ fontFamily: "Arial", fontSize: "16px" }}>
-                  See All Blogs
-                </button>
+              <Link href="/blogs" className="toon-btn toon-btn-plain">
+                See All Blogs
               </Link>
             </div>
 
-            {/* Blog Posts Grid */}
-            <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-[51px]">
+            <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {recentPosts.map((post, idx) => (
                 <ScrollReveal key={post.slug} variant="rise" delay={idx * 90}>
-                  <Link
-                    href={`/blogs/${post.slug}`}
-                    className="group flex flex-col gap-4">
-                    <div className="relative aspect-[449/314] w-full overflow-hidden rounded-xl">
-                      {post.cover_image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={post.cover_image}
-                          alt=""
-                          loading="lazy"
-                          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="absolute inset-0 bg-surface-sunken" />
-                      )}
-                    </div>
-                    <div className="inline-flex w-fit items-center gap-1 rounded-[100px] bg-surface-sunken px-4 py-2">
-                      <Calendar className="h-3 w-3 text-fg/70" />
-                      <span
-                        className="text-sm text-fg/70"
-                        style={{ fontFamily: "Arial", fontSize: "12px" }}>
-                        {formatPostDate(post.published_at)}
-                      </span>
-                    </div>
-                    <h3
-                      className="text-fg transition-colors group-hover:text-accent"
-                      style={{
-                        fontFamily: "Arial",
-                        fontWeight: 400,
-                        fontSize: "20px",
-                        lineHeight: "1.5",
-                        letterSpacing: "-0.4px",
-                      }}>
-                      {post.title}
-                    </h3>
-                  </Link>
+                  <PostCard post={post} as="h3" />
                 </ScrollReveal>
               ))}
             </div>
@@ -158,10 +86,10 @@ export default function LandingPage() {
         </section>
       )}
 
-      <CTASection surface={heroSurface} />
+      <CTASection />
 
       {/* Footer */}
-      <SiteFooter surface={heroSurface} />
+      <SiteFooter />
     </main>
   );
 }

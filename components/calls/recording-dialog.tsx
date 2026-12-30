@@ -197,7 +197,7 @@ export function RecordingDialog({
       role="dialog"
       aria-modal="true"
       aria-label="Call recording player"
-      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#161719]/70 p-4 backdrop-blur-sm"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <audio
@@ -212,7 +212,7 @@ export function RecordingDialog({
         }}
       />
 
-      <div className="animate-scale-in max-h-[90vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-2xl border border-line bg-surface-raised shadow-glow">
+      <div className="animate-scale-in max-h-[90vh] w-full max-w-md overflow-y-auto overflow-x-hidden toon-card rounded-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-line/70 px-5 py-4">
           <div className="flex items-center gap-2">
@@ -225,7 +225,7 @@ export function RecordingDialog({
             <span className="text-sm font-semibold text-fg">Call Recording</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand">
+            <span className="flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-bold text-accent">
               {call.direction === "inbound" ? (
                 <PhoneIncoming className="h-3 w-3" />
               ) : (
@@ -236,7 +236,7 @@ export function RecordingDialog({
             <button
               onClick={onClose}
               aria-label="Close"
-              className="flex h-7 w-7 items-center justify-center rounded-lg text-fg-muted/70 transition-colors hover:bg-surface-elevated hover:text-fg/80"
+              className="flex h-7 w-7 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-surface-elevated hover:text-fg/80"
             >
               <X className="h-4 w-4" />
             </button>
@@ -245,7 +245,7 @@ export function RecordingDialog({
 
         {/* Caller */}
         <div key={call.id} className="animate-fade-in flex items-center gap-3 px-5 pt-5">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-accent">
             {call.direction === "inbound" ? (
               <PhoneIncoming className="h-5 w-5" />
             ) : (
@@ -256,7 +256,7 @@ export function RecordingDialog({
             <p className="truncate text-base font-semibold text-fg">
               {counterparty || "Unknown"}
             </p>
-            <p className="truncate text-xs text-fg-muted/70">
+            <p className="truncate text-xs text-fg-muted">
               via {call.line_number} · {formatDate(call.start_time)}
             </p>
           </div>
@@ -266,7 +266,7 @@ export function RecordingDialog({
         <div className="px-5 py-6">
           {status === "error" ? (
             <div className="flex flex-col items-center gap-2 py-6 text-center">
-              <AlertCircle className="h-6 w-6 text-red-400" />
+              <AlertCircle className="h-6 w-6 text-red-700 dark:text-red-400" />
               <p className="text-sm text-fg-muted">{errorMsg}</p>
             </div>
           ) : (
@@ -277,7 +277,7 @@ export function RecordingDialog({
                 playing={playing}
                 onSeek={status === "ready" ? seekTo : undefined}
               />
-              <div className="mt-2 flex justify-between font-mono text-xs text-fg-muted/70">
+              <div className="mt-2 flex justify-between font-mono text-xs text-fg-muted">
                 <span>{formatClock(currentTime)}</span>
                 <span>{status === "ready" ? formatClock(duration) : "--:--"}</span>
               </div>
@@ -299,7 +299,7 @@ export function RecordingDialog({
               onClick={togglePlay}
               disabled={status !== "ready"}
               aria-label={playing ? "Pause" : "Play"}
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-neutral-950 shadow-glow-sm transition-transform hover:scale-105 disabled:pointer-events-none disabled:opacity-50"
+              className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#161719] bg-brand text-[#161719] shadow-[0_4px_0_#161719] transition-transform active:translate-y-[2px] active:shadow-[0_2px_0_#161719] disabled:pointer-events-none disabled:opacity-50"
             >
               {status === "loading" ? (
                 <Loader2 className="h-6 w-6 animate-spin" />
@@ -344,7 +344,7 @@ export function RecordingDialog({
           </div>
 
           {calls.length > 1 && (
-            <p className="mt-4 text-center text-xs text-fg-muted/60">
+            <p className="mt-4 text-center text-xs text-fg-muted">
               Recording {index + 1} of {calls.length}
             </p>
           )}

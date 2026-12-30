@@ -1,30 +1,46 @@
-'use client';
+"use client";
 
-import { ReactNode, useEffect } from 'react';
-import Lenis from 'lenis';
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
-export default function SmoothScroll({ children }: { children: ReactNode }) {
+/** Marketing pages. The dashboard and forms scroll natively, with no per-frame work. */
+const SMOOTH_ROUTES = ["/", "/about", "/blogs", "/contact", "/devices"];
+
+/** Eased wheel scrolling for mouse users on the marketing pages. */
+export default function SmoothScroll() {
+  const pathname = usePathname();
+  const enabled = SMOOTH_ROUTES.includes(pathname);
+
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      // Lenis 1.x smooths wheel scrolling by default and leaves touch native
-      // (syncTouch: false), which is what the removed `smooth`/`smoothTouch` options did.
+    if (!enabled) return;
+    // Lenis only smooths the wheel, so touch devices would pay for nothing.
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let cancelled = false;
+    let stop: (() => void) | undefined;
+
+    import("lenis").then(({ default: Lenis }) => {
+      if (cancelled) return;
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+      let frame = requestAnimationFrame(function raf(time) {
+        lenis.raf(time);
+        frame = requestAnimationFrame(raf);
+      });
+      stop = () => {
+        cancelAnimationFrame(frame);
+        lenis.destroy();
+      };
     });
 
-    let frame = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(raf);
-    }
-
-    frame = requestAnimationFrame(raf);
-
     return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
+      cancelled = true;
+      stop?.();
     };
-  }, []);
+  }, [enabled]);
 
-  return <>{children}</>;
+  return null;
 }

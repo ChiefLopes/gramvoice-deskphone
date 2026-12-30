@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 // light theme and keeps its original value under `dark:`.
 const tones = {
   green: "bg-emerald-500/10 text-emerald-700 ring-emerald-500/20 dark:text-emerald-400",
-  orange: "bg-brand-soft text-brand-700 ring-brand/25 dark:text-brand",
+  orange: "bg-brand-soft text-brand-700 ring-brand/25 dark:text-accent",
   gray: "bg-fg/5 text-fg-muted ring-line-strong",
   red: "bg-red-500/10 text-red-700 ring-red-500/20 dark:text-red-400",
   blue: "bg-sky-500/10 text-sky-700 ring-sky-500/20 dark:text-sky-400",
@@ -23,7 +23,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset transition-colors duration-200",
+        "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ring-2 ring-inset transition-colors duration-200",
         tones[tone],
         className
       )}

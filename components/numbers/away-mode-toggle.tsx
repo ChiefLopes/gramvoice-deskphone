@@ -81,8 +81,8 @@ export default function AwayModeToggle({ phoneId, extension }: AwayModeTogglePro
         onClick={handleToggle}
         disabled={toggleMutation.isPending || !hasAudio}
         title={!hasAudio ? "Upload an out-of-office message first" : undefined}
-        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#FF9C4B] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${
-          isAway ? "bg-yellow-500" : "bg-gray-600"
+        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full outline outline-2 outline-[#161719] dark:outline-white/30 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#FF9C4B] focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${
+          isAway ? "bg-yellow-500" : "bg-line-strong"
         }`}
       >
         {toggleMutation.isPending ? (
@@ -98,7 +98,7 @@ export default function AwayModeToggle({ phoneId, extension }: AwayModeTogglePro
 
       {/* No audio warning */}
       {!hasAudio && (
-        <span className="text-xs text-yellow-600">
+        <span className="text-xs font-semibold text-accent">
           Upload message in office hours settings
         </span>
       )}

@@ -64,7 +64,7 @@ export default function NumberDetailsDialog({
   // z-40 (not 50) so the top-up dialog it can launch always stacks above it.
   return createPortal(
     <div
-      className="animate-fade-in fixed inset-0 z-40 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+      className="animate-fade-in fixed inset-0 z-40 flex items-end justify-center bg-[#161719]/70 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
@@ -72,7 +72,7 @@ export default function NumberDetailsDialog({
         aria-modal="true"
         aria-labelledby="number-details-title"
         onClick={(e) => e.stopPropagation()}
-        className="animate-scale-in flex max-h-[92vh] w-full max-w-[672px] flex-col overflow-y-auto rounded-t-[16px] bg-surface-raised font-[Arial,Helvetica,sans-serif] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] sm:rounded-[16px]"
+        className="animate-scale-in flex max-h-[92vh] w-full max-w-[672px] flex-col overflow-y-auto toon-card font-sans rounded-b-none sm:rounded-b-[22px]"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-5 pb-6 pt-6 sm:px-8">
@@ -80,7 +80,7 @@ export default function NumberDetailsDialog({
             <div className="flex flex-wrap items-center gap-3">
               <h2
                 id="number-details-title"
-                className="font-sans text-[24px] font-semibold leading-8 tracking-[-0.24px] text-fg"
+                className="toon-title text-2xl sm:text-3xl"
               >
                 +{n.did_number.replace(/^\+/, "")}
               </h2>
@@ -118,7 +118,7 @@ export default function NumberDetailsDialog({
           <SipCredentialsGrid phone={n.phone} didNumber={n.did_number} variant="panel" />
 
           {n.status === "conflict" && (
-            <p className="mt-4 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2.5 text-sm text-red-400">
+            <p className="mt-4 rounded-xl border-2 border-red-500/40 bg-red-500/10 px-3 py-2.5 text-sm text-red-700 dark:text-red-400">
               This number is not routing calls yet. Our team has been notified — you will not be charged again
               until it is live.
             </p>
@@ -137,7 +137,7 @@ export default function NumberDetailsDialog({
               </div>
               <div>
                 <p className="text-[11px] leading-4 text-fg-muted">Remaining</p>
-                <p className={`text-[12px] font-medium leading-5 ${expiringSoon ? "text-red-400" : "text-fg"}`}>
+                <p className={`text-[12px] font-medium leading-5 ${expiringSoon ? "text-red-700 dark:text-red-400" : "text-fg"}`}>
                   {days} {days === 1 ? "day" : "days"}
                 </p>
               </div>
@@ -146,7 +146,7 @@ export default function NumberDetailsDialog({
             <button
               onClick={onRenew}
               disabled={renewing}
-              className="flex h-10 w-full items-center justify-center gap-2 rounded-[12px] bg-[#FF9C4B] px-5 py-[10px] text-[13px] text-white transition-colors hover:bg-fg hover:text-surface disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-[#FF9C4B] disabled:hover:text-white sm:w-[163px]"
+              className="toon-btn toon-btn-primary sm:w-[163px]"
             >
               {renewing ? (
                 <>

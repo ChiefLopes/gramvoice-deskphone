@@ -10,12 +10,11 @@ import { SipCredentialsGrid } from "@/components/numbers/sip-credentials";
 import { api } from "@/lib/api";
 import type { OwnedNumber } from "@/lib/types";
 
-const arial = { fontFamily: "Arial, Helvetica, sans-serif" };
-const card = "rounded-[20px] bg-surface-raised p-4 sm:p-6";
+const card = "toon-card p-4 sm:p-6";
 
 function Badge({ n }: { n: number | string }) {
   return (
-    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FF9C4B] text-[13px] font-bold text-surface">
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-[#161719] bg-[#FF9C4B] font-display text-[13px] font-extrabold text-[#161719]">
       {n}
     </span>
   );
@@ -24,8 +23,8 @@ function Badge({ n }: { n: number | string }) {
 function Section({ id, title, intro, children }: { id: string; title: string; intro?: string; children: ReactNode }) {
   return (
     <section id={id} className={`${card} scroll-mt-6`}>
-      <h2 className="text-[17px] font-bold text-fg sm:text-[20px]" style={arial}>{title}</h2>
-      {intro && <p className="mt-1 text-[12px] leading-5 text-fg-muted sm:text-[14px] sm:leading-6" style={arial}>{intro}</p>}
+      <h2 className="toon-title text-lg sm:text-[20px]">{title}</h2>
+      {intro && <p className="mt-1 text-[12px] leading-5 text-fg-muted sm:text-[14px] sm:leading-6">{intro}</p>}
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -33,7 +32,7 @@ function Section({ id, title, intro, children }: { id: string; title: string; in
 
 function Warning({ children }: { children: ReactNode }) {
   return (
-    <div className="flex gap-3 rounded-xl border border-[#FF9C4B]/40 bg-[#FF9C4B]/10 p-4 text-[13px] leading-5 text-accent">
+    <div className="flex gap-3 toon-note text-[13px] leading-5 text-accent">
       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
       <div>{children}</div>
     </div>
@@ -44,7 +43,7 @@ function Steps({ items }: { items: ReactNode[] }) {
   return (
     <ol className="flex flex-col gap-4">
       {items.map((s, i) => (
-        <li key={i} className="flex gap-3 text-[12px] leading-5 text-fg/80 sm:text-[14px] sm:leading-6" style={arial}>
+        <li key={i} className="flex gap-3 text-[12px] leading-5 text-fg/80 sm:text-[14px] sm:leading-6">
           <Badge n={i + 1} />
           <span className="pt-0.5">{s}</span>
         </li>
@@ -59,14 +58,14 @@ function Steps({ items }: { items: ReactNode[] }) {
 
 function H({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mb-2 text-[17px] font-black sm:mb-3 sm:text-[24px] uppercase tracking-tight text-surface" style={{ fontFamily: "Arial Black, Arial, sans-serif" }}>
+    <h2 className="mb-2 font-display text-xl font-extrabold tracking-tight text-[#161719] sm:mb-3 sm:text-[26px]" >
       {children}
     </h2>
   );
 }
 
 function Sub({ children }: { children: ReactNode }) {
-  return <h3 className="mb-2 mt-4 text-[14px] font-bold leading-5 text-surface sm:mt-5 sm:text-[17px]">{children}</h3>;
+  return <h3 className="mb-2 mt-4 text-[14px] font-bold leading-5 text-[#161719] sm:mt-5 sm:text-[17px]">{children}</h3>;
 }
 
 function Figure({ src, alt, w, h, className = "" }: { src: string; alt: string; w: number; h: number; className?: string }) {
@@ -85,7 +84,7 @@ function Num({ items }: { items: ReactNode[] }) {
 
 function Page({ id, children }: { id?: string; children: ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-6 rounded-[6px] bg-fg p-4 text-surface shadow-[0_4px_24px_rgba(0,0,0,0.35)] sm:p-8" style={arial}>
+    <div id={id} className="scroll-mt-6 rounded-[22px] border-2 border-[#161719] bg-white p-4 text-[#161719] shadow-[0_6px_0_#161719] sm:p-8">
       {children}
     </div>
   );
@@ -187,7 +186,7 @@ function Guide() {
             "Please contact your ITSP for additional settings that may be necessary to configure the phone.",
           ]}
         />
-        <p className="mt-5 text-[12px] leading-5 text-fg-muted/60">
+        <p className="mt-5 text-[12px] leading-5 text-[#5C5C5F]">
           The GRP2601/GRP2601P is not pre-configured to support or carry emergency calls to any hospital, law enforcement
           agency or medical care unit. Refer to online documents and FAQ for more detailed information:{" "}
           <a href="http://www.grandstream.com/our-products" target="_blank" rel="noreferrer" className="text-blue-700 underline">
@@ -261,7 +260,7 @@ const problems: { q: string; a: ReactNode }[] = [
 function Problem({ q, a }: { q: string; a: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-xl bg-surface-elevated">
+    <div className="rounded-2xl border-2 border-line bg-surface-elevated">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -272,7 +271,7 @@ function Problem({ q, a }: { q: string; a: ReactNode }) {
         <ChevronDown className={`h-4 w-4 shrink-0 text-fg-muted transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="px-4 pb-4 text-[13px] leading-6 text-fg/80" style={arial}>
+        <div className="px-4 pb-4 text-[13px] leading-6 text-fg/80">
           {a}
         </div>
       )}
@@ -290,7 +289,7 @@ function SipDetails() {
   const list = lines.data ?? [];
   if (list.length === 0) {
     return (
-      <p className="text-[14px] text-fg-muted" style={arial}>
+      <p className="text-[14px] text-fg-muted">
         Once you have a number, your own SIP details appear here with copy buttons.{" "}
         <Link href="/devices" className="text-accent hover:underline">Browse deskphones</Link>
       </p>
@@ -307,9 +306,8 @@ function SipDetails() {
               key={l.phone.id}
               type="button"
               onClick={() => setPick(i)}
-              className={`rounded-lg px-3 py-1.5 text-[12px] transition-colors ${
-                i === pick ? "bg-fg font-semibold text-surface" : "bg-surface-elevated text-fg-muted hover:text-fg"
-              }`}
+              aria-pressed={i === pick}
+              className="toon-chip"
             >
               {l.did_number}
             </button>
@@ -342,7 +340,7 @@ export default function SetupManualPage() {
           <a
             key={id}
             href={`#${id}`}
-            className="flex items-center gap-2 rounded-lg bg-surface-raised px-3 py-1.5 text-[12px] text-fg/80 transition-colors hover:text-fg"
+            className="toon-chip"
           >
             <span className="text-accent">{i + 1}</span>
             {label}
@@ -360,7 +358,7 @@ export default function SetupManualPage() {
         >
           <SipDetails />
 
-          <h3 className="mb-3 mt-8 text-[16px] font-bold text-fg" style={arial}>On your computer (easiest)</h3>
+          <h3 className="mb-3 mt-8 toon-title text-lg">On your computer (easiest)</h3>
           <Steps
             items={[
               <>Press <strong>UP</strong> on the phone to see its IP address, then open it in a browser on the same network.</>,
@@ -370,10 +368,10 @@ export default function SetupManualPage() {
             ]}
           />
 
-          <div className="mt-5 overflow-x-auto rounded-xl bg-surface-elevated">
-            <table className="w-full text-left text-[13px]" style={arial}>
+          <div className="mt-5 overflow-x-auto rounded-2xl border-2 border-line bg-surface-elevated">
+            <table className="w-full text-left text-[13px]">
               <thead>
-                <tr className="text-[11px] uppercase tracking-wide text-fg-muted/70">
+                <tr className="text-[11px] uppercase tracking-wide text-fg-muted">
                   <th className="px-4 py-3 font-medium">On the phone</th>
                   <th className="px-4 py-3 font-medium">Type this</th>
                 </tr>
@@ -427,14 +425,14 @@ export default function SetupManualPage() {
               <Problem key={p.q} q={p.q} a={p.a} />
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-surface-elevated p-4">
-            <div style={arial}>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-line bg-surface-elevated p-4">
+            <div>
               <p className="text-[14px] font-bold text-fg">Still stuck?</p>
               <p className="text-[13px] text-fg-muted">Tell us your number and what you see on the phone&apos;s screen.</p>
             </div>
             <Link
               href="/contact"
-              className="inline-flex h-10 items-center rounded-lg bg-[#FF9C4B] px-5 text-[13px] font-semibold text-white hover:opacity-90"
+              className="toon-btn toon-btn-primary"
             >
               Contact support
             </Link>

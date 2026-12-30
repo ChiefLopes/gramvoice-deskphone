@@ -25,9 +25,10 @@ import { useRecentCalls } from "@/lib/use-recent-calls";
 import { formatTalkTime, peakInboundWindow, summarizeTraffic } from "@/lib/call-analytics";
 import type { DashboardSummary } from "@/lib/types";
 
-const GREEN = "#34d399";
-const RED = "#ef4444";
-const GRAY = "#737373";
+// Token-backed so the small text stays readable in both themes.
+const GREEN = "rgb(var(--accent-success))";
+const RED = "rgb(var(--accent-danger))";
+const GRAY = "rgb(var(--fg-muted))";
 
 function todayLabel() {
   const d = new Date();
@@ -63,17 +64,17 @@ export default function DashboardPage() {
 
       {/* Greeting */}
       <header className="mb-6 flex items-center gap-4 lg:mb-8">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-surface-elevated text-[24px]">
+        <div className="toon-icon h-14 w-14 -rotate-6 rounded-2xl text-[26px] shadow-[0_4px_0_#161719]">
           <span aria-hidden>👋</span>
         </div>
         <div>
-          <h1 className="font-sans text-[24px] font-semibold leading-8 tracking-[-0.24px] text-fg">Hola, {firstName}!</h1>
-          <p className="font-sans text-[14px] font-medium leading-5 text-[rgba(210,210,210,0.8)]">{todayLabel()}</p>
+          <h1 className="toon-title text-3xl leading-tight sm:text-4xl">Hola, {firstName}!</h1>
+          <p className="mt-0.5 text-[15px] font-medium text-fg-muted">{todayLabel()}</p>
         </div>
       </header>
 
       {/* Key metrics */}
-      <section className="mb-6 rounded-[20px] bg-surface-raised p-4 sm:p-5 lg:px-[23px]">
+      <section className="mb-8">
         <StatTiles
           loading={summary.isLoading}
           stats={data?.stats}
@@ -81,18 +82,18 @@ export default function DashboardPage() {
           onRefresh={() => summary.refetch()}
         />
 
-        <div className="mt-6 flex items-center gap-[10px] text-[14px] leading-5 text-fg">
+        <div className="mt-6 flex items-center gap-[10px] text-[15px] font-medium leading-6 text-fg">
           <Link2 className="h-[18px] w-[18px] shrink-0" />
           {data && data.stats.total_numbers > 0 ? (
             <p>
               Need another line?{" "}
-              <Link href="/store" className="underline underline-offset-2 hover:text-accent">
+              <Link href="/store" className="font-bold underline decoration-[#FF9C4B] decoration-2 underline-offset-4 hover:text-accent">
                 Buy a new number.
               </Link>
             </p>
           ) : (
             <p>
-              <Link href="/store" className="underline underline-offset-2 hover:text-accent">
+              <Link href="/store" className="font-bold underline decoration-[#FF9C4B] decoration-2 underline-offset-4 hover:text-accent">
                 Buy New Number
               </Link>{" "}
               to start making calls, managing call logs, tracking your balance, and more.
@@ -175,11 +176,11 @@ function StatTiles({
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {tiles.map((t) => (
-        <div key={t.label} className="flex flex-col justify-between gap-3 rounded-[12px] bg-surface-elevated p-4">
+        <div key={t.label} className="toon-card flex flex-col justify-between gap-3 p-4 sm:p-5">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-fg-muted">
-              {t.icon}
-              <span className="text-[12px] leading-4">{t.label}</span>
+            <div className="flex items-center gap-2 text-fg">
+              <span className="toon-icon h-8 w-8 rounded-lg">{t.icon}</span>
+              <span className="text-[13px] font-bold leading-4">{t.label}</span>
             </div>
             <button
               onClick={onRefresh}
@@ -193,13 +194,13 @@ function StatTiles({
           {loading ? (
             <Skeleton className="h-8 w-20" />
           ) : (
-            <p className="text-[24px] leading-8 tracking-[-0.6px] text-fg">{t.value}</p>
+            <p className="toon-title text-3xl leading-9">{t.value}</p>
           )}
 
-          <div className="flex items-center gap-1.5 text-[11px] leading-[16.5px]">
+          <div className="flex items-center gap-1.5 text-xs font-semibold">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: t.accentColor }} />
             <span style={{ color: t.accentColor }}>{t.accent}</span>
-            <span className="text-fg-muted/70">{t.muted}</span>
+            <span className="text-fg-muted">{t.muted}</span>
           </div>
         </div>
       ))}
@@ -216,7 +217,7 @@ function NumbersTable({
 }) {
   if (loading) {
     return (
-      <div className="space-y-3 rounded-[10px] bg-surface-raised p-5">
+      <div className="space-y-3 toon-card p-5">
         {[0, 1, 2].map((i) => (
           <Skeleton key={i} className="h-14 w-full" />
         ))}
@@ -226,7 +227,7 @@ function NumbersTable({
 
   if (numbers.length === 0) {
     return (
-      <div className="rounded-[10px] bg-surface-raised">
+      <div className="toon-card">
         <EmptyState
           icon={<Hash className="h-7 w-7" />}
           title="No numbers yet"
@@ -246,25 +247,25 @@ function NumbersTable({
   return (
     <section>
       <div className="flex items-center justify-between pb-4 pt-2">
-        <h2 className="text-[18px] font-bold leading-7 text-fg">My Numbers</h2>
+        <h2 className="toon-title text-xl">My Numbers</h2>
         <Link
           href="/numbers"
-          className="flex items-center gap-1 text-[12px] leading-4 text-accent hover:underline"
+          className="toon-btn toon-btn-plain toon-btn-sm"
         >
           View all <ArrowRight className="h-3 w-3" />
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-[10px] bg-surface-raised shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+      <div className="overflow-hidden toon-card">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left">
             <thead>
-              <tr className="bg-surface-elevated text-[11px] uppercase leading-4 tracking-[0.55px] text-fg-muted">
-                <th className="px-6 py-[14px] font-normal">Number</th>
-                <th className="px-6 py-[14px] font-normal">Extension</th>
-                <th className="px-6 py-[14px] font-normal">Status</th>
-                <th className="px-6 py-[14px] font-normal">Duration</th>
-                <th className="px-6 py-[14px] font-normal">Next Due</th>
+              <tr className="toon-thead">
+                <th className="px-6 py-[14px] font-bold">Number</th>
+                <th className="px-6 py-[14px] font-bold">Extension</th>
+                <th className="px-6 py-[14px] font-bold">Status</th>
+                <th className="px-6 py-[14px] font-bold">Duration</th>
+                <th className="px-6 py-[14px] font-bold">Next Due</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -275,22 +276,22 @@ function NumbersTable({
                   className="stagger-in animate-fade-in-up transition-colors hover:bg-fg/[0.03]"
                 >
                   <td className="px-6 py-4">
-                    <p className="text-[14px] leading-5 text-fg">+{n.did_number.replace(/^\+/, "")}</p>
+                    <p className="text-[15px] font-bold leading-5 text-fg">+{n.did_number.replace(/^\+/, "")}</p>
                     <div className="mt-1 flex gap-1">
                       {n.voice && <LineChip>Voice</LineChip>}
                       {n.sms && <LineChip>SMS</LineChip>}
                     </div>
                   </td>
-                  <td className="px-6 py-4 font-mono text-[14px] text-[rgba(210,210,210,0.8)]">{n.sip_extension}</td>
+                  <td className="px-6 py-4 font-mono text-[14px] text-fg-muted">{n.sip_extension}</td>
                   <td className="px-6 py-4">
                     <StatusBadge status={n.status} />
                   </td>
-                  <td className="px-6 py-4 text-[14px] text-[rgba(210,210,210,0.8)]">
+                  <td className="px-6 py-4 text-[14px] text-fg-muted">
                     {n.subscription?.days_remaining != null
                       ? `${n.subscription.days_remaining} days left`
                       : "—"}
                   </td>
-                  <td className="px-6 py-4 text-[14px] text-[rgba(210,210,210,0.8)]">
+                  <td className="px-6 py-4 text-[14px] text-fg-muted">
                     {n.subscription?.end_date
                       ? new Date(n.subscription.end_date).toLocaleDateString("en-NG", {
                           day: "2-digit",
@@ -311,7 +312,7 @@ function NumbersTable({
 
 function LineChip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="rounded-[4px] border border-line bg-surface-elevated px-[9px] py-[3px] text-[10px] leading-4 text-fg-muted">
+    <span className="rounded-full border border-line-strong bg-surface-elevated px-2.5 py-0.5 text-[11px] font-bold leading-4 text-fg-muted">
       {children}
     </span>
   );

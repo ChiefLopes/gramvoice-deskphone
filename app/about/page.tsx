@@ -1,9 +1,10 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Globe, Headset, LayoutDashboard, PhoneCall } from "lucide-react";
+import { Globe, Headset, LayoutDashboard, PhoneCall, Sparkles } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import SiteFooter from "@/components/landing/site-footer";
+import CTASection from "@/components/landing/cta-section";
 import FAQSection from "@/components/faq-section";
+import ScrollReveal from "@/components/ui/scroll-reveal";
+import { PageHero, Sticker, Underline } from "@/components/ui/toon";
 import { supportFaqs } from "@/lib/faqs";
 
 export const metadata = {
@@ -16,21 +17,25 @@ const highlights = [
   {
     icon: PhoneCall,
     title: "Instant Business Calling",
+    tone: "bg-[#FF9C4B] text-[#161719] [&_.toon-icon]:bg-white",
     body: "Get your Nigerian business number and SIP credentials in minutes. Start making and receiving business calls without the hassle of traditional phone setups.",
   },
   {
     icon: LayoutDashboard,
     title: "Everything in One Dashboard",
+    tone: "bg-[#0C513F] text-white",
     body: "Manage your phone number, monitor call logs, check your account balance, and fund your wallet from one simple, easy-to-use dashboard.",
   },
   {
     icon: Globe,
     title: "Built for African Businesses",
+    tone: "bg-[#26172E] text-white",
     body: "Get connected with Nigerian phone numbers and business-friendly communication tools designed to help you serve customers and grow your business.",
   },
   {
     icon: Headset,
     title: "Deskphone, No Hardware",
+    tone: "bg-[#FAF6F3] text-[#161719]",
     body: "Make and receive calls through compatible SIP devices or softphone apps. Enjoy the convenience of a business phone system without needing a traditional deskphone.",
   },
 ];
@@ -72,176 +77,94 @@ export default function AboutPage() {
     <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <SiteHeader />
 
-      {/* Hero */}
-      <section className="relative w-full overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-[420px] sm:h-[520px] lg:h-[608px]">
-          <Image src="/devices-hero-bg.png" alt="" fill priority className="object-cover" />
-        </div>
-
-        <div className="relative mx-auto flex w-full max-w-[748px] flex-col items-center gap-4 px-5 pb-10 pt-32 text-center sm:px-8 sm:pt-40 lg:pt-[200px]">
-          <span
-            className="inline-flex items-center gap-[10px] rounded-[7px] border border-line bg-surface-raised px-4 py-2 text-fg"
-            style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.16px" }}
-          >
-            <span className="inline-block h-[7px] w-[7px] shrink-0 rounded-full bg-[#FF9C4B]" />
+      <PageHero
+        sticker={
+          <Sticker>
+            <Sparkles className="h-3.5 w-3.5 text-[#FF9C4B]" aria-hidden="true" />
             About Gramvoice Deskphones
-          </span>
+          </Sticker>
+        }
+        title={
+          <>
+            Business Calling, Built for Africa and <Underline>Beyond</Underline>
+          </>
+        }
+        lede="GramVoice Deskphone helps businesses get a Nigerian phone number, connect to their calls, and manage everything from one simple dashboard. Get your SIP credentials in minutes, use your preferred deskphone or softphone app, and keep your business connected without the hassle of traditional phone systems."
+      />
 
-          <h1
-            className="text-fg"
-            style={{ fontFamily: "Arial", fontWeight: 400, fontSize: "clamp(32px, 6vw, 62px)", lineHeight: 1.12, letterSpacing: "-0.03em" }}
-          >
-            Business Calling, Built for Africa and Beyond
-          </h1>
-
-          <p
-            className="text-fg/70"
-            style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
-          >
-            GramVoice Deskphone helps businesses get a Nigerian phone number, connect to their calls, and manage
-            everything from one simple dashboard. Get your SIP credentials in minutes, use your preferred
-            deskphone or softphone app, and keep your business connected without the hassle of traditional phone
-            systems.
-          </p>
-        </div>
-      </section>
-
-      {/* Highlights strip */}
-      <section className="px-5 pb-16 sm:px-8 lg:px-[97px] lg:pb-24">
-        <div className="mx-auto grid w-full max-w-[1533px] grid-cols-1 overflow-hidden rounded-[4px] sm:grid-cols-2 lg:grid-cols-4">
+      {/* Highlights */}
+      <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {highlights.map((item, i) => (
-            <div
+            // Wide/narrow, then narrow/wide: a brick pattern rather than four equal boxes.
+            <ScrollReveal
               key={item.title}
-              className={[
-                "flex min-h-[227px] flex-col gap-4 bg-surface-raised p-8",
-                // Orange accent under the first card, per the design.
-                i === 0 ? "border-b-2 border-b-[#FF9C4B]" : "",
-                // Row dividers when cards stack (1-up and 2-up).
-                i > 0 ? "border-t-[0.5px] border-t-[rgba(71,71,71,0.8)]" : "",
-                i === 1 ? "sm:border-t-0" : "",
-                "lg:border-t-0",
-                // Column dividers.
-                i % 2 === 1 ? "sm:border-l-[0.5px] sm:border-l-[rgba(71,71,71,0.8)]" : "",
-                i > 0 ? "lg:border-l-[0.5px] lg:border-l-[rgba(71,71,71,0.8)]" : "",
-              ].join(" ")}
+              delay={i * 80}
+              className={i === 0 || i === 3 ? "lg:col-span-7" : "lg:col-span-5"}
             >
-              <item.icon className="h-5 w-5 text-accent" />
-              <h2
-                className="font-bold text-fg"
-                style={{ fontFamily: "Arial", fontSize: "23px", lineHeight: "36px", letterSpacing: "-1px" }}
-              >
-                {item.title}
-              </h2>
-              <p
-                className="text-fg/70"
-                style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "23px", letterSpacing: "-0.16px" }}
-              >
-                {item.body}
-              </p>
-            </div>
+              <div className={`flex h-full flex-col gap-4 rounded-[22px] border-2 border-[#161719] p-6 shadow-[0_6px_0_#161719] sm:p-8 ${item.tone}`}>
+                <span className="toon-icon">
+                  <item.icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <h2 className="font-display text-2xl font-extrabold tracking-tight">{item.title}</h2>
+                <p className="max-w-[56ch] text-base font-medium leading-relaxed opacity-85">{item.body}</p>
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
       {/* How it works */}
-      <section className="px-5 pb-16 sm:px-8 lg:px-[97px] lg:pb-24">
-        <div className="mx-auto flex w-full max-w-[1533px] flex-col gap-10 lg:flex-row lg:gap-12">
-          <div className="flex w-full flex-col gap-4 lg:max-w-[554px]">
-            <p
-              className="font-bold uppercase text-fg/70"
-              style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px", letterSpacing: "-0.2px" }}
-            >
-              How it works
-            </p>
-            <h2
-              className="max-w-[466px] text-fg"
-              style={{ fontFamily: "Arial", fontSize: "clamp(26px, 3.5vw, 36px)", lineHeight: "1.15" }}
-            >
-              From setup to your first business call
+      <section className="border-y-2 bg-surface-raised px-5 py-16 sm:px-8 lg:px-12 lg:py-24" style={{ borderColor: "var(--toon-edge)" }}>
+        <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+            <h2 className="toon-title max-w-[16ch]" style={{ fontSize: "clamp(30px, 4vw, 50px)", lineHeight: 1.06 }}>
+              From setup to your first business <Underline>call</Underline>
             </h2>
-            <p
-              className="text-fg/70"
-              style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "28px", letterSpacing: "-0.5px" }}
-            >
+            <p className="mt-6 max-w-[52ch] text-base font-medium leading-relaxed text-fg-muted">
               GramVoice Deskphone makes getting your business line simple. Get your Nigerian phone number, set up
               your calling credentials, and start connecting with customers without the stress of traditional
-              phone systems. Whether you're a solo founder, a growing business, or a team handling customer
+              phone systems. Whether you&apos;re a solo founder, a growing business, or a team handling customer
               calls, getting connected is easier than ever.
             </p>
           </div>
 
-          <div className="flex w-full flex-col rounded-[4px] bg-surface-raised lg:max-w-[931px]">
+          <ol className="flex flex-col gap-5 lg:col-span-7">
             {howItWorks.map((step, i) => (
-              <div
-                key={step}
-                className={`flex items-start gap-4 px-6 py-5 ${
-                  i < howItWorks.length - 1 ? "border-b-[0.5px] border-[rgba(71,71,71,0.8)]" : ""
-                }`}
-              >
-                <span
-                  className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[4px] bg-surface-raised font-bold text-accent"
-                  style={{ fontFamily: "Arial", fontSize: "12px" }}
-                >
-                  {i + 1}
-                </span>
-                <p
-                  className="text-fg/70"
-                  style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "25px", letterSpacing: "-0.3px" }}
-                >
-                  {step}
-                </p>
-              </div>
+              <li key={step} className="toon-card flex items-start gap-4 p-5 sm:p-6">
+                <span className="toon-icon font-display text-lg font-extrabold">{i + 1}</span>
+                <p className="pt-1.5 text-base font-medium leading-relaxed text-fg">{step}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
       {/* Vision */}
-      <section className="bg-surface-sunken px-5 py-16 sm:px-8 lg:py-20">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-10">
-          <div className="mx-auto flex max-w-[768px] flex-col items-center gap-4 text-center">
-            <p
-              className="uppercase text-accent"
-              style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px", letterSpacing: "0.5px" }}
-            >
-              Vision
-            </p>
-            <h2
-              className="max-w-[608px] text-fg"
-              style={{ fontFamily: "Arial", fontSize: "clamp(26px, 3.5vw, 36px)", lineHeight: "1.15" }}
-            >
-              Make better business communication accessible to everyone
-            </h2>
-            <p
-              className="max-w-[673px] text-fg/70"
-              style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.3px" }}
-            >
+      <section className="bg-[#0C513F] px-5 py-16 text-white sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto w-full max-w-[1400px]">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <Sticker tone="orange" className="mb-5">Vision</Sticker>
+              <h2 className="font-display max-w-[20ch] font-extrabold tracking-tight" style={{ fontSize: "clamp(30px, 4vw, 50px)", lineHeight: 1.06 }}>
+                Make better business communication accessible to everyone
+              </h2>
+            </div>
+            <p className="max-w-[52ch] text-base font-medium leading-relaxed text-white/80">
               GramVoice Deskphone exists to help businesses in Nigeria and beyond communicate with confidence.
-              From small businesses finding their voice to growing teams serving more customers, we're making
+              From small businesses finding their voice to growing teams serving more customers, we&apos;re making
               business calling simpler to set up, easier to manage, and ready to grow with you.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 overflow-hidden md:grid-cols-3">
-            {values.map((value, i) => (
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {values.map((value) => (
               <div
                 key={value.title}
-                className={`flex min-h-[160px] flex-col gap-3 bg-surface-raised p-8 ${
-                  i < values.length - 1 ? "border-b border-line md:border-b-0 md:border-r" : ""
-                }`}
+                className="rounded-[22px] border-2 border-[#161719] bg-[#FAF6F3] p-6 text-[#161719] shadow-[0_6px_0_#161719] sm:p-7"
               >
-                <h3
-                  className="font-bold text-fg"
-                  style={{ fontFamily: "Arial", fontSize: "24px", lineHeight: "36px", letterSpacing: "-0.3px" }}
-                >
-                  {value.title}
-                </h3>
-                <p
-                  className="text-fg/70"
-                  style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "23px", letterSpacing: "-0.5px" }}
-                >
-                  {value.body}
-                </p>
+                <h3 className="font-display text-2xl font-extrabold tracking-tight">{value.title}</h3>
+                <p className="mt-3 text-[15px] font-medium leading-relaxed text-[#161719]/75">{value.body}</p>
               </div>
             ))}
           </div>
@@ -249,43 +172,30 @@ export default function AboutPage() {
       </section>
 
       {/* Built for search */}
-      <section className="px-5 py-16 sm:px-8 lg:px-[100px] lg:py-24">
-        <div className="mx-auto flex w-full max-w-[1529px] flex-col gap-10 rounded-[4px] bg-surface-raised p-8 lg:flex-row lg:items-center lg:justify-between lg:p-[60px]">
-          <div className="flex w-full flex-col gap-4 lg:max-w-[829px]">
-            <p
-              className="uppercase text-accent"
-              style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px", letterSpacing: "1px" }}
-            >
-              Built for search, built for builders
-            </p>
-            <h2
-              className="max-w-[672px] text-fg"
-              style={{ fontFamily: "Arial", fontSize: "clamp(24px, 3vw, 30px)", lineHeight: "36px" }}
-            >
-              Find GramVoice when you're looking for a smarter way to handle business calls
+      <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="toon-card mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-10 p-6 sm:p-10 lg:grid-cols-12 lg:p-14">
+          <div className="lg:col-span-7">
+            <h2 className="toon-title max-w-[24ch]" style={{ fontSize: "clamp(26px, 3vw, 38px)", lineHeight: 1.1 }}>
+              Find GramVoice when you&apos;re looking for a smarter way to handle business calls
             </h2>
-            <p
-              className="text-fg/70"
-              style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "26px" }}
-            >
-              Whether you're searching for a Nigerian virtual phone number, a business deskphone without
+            <p className="mt-5 max-w-[62ch] text-base font-medium leading-relaxed text-fg-muted">
+              Whether you&apos;re searching for a Nigerian virtual phone number, a business deskphone without
               hardware, SIP credentials, or an easier way to manage customer calls, GramVoice Deskphone helps you
-              get connected in minutes. It's a simpler way for Nigerian businesses and growing teams to make and
+              get connected in minutes. It&apos;s a simpler way for Nigerian businesses and growing teams to make and
               receive calls, manage call activity, and stay connected with customers.
             </p>
           </div>
 
-          <div className="flex w-full flex-wrap gap-2 lg:max-w-[518px]">
+          <ul className="flex flex-wrap gap-2.5 lg:col-span-5">
             {searchKeywords.map((keyword) => (
-              <span
+              <li
                 key={keyword}
-                className="flex h-[36px] items-center justify-center rounded-[4px] border-[0.5px] border-line bg-surface-raised px-4 text-center text-fg/70"
-                style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "18px" }}
+                className="rounded-full border-2 border-line-strong bg-surface-raised px-4 py-2 text-sm font-bold text-fg"
               >
                 {keyword}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -293,41 +203,10 @@ export default function AboutPage() {
       <FAQSection
         items={supportFaqs}
         heading="Questions? We're here to assist!"
-        headingClassName="text-left"
-        containerClassName="mx-auto w-full max-w-[1526px]"
         defaultExpandedIndex={0}
       />
 
-      {/* CTA */}
-      <section className="px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto flex w-full max-w-[791px] flex-col items-center gap-10 text-center">
-          <div className="flex flex-col items-center gap-4">
-            <h2
-              className="text-fg"
-              style={{ fontFamily: "Arial", fontSize: "clamp(30px, 5vw, 56px)", lineHeight: "1.15", letterSpacing: "-0.03em" }}
-            >
-              Ready for your business phone line?
-            </h2>
-            <p
-              className="max-w-[648px] text-fg/70"
-              style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
-            >
-              Get your Nigerian number and SIP credentials in minutes, with no hardware required. Set up your
-              business phone system effortlessly and start making and receiving calls from anywhere.
-            </p>
-          </div>
-
-          <Link
-            href="/devices"
-            className="group flex h-[58px] w-full items-center justify-center gap-2 rounded-[7px] bg-[#FF9C4B] text-white transition-colors hover:bg-fg hover:text-surface sm:w-[233px]"
-            style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.54px" }}
-          >
-            <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-            Get Started Now
-          </Link>
-        </div>
-      </section>
-
+      <CTASection />
       <SiteFooter />
     </main>
   );

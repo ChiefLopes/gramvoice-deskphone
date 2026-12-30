@@ -1,6 +1,7 @@
 import { Mail, MessageCircle, PhoneCall } from "lucide-react";
 import SiteHeader from "@/components/landing/site-header";
 import SiteFooter from "@/components/landing/site-footer";
+import { PageHero, Sticker, Underline } from "@/components/ui/toon";
 import FAQSection from "@/components/faq-section";
 import { supportFaqs } from "@/lib/faqs";
 
@@ -11,7 +12,7 @@ export const metadata = {
 
 const channels = [
   {
-    icon: <PhoneCall className="h-6 w-6 text-fg" />,
+    icon: <PhoneCall className="h-5 w-5" />,
     title: "Phone",
     badge: "Instant support",
     value: "+234 208 591 5215",
@@ -20,7 +21,7 @@ const channels = [
     external: false,
   },
   {
-    icon: <MessageCircle className="h-6 w-6 text-fg" />,
+    icon: <MessageCircle className="h-5 w-5" />,
     title: "WhatsApp",
     badge: "Quick messaging",
     value: "+1 (825) 360-0386",
@@ -31,9 +32,9 @@ const channels = [
   {
     // Inlined rather than <img src="/icon-twitter-x.svg">: that file is
     // fill="white" and would vanish on a light ground. As currentColor it
-    // follows `text-fg` like the lucide icons beside it.
+    // follows the text colour like the lucide icons beside it.
     icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-fg" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
       </svg>
     ),
@@ -45,7 +46,7 @@ const channels = [
     external: true,
   },
   {
-    icon: <Mail className="h-6 w-6 text-fg" />,
+    icon: <Mail className="h-5 w-5" />,
     title: "Email",
     badge: "Efficient communication",
     value: "info@gramvoice.com",
@@ -60,75 +61,48 @@ export default function ContactPage() {
     <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <SiteHeader />
 
-      {/* Intro */}
-      <section className="px-5 pt-32 sm:px-8 sm:pt-40 lg:pt-[246px]">
-        <div className="mx-auto flex w-full max-w-[680px] flex-col items-center gap-6 text-center">
-          <h1
-            className="font-bold text-fg"
-            style={{ fontFamily: "Arial", fontSize: "clamp(34px, 6vw, 62px)", lineHeight: "70px", letterSpacing: "-0.03em" }}
-          >
-            Get In Touch
-          </h1>
-          <p
-            className="text-fg/70"
-            style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px", letterSpacing: "-0.16px" }}
-          >
-            Get in touch for queries, assistance and more. We offer unmatched 24x7 customer support.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        sticker={<Sticker>24x7 customer support</Sticker>}
+        title={
+          <>
+            Get In <Underline>Touch</Underline>
+          </>
+        }
+        lede="Get in touch for queries, assistance and more. We offer unmatched 24x7 customer support."
+      />
 
       {/* Contact channels */}
-      <section className="px-5 pb-8 pt-16 sm:px-8 lg:px-[100px] lg:pb-0 lg:pt-20">
-        <div className="mx-auto grid w-full max-w-[1527px] grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-5 md:grid-cols-2">
           {channels.map((channel) => (
-            <div
+            <a
               key={channel.title}
-              className="flex min-h-[280px] flex-col rounded-[16px] border border-line bg-surface-raised/40 p-6"
+              href={channel.href}
+              target={channel.external ? "_blank" : undefined}
+              rel={channel.external ? "noopener noreferrer" : undefined}
+              className="toon-card group flex items-start gap-4 p-5 transition-transform duration-200 hover:-translate-y-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transform-none sm:gap-5 sm:p-7"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-[12px] bg-surface-raised">
-                {channel.icon}
-              </div>
-
-              <div className="mt-4 flex flex-col items-start gap-2.5">
-                <span className="text-fg" style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "24px" }}>
-                  {channel.title}
+              <span className="toon-icon">{channel.icon}</span>
+              <span className="flex min-w-0 flex-1 flex-col items-start">
+                <span className="flex flex-wrap items-center gap-2.5">
+                  <span className="text-sm font-bold text-fg-muted">{channel.title}</span>
+                  <span className="rounded-full bg-[#FF9C4B]/15 px-2.5 py-0.5 text-xs font-bold text-accent">
+                    {channel.badge}
+                  </span>
                 </span>
-                <span
-                  className="rounded-full border-[0.5px] border-[#FF9C4B]/[0.14] bg-[#FF9C4B]/10 px-2.5 py-1 text-accent"
-                  style={{ fontFamily: "Arial", fontSize: "11px", lineHeight: "16px" }}
-                >
-                  {channel.badge}
+                <span className="toon-title mt-2 max-w-full break-words text-xl group-hover:text-accent sm:text-2xl">
+                  {channel.value}
                 </span>
-              </div>
-
-              <a
-                href={channel.href}
-                target={channel.external ? "_blank" : undefined}
-                rel={channel.external ? "noopener noreferrer" : undefined}
-                className="mt-5 flex min-h-[39px] items-center rounded-[8px] border border-line bg-surface-elevated/50 px-3 text-fg/70 transition-colors hover:border-[#FF9C4B]/40 hover:text-fg"
-                style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "21px" }}
-              >
-                {channel.value}
-              </a>
-
-              <p
-                className="mt-4 text-fg/70"
-                style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "19px" }}
-              >
-                {channel.note}
-              </p>
-            </div>
+                <span className="mt-2 text-sm font-medium leading-relaxed text-fg-muted">{channel.note}</span>
+              </span>
+            </a>
           ))}
         </div>
-      </section>
 
-      {/* CTA */}
-      <section className="px-5 pt-16 sm:px-8 lg:px-[100px] lg:pt-20">
-        <div className="mx-auto flex w-full max-w-[1527px] flex-col items-center justify-between gap-6 rounded-[16px] border border-line bg-surface-raised/40 px-6 py-10 text-center sm:flex-row sm:px-10 sm:text-left">
+        <div className="mx-auto mt-10 flex w-full max-w-[1400px] flex-col items-start justify-between gap-6 rounded-[28px] border-2 border-[#161719] bg-[#0C513F] p-7 text-white shadow-[0_10px_0_#161719] sm:flex-row sm:items-center sm:p-10">
           <h2
-            className="font-bold text-fg"
-            style={{ fontFamily: "Arial", fontSize: "clamp(24px, 3vw, 36px)", lineHeight: "1.2", letterSpacing: "-0.02em" }}
+            className="font-display max-w-[20ch] font-extrabold tracking-tight"
+            style={{ fontSize: "clamp(26px, 3vw, 38px)", lineHeight: 1.1 }}
           >
             Global phone numbers at your fingertips.
           </h2>
@@ -136,8 +110,7 @@ export default function ContactPage() {
             href="https://dashboard.gramvoice.com/auth/register"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-[#FF9C4B] px-6 py-3 font-semibold text-black transition-opacity hover:opacity-90"
-            style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "22px" }}
+            className="toon-btn toon-btn-primary h-12 shrink-0"
           >
             Get Started Now
           </a>
@@ -148,8 +121,6 @@ export default function ContactPage() {
       <FAQSection
         items={supportFaqs}
         heading="Questions? We're here to assist!"
-        headingClassName="text-left"
-        containerClassName="mx-auto w-full max-w-[1526px]"
         defaultExpandedIndex={0}
       />
 

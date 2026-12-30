@@ -62,7 +62,7 @@ function TrackContent() {
               if (order) detail.refetch();
             }}
             aria-label="Refresh tracking"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-elevated text-fg/80 transition-colors hover:text-fg"
+            className="toon-round"
           >
             <RefreshCw className={`h-4 w-4 ${detail.isFetching ? "animate-spin" : ""}`} />
           </button>
@@ -71,19 +71,19 @@ function TrackContent() {
 
       <form
         onSubmit={submit}
-        className="mb-4 flex min-h-[62px] flex-col gap-3 rounded-[12px] bg-surface-raised p-3 sm:flex-row sm:items-center sm:p-4"
+        className="toon-card mb-6 flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:pl-5"
       >
-        <Search className="hidden h-5 w-5 shrink-0 text-fg-muted/70 sm:block" />
+        <Search className="hidden h-5 w-5 shrink-0 text-fg-muted sm:block" />
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Enter your order Number"
           aria-label="Order number"
-          className="h-10 min-w-0 flex-1 bg-transparent text-[15px] text-fg outline-none placeholder:text-fg-muted/70"
+          className="h-10 min-w-0 flex-1 bg-transparent px-2 text-base font-medium text-fg outline-none sm:px-0 placeholder:text-fg-muted"
         />
         <button
           type="submit"
-          className="h-[50px] w-full shrink-0 rounded-[20px] bg-fg text-[15px] font-semibold text-surface transition-opacity hover:opacity-90 sm:w-[117px]"
+          className="toon-btn toon-btn-primary w-full shrink-0 sm:w-auto"
         >
           Search
         </button>
@@ -95,11 +95,8 @@ function TrackContent() {
             <Link
               key={o.order_number}
               href={`/track?order=${encodeURIComponent(o.order_number)}`}
-              className={`rounded-lg px-3 py-1.5 text-[12px] transition-colors ${
-                o.order_number.toUpperCase() === order.toUpperCase()
-                  ? "bg-fg font-semibold text-surface"
-                  : "bg-surface-raised text-fg-muted hover:text-fg"
-              }`}
+              aria-current={o.order_number.toUpperCase() === order.toUpperCase() ? "page" : undefined}
+              className="toon-chip"
             >
               {o.order_number}
             </Link>
@@ -121,9 +118,9 @@ function TrackContent() {
           <SideColumn s={shipment} />
         </div>
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-[20px] bg-surface-raised px-6 py-16 text-center">
-          <PackageSearch className="h-10 w-10 text-fg-muted/70" />
-          <h2 className="text-[18px] font-bold text-fg">
+        <div className="flex flex-col items-center gap-3 toon-card px-6 py-16 text-center">
+          <span className="toon-icon h-16 w-16 -rotate-3 rounded-2xl shadow-[0_4px_0_#161719]"><PackageSearch className="h-8 w-8" /></span>
+          <h2 className="toon-title text-xl">
             {notFound
               ? "We couldn't find that order"
               : failed
@@ -144,7 +141,7 @@ function TrackContent() {
           {noOrders && (
             <Link
               href="/devices"
-              className="mt-2 inline-flex h-11 items-center rounded-[12px] bg-[#FF9C4B] px-6 text-[14px] font-medium text-white hover:opacity-90"
+              className="mt-2 toon-btn toon-btn-primary"
             >
               Browse deskphones
             </Link>

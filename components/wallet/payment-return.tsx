@@ -79,13 +79,13 @@ export function PaymentReturn() {
 
   const tone =
     state.kind === "credited"
-      ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
+      ? "border-emerald-500/20 bg-emerald-500/10 text-accent-success"
       : state.kind === "failed"
-        ? "border-red-500/20 bg-red-500/10 text-red-400"
-        : "border-brand/20 bg-brand-soft text-brand";
+        ? "border-red-500/20 bg-red-500/10 text-red-700 dark:text-red-400"
+        : "border-brand/50 bg-brand-soft text-accent";
 
   return (
-    <div className={`animate-slide-down mb-5 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm ${tone}`}>
+    <div className={`animate-slide-down mb-5 flex items-center gap-3 rounded-2xl border-2 font-semibold px-4 py-3 text-sm ${tone}`}>
       {state.kind === "checking" && <Loader2 className="h-4 w-4 animate-spin" />}
       {state.kind === "credited" && <CheckCircle2 className="h-4 w-4" />}
       {state.kind === "failed" && <XCircle className="h-4 w-4" />}

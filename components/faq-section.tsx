@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
   MessageCircleQuestion,
@@ -10,6 +10,7 @@ import {
   Plus,
   Sparkles,
 } from "lucide-react";
+import { useTheme } from "@/lib/theme";
 
 export interface FaqItem {
   question: string;
@@ -50,21 +51,19 @@ export default function FAQSection({
   headingClassName,
   defaultExpandedIndex = 1,
   containerClassName = "mx-auto w-full max-w-[1400px]",
-  surface,
 }: {
   items?: FaqItem[];
   heading?: string;
   headingClassName?: string;
   defaultExpandedIndex?: number | null;
   containerClassName?: string;
-  surface?: "light" | "dark";
 } = {}) {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(
     defaultExpandedIndex
   );
 
-  const isDark = surface === "dark";
-  const hasExplicitSurface = surface !== undefined;
+  const { resolved } = useTheme();
+  const isDark = resolved === "dark";
 
   const toggleExpand = (index: number) => {
     setExpandedIndex((prev) => (prev === index ? null : index));
@@ -72,13 +71,9 @@ export default function FAQSection({
 
   return (
     <section
-      data-surface={hasExplicitSurface ? surface : undefined}
+      data-surface={isDark ? "dark" : "light"}
       className={`relative border-t-2 px-5 py-16 transition-colors duration-300 sm:px-8 lg:px-12 lg:py-24 ${
-        hasExplicitSurface
-          ? isDark
-            ? "border-white/10 bg-[#090A0D] text-white"
-            : "border-[#161719]/10 bg-[#FAF6F3] text-[#161719]"
-          : "border-line bg-surface text-fg"
+        isDark ? "border-white/10 bg-[#090A0D] text-white" : "border-[#161719]/10 bg-[#FAF6F3] text-[#161719]"
       }`}
     >
       <div className={containerClassName}>
@@ -92,11 +87,7 @@ export default function FAQSection({
 
             <h2
               className={`font-display font-extrabold tracking-tight ${
-                hasExplicitSurface
-                  ? isDark
-                    ? "text-white"
-                    : "text-[#161719]"
-                  : "text-fg"
+                isDark ? "text-white" : "text-[#161719]"
               } ${headingClassName ?? ""}`}
               style={{
                 fontSize: "clamp(30px, 4vw, 50px)",
@@ -108,11 +99,7 @@ export default function FAQSection({
 
             <p
               className={`mt-4 max-w-[42ch] text-base font-medium leading-relaxed ${
-                hasExplicitSurface
-                  ? isDark
-                    ? "text-white/70"
-                    : "text-[#67676A]"
-                  : "text-fg-muted"
+                isDark ? "text-white/70" : "text-[#67676A]"
               }`}
             >
               Everything you need to know about Nigerian DID numbers, SIP
@@ -122,11 +109,7 @@ export default function FAQSection({
             {/* Support Callout Card */}
             <div
               className={`mt-8 rounded-[22px] border-2 p-5 transition-colors ${
-                hasExplicitSurface
-                  ? isDark
-                    ? "border-white/15 bg-[#14151B] shadow-[0_8px_0_#26172E]"
-                    : "border-[#161719] bg-white shadow-[0_8px_0_#26172E]"
-                  : "border-line-strong bg-surface-raised"
+                isDark ? "border-white/15 bg-[#14151B] shadow-[0_8px_0_#26172E]" : "border-[#161719] bg-white shadow-[0_8px_0_#26172E]"
               }`}
             >
               <div className="flex items-start gap-3.5">
@@ -139,11 +122,7 @@ export default function FAQSection({
                   </h3>
                   <p
                     className={`mt-1 text-xs leading-relaxed ${
-                      hasExplicitSurface
-                        ? isDark
-                          ? "text-white/65"
-                          : "text-[#67676A]"
-                        : "text-fg-muted"
+                      isDark ? "text-white/65" : "text-[#67676A]"
                     }`}
                   >
                     Our Lagos &amp; Abuja team can help you pick the right DID
@@ -160,11 +139,7 @@ export default function FAQSection({
                     <Link
                       href="/devices"
                       className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-bold transition-colors ${
-                        hasExplicitSurface
-                          ? isDark
-                            ? "text-white/80 hover:text-[#FF9C4B]"
-                            : "text-[#161719] hover:text-[#A85F28]"
-                          : "text-fg hover:text-accent"
+                        isDark ? "text-white/80 hover:text-[#FF9C4B]" : "text-[#161719] hover:text-[#A85F28]"
                       }`}
                     >
                       Browse Devices →
@@ -187,16 +162,8 @@ export default function FAQSection({
                   onMouseEnter={() => setExpandedIndex(index)}
                   className={`overflow-hidden rounded-[20px] border-2 transition-all duration-200 ${
                     isExpanded
-                      ? hasExplicitSurface
-                        ? isDark
-                          ? "border-white/25 bg-[#14151B] shadow-[0_8px_0_#26172E]"
-                          : "border-[#161719] bg-white shadow-[0_8px_0_#161719]"
-                        : "border-line-strong bg-surface-raised shadow-card"
-                      : hasExplicitSurface
-                      ? isDark
-                        ? "border-white/10 bg-[#111216]/75 hover:border-white/25"
-                        : "border-[#E4DFDA] bg-white/80 hover:border-[#161719]/40 hover:bg-white"
-                      : "border-line bg-surface-raised/60 hover:border-line-strong"
+                      ? isDark ? "border-white/25 bg-[#14151B] shadow-[0_8px_0_#26172E]" : "border-[#161719] bg-white shadow-[0_8px_0_#161719]"
+                      : isDark ? "border-white/10 bg-[#111216]/75 hover:border-white/25" : "border-[#E4DFDA] bg-white/80 hover:border-[#161719]/40 hover:bg-white"
                   }`}
                 >
                   <button
@@ -210,11 +177,7 @@ export default function FAQSection({
                         className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-extrabold transition-colors ${
                           isExpanded
                             ? "border-2 border-[#161719] bg-[#FF9C4B] text-[#161719]"
-                            : hasExplicitSurface
-                            ? isDark
-                              ? "bg-white/10 text-white/70"
-                              : "bg-[#FAF6F3] text-[#67676A]"
-                            : "bg-surface-sunken text-fg-muted"
+                            : isDark ? "bg-white/10 text-white/70" : "bg-[#FAF6F3] text-[#67676A]"
                         }`}
                       >
                         {numLabel}
@@ -228,11 +191,7 @@ export default function FAQSection({
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
                         isExpanded
                           ? "border-[#161719] bg-[#0C513F] text-white"
-                          : hasExplicitSurface
-                          ? isDark
-                            ? "border-white/15 text-white/70"
-                            : "border-[#E4DFDA] text-[#67676A]"
-                          : "border-line text-fg-muted"
+                          : isDark ? "border-white/15 text-white/70" : "border-[#E4DFDA] text-[#67676A]"
                       }`}
                     >
                       {isExpanded ? (
@@ -245,7 +204,7 @@ export default function FAQSection({
 
                   <AnimatePresence initial={false}>
                     {isExpanded && (
-                      <motion.div
+                      <m.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -254,16 +213,12 @@ export default function FAQSection({
                       >
                         <p
                           className={`px-5 pb-5 pl-[66px] text-sm leading-relaxed sm:px-6 sm:pb-6 sm:pl-[70px] sm:text-base ${
-                            hasExplicitSurface
-                              ? isDark
-                                ? "text-white/75"
-                                : "text-[#67676A]"
-                              : "text-fg-muted"
+                            isDark ? "text-white/75" : "text-[#67676A]"
                           }`}
                         >
                           {faq.answer}
                         </p>
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>

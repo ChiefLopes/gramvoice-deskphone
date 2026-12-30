@@ -139,6 +139,7 @@ export default function AddressInput({
       <MapPin className="h-5 w-5 shrink-0 text-fg/50" />
       <input
         type="text"
+        aria-label="Service address"
         role="combobox"
         aria-expanded={open && items.length > 0}
         aria-controls={listId}
@@ -154,8 +155,7 @@ export default function AddressInput({
         onFocus={() => items.length && setOpen(true)}
         onKeyDown={onKey}
         placeholder={placeholder}
-        className="h-11 w-full min-w-0 bg-transparent text-fg placeholder-fg-muted outline-none"
-        style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.16px" }}
+        className="h-11 w-full min-w-0 bg-transparent text-base font-medium text-fg placeholder-fg-muted outline-none"
       />
       {loading && <Loader2 className="h-4 w-4 shrink-0 animate-spin text-fg/50" aria-hidden />}
       <button
@@ -173,7 +173,7 @@ export default function AddressInput({
         <ul
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-30 mt-3 max-h-[280px] overflow-y-auto rounded-2xl border border-line bg-surface-raised py-1.5 text-left shadow-[0_20px_50px_-12px_rgba(0,0,0,0.8)]"
+          className="absolute left-0 right-0 top-full z-30 mt-3 max-h-[280px] overflow-y-auto toon-card rounded-2xl py-1.5 text-left"
         >
           {items.map((s, i) => (
             <li
@@ -187,12 +187,11 @@ export default function AddressInput({
               }}
               onMouseEnter={() => setHighlight(i)}
               className={`flex cursor-pointer items-start gap-3 px-4 py-2.5 ${i === highlight ? "bg-fg/10" : ""}`}
-              style={{ fontFamily: "Arial" }}
             >
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span className="min-w-0">
-                <span className="block truncate text-[14px] text-fg">{s.main}</span>
-                {s.secondary && <span className="block truncate text-[12px] text-fg/50">{s.secondary}</span>}
+                <span className="block truncate text-sm font-semibold text-fg">{s.main}</span>
+                {s.secondary && <span className="block truncate text-xs text-fg-muted">{s.secondary}</span>}
               </span>
             </li>
           ))}

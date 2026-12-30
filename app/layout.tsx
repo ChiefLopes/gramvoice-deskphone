@@ -22,6 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
   variable: "--font-mono",
   display: "swap",
+  // Only small labels use it, so do not compete with the headline fonts.
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -41,8 +43,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#FAF6F3" },
+    { media: "(prefers-color-scheme: dark)", color: "#090A0D" },
   ],
 };
 
@@ -53,16 +55,18 @@ export const viewport: Viewport = {
  * token layer falls back to prefers-color-scheme until the attribute exists.
  *
  * Deliberately tiny and dependency-free, and wrapped in try/catch because
- * localStorage throws outright in some privacy modes. Keep the attribute logic
+ * localStorage throws outright in some privacy modes. With nothing stored the
+ * site opens light, the look the landing page is drawn for. Keep the attribute logic
  * in step with applyTheme() in lib/theme.tsx.
  */
 const THEME_BOOTSTRAP = `
 (function(){try{
   var p = localStorage.getItem('gv-theme');
   var d = document.documentElement;
-  if (p === 'light' || p === 'dark') { d.setAttribute('data-theme', p); d.style.colorScheme = p; }
+  if (p !== 'dark' && p !== 'system') p = 'light';
+  if (p !== 'system') { d.setAttribute('data-theme', p); d.style.colorScheme = p; }
   else { d.removeAttribute('data-theme'); d.style.colorScheme = 'light dark'; }
-}catch(e){}})();
+}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 `;
 
 export default function RootLayout({

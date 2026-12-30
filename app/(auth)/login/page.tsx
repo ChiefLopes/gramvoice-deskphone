@@ -12,6 +12,7 @@ import {
   AuthInput,
   AuthPasswordInput,
   AuthSubmit,
+  AuthSwitch,
 } from "@/components/auth/auth-fields";
 
 /** The page to return to after signing in — same-site paths only, never an off-site URL. */
@@ -43,12 +44,12 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout panelImage="/auth-login.png">
-      <form onSubmit={onSubmit} className="flex w-full flex-col gap-[30px]">
+    <AuthLayout panelImage="/hero-chowdeck-bg.jpg">
+      <form onSubmit={onSubmit} className="flex w-full flex-col gap-7">
         <div className="flex flex-col gap-5">
           <AuthHeading>Back again? Let&rsquo;s get to work</AuthHeading>
 
-          <div className="flex flex-col gap-[25px]">
+          <div className="flex flex-col gap-5">
             <AuthField label="Email *" htmlFor="email">
               <AuthInput
                 id="email"
@@ -67,9 +68,7 @@ export default function LoginPage() {
               trailing={
                 <Link
                   href="/forgot-password"
-                  className="text-accent transition-opacity hover:opacity-80"
-                  style={{ fontFamily: "Arial", fontSize: "12px", lineHeight: "16px" }}
-                >
+                  className="text-xs font-bold text-accent hover:underline">
                   Forgot Password?
                 </Link>
               }
@@ -91,12 +90,12 @@ export default function LoginPage() {
         <div className="flex flex-col items-center gap-5">
           <AuthSubmit busy={busy}>{busy ? "Logging in…" : "Login"}</AuthSubmit>
 
-          <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
-            <span className="text-fg/70">New here? </span>
-            <Link href="/register" className="text-fg hover:underline">
+          <AuthSwitch>
+            New here?{" "}
+            <Link href="/register">
               Create an Account
             </Link>
-          </p>
+          </AuthSwitch>
         </div>
       </form>
     </AuthLayout>

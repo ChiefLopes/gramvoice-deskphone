@@ -1,11 +1,11 @@
 "use client";
 
 import { Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight } from "lucide-react";
+import CartoonDeskphone from "@/components/illustrations/cartoon-deskphone";
 import SiteHeader from "@/components/landing/site-header";
 import { formatNaira } from "@/lib/device-order";
 import { getDeviceOrder, type ApiDeviceOrder } from "@/lib/device-orders";
@@ -72,66 +72,56 @@ function OrderConfirmed() {
     <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <SiteHeader />
 
-      <section className="px-5 pb-24 pt-32 sm:px-8 lg:pt-[220px]">
+      <section className="px-5 pb-24 pt-32 sm:px-8 lg:pt-40">
         {confirmed === undefined ? null : confirmed === null ? (
           <div className="mx-auto flex w-full max-w-[600px] flex-col items-center gap-6 text-center">
-            <h1 className="text-fg" style={{ fontFamily: "Arial", fontSize: "clamp(28px, 4vw, 40px)", letterSpacing: "-1px" }}>
+            <CartoonDeskphone className="max-w-[220px]" />
+            <h1 className="toon-title" style={{ fontSize: "clamp(30px, 4vw, 44px)", lineHeight: 1.1 }}>
               No recent order found
             </h1>
-            <p className="text-fg/70" style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "1.5" }}>
+            <p className="text-base font-medium leading-relaxed text-fg-muted">
               We couldn't find that order on your account. Sign in with the account you ordered with, or head back
               to the device lineup to start a new order.
             </p>
             <Link
               href="/devices"
-              className="flex h-[52px] items-center justify-center rounded-[7px] bg-[#FF9C4B] px-8 font-semibold text-white transition-colors hover:bg-fg hover:text-surface"
-              style={{ fontFamily: "Arial", fontSize: "16px" }}
+              className="toon-btn toon-btn-primary h-12"
             >
               Browse devices
             </Link>
           </div>
         ) : (
           <div className="mx-auto flex w-full max-w-[812px] flex-col items-center gap-9">
-            {/* The astronaut is a cutout of a WHITE spacesuit with a white matte
-                fringe: on a light ground it loses its silhouette and the fringe
-                shows. It keeps a dark panel in both themes so the figure reads
-                the way it was composed. */}
-            <div
-              data-surface="dark"
-              className="relative flex h-[180px] w-[320px] items-center justify-center overflow-hidden rounded-[20px] bg-surface-raised sm:h-[220px] sm:w-[390px] lg:h-[298px] lg:w-[530px]"
-            >
-              <Image src="/order-confirmed-astronaut.png" alt="" fill className="object-contain" priority />
+            <div className="relative flex w-full max-w-[530px] items-center justify-center rounded-[28px] border-2 border-[#161719] bg-[#0C513F] px-8 py-6 shadow-[0_10px_0_#161719]">
+              <CartoonDeskphone className="max-w-[260px]" />
             </div>
 
             <div className="flex flex-col items-center gap-2 text-center">
-              <h1
-                className="font-bold text-fg"
-                style={{ fontFamily: "Arial", fontSize: "clamp(28px, 5vw, 40px)", letterSpacing: "-1px" }}
-              >
+              <h1 className="toon-title" style={{ fontSize: "clamp(32px, 5vw, 48px)", lineHeight: 1.08 }}>
                 Your deskphones are on the way.
               </h1>
-              <p className="max-w-[601px] text-fg/70" style={{ fontFamily: "Arial", fontSize: "16px", lineHeight: "1.5" }}>
+              <p className="max-w-[601px] text-base font-medium leading-relaxed text-fg-muted">
                 Thanks{confirmed.customer.contactName ? `, ${confirmed.customer.contactName}` : ""}. Your order is
                 paid and confirmed. It will be delivered to {confirmed.customer.deliveryAddress}.
               </p>
             </div>
 
             {/* Order card */}
-            <div className="flex w-full flex-col gap-5 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
-              <div className="flex items-center justify-between" style={{ fontFamily: "Arial" }}>
+            <div className="flex w-full flex-col gap-5 toon-card p-6 sm:p-9">
+              <div className="flex items-center justify-between">
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-fg/70" style={{ fontSize: "16px" }}>
+                  <span className="text-sm font-medium text-fg-muted">
                     Order number
                   </span>
-                  <span className="text-fg" style={{ fontSize: "clamp(18px, 2.5vw, 24px)" }}>
+                  <span className="toon-title text-xl sm:text-2xl">
                     {confirmed.orderNumber}
                   </span>
                 </div>
                 <div className="flex flex-col items-end gap-1.5">
-                  <span className="text-fg/70" style={{ fontSize: "16px" }}>
+                  <span className="text-sm font-medium text-fg-muted">
                     Status
                   </span>
-                  <span className="text-accent" style={{ fontSize: "18px" }}>
+                  <span className="rounded-full bg-[#0C513F] px-3 py-1 text-sm font-bold text-white">
                     Confirmed
                   </span>
                 </div>
@@ -139,26 +129,25 @@ function OrderConfirmed() {
 
               <div className="h-px w-full bg-fg/10" />
 
-              <div className="flex flex-col gap-2.5" style={{ fontFamily: "Arial", fontSize: "15px", letterSpacing: "-0.28px" }}>
+              <div className="flex flex-col gap-2.5" style={{ fontSize: "15px" }}>
                 {confirmed.summary.lines.map((line) => (
                   <div key={line.label} className="flex items-center justify-between gap-4">
-                    <span className="text-fg/60">{line.label}</span>
-                    <span className="shrink-0 text-fg/90">{formatNaira(line.amount)}</span>
+                    <span className="text-fg-muted">{line.label}</span>
+                    <span className="shrink-0 font-semibold text-fg">{formatNaira(line.amount)}</span>
                   </div>
                 ))}
               </div>
 
               <div className="h-px w-full bg-fg/10" />
 
-              <div className="flex items-center justify-between text-fg" style={{ fontFamily: "Arial", fontSize: "18px" }}>
+              <div className="flex items-center justify-between text-lg font-bold text-fg">
                 <span>Total paid today</span>
                 <span>{formatNaira(confirmed.summary.oneTimeTotal)}</span>
               </div>
 
               {confirmed.summary.monthlyTotal > 0 && (
                 <div
-                  className="flex items-center justify-between rounded-[6px] bg-surface-raised px-5 py-4"
-                  style={{ fontFamily: "Arial", fontSize: "18px" }}
+                  className="flex items-center justify-between rounded-2xl bg-surface-raised px-5 py-4 text-base font-bold"
                 >
                   <span className="text-fg">Monthly Unlimited plan (optional)</span>
                   <span className="font-bold text-accent">{formatNaira(confirmed.summary.monthlyTotal)}</span>
@@ -168,38 +157,36 @@ function OrderConfirmed() {
 
             {/* Info cards */}
             <div className="flex w-full flex-col gap-6 sm:flex-row">
-              <div className="flex w-full flex-col gap-2 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6">
-                <h3 className="text-fg" style={{ fontFamily: "Arial", fontSize: "22px", letterSpacing: "-1px" }}>
+              <div className="flex w-full flex-col gap-2 toon-card p-6">
+                <h3 className="toon-title text-xl">
                   What happens next
                 </h3>
-                <p className="text-fg/70" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.6" }}>
+                <p className="text-base font-medium leading-relaxed text-fg-muted">
                   We'll prepare and dispatch your devices. Follow every step of the journey in Track Package on your dashboard.
                 </p>
               </div>
-              <div className="flex w-full flex-col gap-2 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6">
-                <h3 className="text-fg" style={{ fontFamily: "Arial", fontSize: "22px", letterSpacing: "-1px" }}>
+              <div className="flex w-full flex-col gap-2 toon-card p-6">
+                <h3 className="toon-title text-xl">
                   Need help?
                 </h3>
-                <p className="text-fg/70" style={{ fontFamily: "Arial", fontSize: "15px", lineHeight: "1.6" }}>
+                <p className="text-base font-medium leading-relaxed text-fg-muted">
                   Questions about your order? Quote your order number and reach us through the contact page.
                 </p>
               </div>
             </div>
 
             {/* Actions */}
-            <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-10">
+            <div className="flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-4">
               <button
                 type="button"
                 onClick={handleDownloadReceipt}
-                className="flex h-[58px] w-full items-center justify-center rounded-[7px] bg-fg font-semibold text-surface transition-colors hover:bg-fg/90 sm:w-[233px]"
-                style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.54px" }}
+                className="toon-btn toon-btn-plain h-12 w-full sm:w-auto"
               >
                 Download Receipt
               </button>
               <Link
                 href={`/track?order=${encodeURIComponent(confirmed.orderNumber)}`}
-                className="group flex h-[58px] w-full items-center justify-center gap-2 rounded-[7px] bg-[#FF9C4B] font-semibold text-white transition-colors hover:bg-fg hover:text-surface sm:w-[233px]"
-                style={{ fontFamily: "Arial", fontSize: "18px", letterSpacing: "-0.54px" }}
+                className="group toon-btn toon-btn-primary h-12 w-full sm:w-auto"
               >
                 Track your order
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />

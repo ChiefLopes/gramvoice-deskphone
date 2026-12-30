@@ -9,7 +9,9 @@ import {
   AuthField,
   AuthHeading,
   AuthInput,
+  AuthNotice,
   AuthSubmit,
+  AuthSwitch,
 } from "@/components/auth/auth-fields";
 
 export default function ForgotPasswordPage() {
@@ -34,19 +36,17 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <AuthLayout panelImage="/auth-forgot.png">
+    <AuthLayout panelImage="/step-3-connect.jpg">
       <form onSubmit={onSubmit} className="flex w-full flex-col gap-5">
         <div className="flex max-w-[406px] flex-col gap-2.5">
           <AuthHeading>Forgot Password</AuthHeading>
           <p
-            className="text-fg/70"
-            style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "22px", letterSpacing: "-0.16px" }}
-          >
+            className="text-fg/70">
             Enter your email address and we&rsquo;ll email you a link to reset your password.
           </p>
         </div>
 
-        <div className="flex flex-col gap-[30px]">
+        <div className="flex flex-col gap-7">
           <AuthField label="Email *" htmlFor="email">
             <AuthInput
               id="email"
@@ -61,32 +61,28 @@ export default function ForgotPasswordPage() {
 
           {error && <AuthError>{error}</AuthError>}
           {sent && (
-            <p
-              className="rounded-lg border border-emerald-900/50 bg-emerald-950/40 px-3 py-2 text-emerald-300"
-              style={{ fontFamily: "Arial", fontSize: "14px" }}
-              role="status"
-            >
+            <AuthNotice>
               If an account exists for that email, we&rsquo;ve sent a link to reset your password. Check your inbox
               (and spam folder) — the link is valid for one hour.
-            </p>
+            </AuthNotice>
           )}
 
           <div className="flex flex-col items-center gap-5">
             <AuthSubmit busy={busy}>{busy ? "Sending…" : sent ? "Send again" : "Send reset link"}</AuthSubmit>
 
-            <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
-              <span className="text-fg/70">Remember your password? </span>
-              <Link href="/login" className="text-fg hover:underline">
+            <AuthSwitch>
+              Remember your password?{" "}
+              <Link href="/login">
                 Login
               </Link>
-            </p>
+            </AuthSwitch>
 
-            <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
-              <span className="text-fg/70">Don&rsquo;t have an account? </span>
-              <Link href="/register" className="text-fg hover:underline">
+            <AuthSwitch>
+              Don&rsquo;t have an account?{" "}
+              <Link href="/register">
                 Create account
               </Link>
-            </p>
+            </AuthSwitch>
           </div>
         </div>
       </form>

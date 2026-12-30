@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
-  motion,
+  m,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -108,7 +108,7 @@ export default function PricingCtaSection({
           }`}
         >
           {/* Floating Parallax Cursor Tags (Desktop) */}
-          <motion.button
+          <m.button
             type="button"
             style={{ y: tagYLeft }}
             onClick={() => setFilter("incoming")}
@@ -116,9 +116,9 @@ export default function PricingCtaSection({
           >
             <PhoneIncoming className="h-3.5 w-3.5" />
             Incoming
-          </motion.button>
+          </m.button>
 
-          <motion.button
+          <m.button
             type="button"
             style={{ y: tagYRight }}
             onClick={() => setFilter("outgoing")}
@@ -126,7 +126,7 @@ export default function PricingCtaSection({
           >
             <PhoneOutgoing className="h-3.5 w-3.5 text-[#34D399]" />
             Outgoing
-          </motion.button>
+          </m.button>
 
           {/* Centered Editorial Heading */}
           <div className="mx-auto max-w-[780px] text-center">
@@ -248,7 +248,7 @@ export default function PricingCtaSection({
             {/* Live Call Rows */}
             <div className="p-4 sm:p-6">
               <AnimatePresence mode="popLayout" initial={false}>
-                <motion.div
+                <m.div
                   key={filter}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -282,7 +282,7 @@ export default function PricingCtaSection({
                       </span>
                     </div>
                   ))}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </div>

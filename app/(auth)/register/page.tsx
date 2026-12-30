@@ -12,6 +12,7 @@ import {
   AuthInput,
   AuthPasswordInput,
   AuthSubmit,
+  AuthSwitch,
 } from "@/components/auth/auth-fields";
 
 export default function RegisterPage() {
@@ -52,12 +53,12 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthLayout panelImage="/auth-register.png">
+    <AuthLayout panelImage="/step-1-number.jpg">
       <form onSubmit={onSubmit} className="flex w-full flex-col gap-5">
         <AuthHeading>Alright, Let&rsquo;s Roll!</AuthHeading>
 
-        <div className="flex flex-col gap-[30px]">
-          <div className="flex flex-col gap-[27px]">
+        <div className="flex flex-col gap-7">
+          <div className="flex flex-col gap-5">
             <AuthField label="Full name *" htmlFor="full_name">
               <AuthInput
                 id="full_name"
@@ -123,12 +124,12 @@ export default function RegisterPage() {
           <div className="flex flex-col items-center gap-5">
             <AuthSubmit busy={busy}>{busy ? "Creating account…" : "Create Account"}</AuthSubmit>
 
-            <p className="text-center" style={{ fontFamily: "Arial", fontSize: "14px", lineHeight: "20px" }}>
-              <span className="text-fg/70">Already have an account? </span>
-              <Link href="/login" className="text-fg hover:underline">
+            <AuthSwitch>
+              Already have an account?{" "}
+              <Link href="/login">
                 Login
               </Link>
-            </p>
+            </AuthSwitch>
           </div>
         </div>
       </form>

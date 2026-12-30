@@ -20,15 +20,15 @@ export default function ServiceLocation() {
   }, []);
 
   return (
-    <div className="mx-auto flex w-full max-w-[1528px] items-center gap-4 rounded-[16px] border border-line bg-surface-raised px-5 py-4 sm:px-6">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-raised">
-        <MapPin className="h-5 w-5 text-accent" />
+    <div className="toon-card flex w-full items-center gap-4 rounded-[18px] px-4 py-3.5">
+      <div className="toon-icon">
+        <MapPin className="h-5 w-5" />
       </div>
-      <div className="flex min-w-0 flex-col gap-0.5" style={{ fontFamily: "Arial" }}>
-        <span className="text-fg/60" style={{ fontSize: "13px", lineHeight: "18px", letterSpacing: "-0.16px" }}>
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <span className="font-semibold text-fg-muted" style={{ fontSize: "13px", lineHeight: "18px" }}>
           Service location
         </span>
-        <span className="break-words text-fg" style={{ fontSize: "16px", lineHeight: "22px", letterSpacing: "-0.16px" }}>
+        <span className="break-words font-bold text-fg" style={{ fontSize: "16px", lineHeight: "22px" }}>
           {!ready ? " " : saved || (
             <>
               Not set yet.{" "}

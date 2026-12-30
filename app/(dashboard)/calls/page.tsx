@@ -1,16 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDownLeft, ArrowUpRight, ChevronDown, PhoneCall, Play, RefreshCw, Search } from "lucide-react";
 import { api } from "@/lib/api";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
-import { RecordingDialog } from "@/components/calls/recording-dialog";
 import RowMenu, { type RowMenuItem } from "@/components/calls/row-menu";
 import PageHeader from "@/components/dashboard/page-header";
 import { pageList } from "@/lib/pagination";
 import { cn } from "@/lib/utils";
 import type { CallLog, Pagination } from "@/lib/types";
+
+// Dialogs load the first time they are opened.
+const RecordingDialog = dynamic(() => import("@/components/calls/recording-dialog").then((mod) => mod.RecordingDialog));
 
 type Filter = "all" | "inbound" | "outbound" | "missed";
 
@@ -140,7 +143,7 @@ export default function CallLogsPage() {
               disabled={calls.isFetching}
               aria-label="Refresh call logs"
               title="Refresh"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-elevated text-fg/80 transition-colors hover:bg-line hover:text-fg disabled:pointer-events-none disabled:opacity-60"
+              className="toon-round disabled:pointer-events-none disabled:opacity-60"
             >
               <RefreshCw className={cn("h-4 w-4", calls.isFetching && "animate-spin")} />
             </button>
@@ -157,14 +160,14 @@ export default function CallLogsPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by number or call ID…"
-              className="h-10 w-full rounded-[8px] bg-surface-raised py-3 pl-10 pr-4 text-[13px] text-fg placeholder-fg-muted outline-none transition-colors focus:ring-1 focus:ring-[#FF9C4B]/50"
+              className="toon-input pl-10 pr-4"
             />
           </label>
 
           {(["From", "To"] as const).map((label) => {
             const value = label === "From" ? fromDate : toDate;
             return (
-              <label key={label} className="flex h-10 items-center gap-2 rounded-[3px] bg-surface-raised px-3 text-[12px] text-fg-muted">
+              <label key={label} className="toon-input flex w-auto items-center gap-2 px-3 text-xs font-bold text-fg-muted focus-within:border-[#FF9C4B]">
                 {label}
                 <input
                   type="date"
@@ -175,7 +178,7 @@ export default function CallLogsPage() {
                     (label === "From" ? setFromDate : setToDate)(e.target.value);
                     setPage(1);
                   }}
-                  className="bg-transparent text-fg/80 outline-none [color-scheme:dark]"
+                  className="bg-transparent text-fg/80 outline-none"
                 />
               </label>
             );
@@ -189,7 +192,7 @@ export default function CallLogsPage() {
                 setFilter(e.target.value as Filter);
                 setPage(1);
               }}
-              className="h-10 w-full cursor-pointer appearance-none rounded-[3px] bg-surface-raised pl-3 pr-9 text-[12px] text-fg/80 outline-none transition-colors focus:ring-1 focus:ring-[#FF9C4B]/50"
+              className="toon-input cursor-pointer appearance-none pl-4 pr-9 font-bold"
             >
               {filters.map((f) => (
                 <option key={f.value} value={f.value}>
@@ -201,7 +204,7 @@ export default function CallLogsPage() {
           </label>
         </div>
 
-        <div className="overflow-hidden rounded-[10px] bg-surface-raised shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
+        <div className="overflow-hidden toon-card">
           {calls.isLoading ? (
             <div className="space-y-3 p-5">
               {[0, 1, 2, 3].map((i) => (
@@ -227,14 +230,14 @@ export default function CallLogsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[960px] text-left">
                   <thead>
-                    <tr className="bg-surface-elevated text-[11px] uppercase leading-4 tracking-[0.55px] text-fg-muted">
-                      <th className="px-5 py-[14px] font-normal">Type</th>
-                      <th className="px-5 py-[14px] font-normal">Caller Number</th>
-                      <th className="px-5 py-[14px] font-normal">Routed Via</th>
-                      <th className="px-5 py-[14px] font-normal">Date &amp; Time</th>
-                      <th className="px-5 py-[14px] font-normal">Duration</th>
-                      <th className="px-5 py-[14px] font-normal">Recording</th>
-                      <th className="px-5 py-[14px] text-right font-normal">Actions</th>
+                    <tr className="toon-thead">
+                      <th className="px-5 py-[14px] font-bold">Type</th>
+                      <th className="px-5 py-[14px] font-bold">Caller Number</th>
+                      <th className="px-5 py-[14px] font-bold">Routed Via</th>
+                      <th className="px-5 py-[14px] font-bold">Date &amp; Time</th>
+                      <th className="px-5 py-[14px] font-bold">Duration</th>
+                      <th className="px-5 py-[14px] font-bold">Recording</th>
+                      <th className="px-5 py-[14px] text-right font-bold">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
@@ -266,12 +269,12 @@ export default function CallLogsPage() {
                             <td className="px-5 py-4">
                               <TypePill direction={c.direction} missed={missed} />
                             </td>
-                            <td className="px-5 py-4 text-[14px] text-fg">{counterparty || "Unknown"}</td>
+                            <td className="px-5 py-4 text-[15px] font-bold text-fg">{counterparty || "Unknown"}</td>
                             <td className="px-5 py-4 text-[11px] text-fg-muted">{c.line_number}</td>
                             <td className="px-5 py-4 text-[13px] text-fg/90">
                               {dateTime(c.start_time)}
                             </td>
-                            <td className="px-5 py-4 text-[11px] text-[rgba(210,210,210,0.8)]">
+                            <td className="px-5 py-4 text-[11px] text-fg-muted">
                               {missed ? "—" : duration(c.duration_seconds)}
                             </td>
                             <td className="px-5 py-4">
@@ -279,12 +282,12 @@ export default function CallLogsPage() {
                                 <button
                                   type="button"
                                   onClick={() => setPlayingIndex(recorded.findIndex((r) => r.id === c.id))}
-                                  className="flex h-6 w-[122px] items-center justify-center gap-1.5 rounded-[8px] bg-surface-elevated px-[10px] py-1 text-[11px] text-fg-muted transition-colors hover:bg-line-strong hover:text-fg"
+                                  className="toon-chip min-h-8 px-3 py-1"
                                 >
                                   <Play className="h-2.5 w-2.5 fill-accent-success text-accent-success" /> Play Recording
                                 </button>
                               ) : (
-                                <span className="text-fg-muted/60" aria-label="No recording">
+                                <span className="text-fg-muted" aria-label="No recording">
                                   –
                                 </span>
                               )}
@@ -323,7 +326,7 @@ export default function CallLogsPage() {
                       </button>
                       {pageList(meta.page, meta.pages).map((p, i) =>
                         p === "…" ? (
-                          <span key={`gap-${i}`} className="px-1 text-fg-muted/60">
+                          <span key={`gap-${i}`} className="px-1 text-fg-muted">
                             …
                           </span>
                         ) : (
@@ -333,10 +336,10 @@ export default function CallLogsPage() {
                             onClick={() => setPage(p)}
                             aria-current={p === meta.page ? "page" : undefined}
                             className={cn(
-                              "min-w-[24px] rounded-[4px] px-2 py-1 transition-colors",
+                              "toon-chip min-h-8 min-w-8 px-2 py-0.5",
                               p === meta.page
-                                ? "bg-[#FF9C4B] text-fg"
-                                : "bg-surface-elevated text-fg/80 hover:bg-surface-elevated hover:text-fg"
+                                ? "cursor-default"
+                                : ""
                             )}
                           >
                             {p}
@@ -375,14 +378,14 @@ export default function CallLogsPage() {
 
 function TypePill({ direction, missed }: { direction: CallLog["direction"]; missed: boolean }) {
   const tone = missed
-    ? "border-red-500/30 bg-red-500/10 text-red-400"
+    ? "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-400"
     : direction === "inbound"
-      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+      ? "border-emerald-500/30 bg-emerald-500/10 text-accent-success"
       : "border-[#FF9C4B]/30 bg-[#FF9C4B]/10 text-accent";
   const Icon = direction === "inbound" ? ArrowDownLeft : ArrowUpRight;
 
   return (
-    <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-[11px] py-1 text-[11px] leading-4", tone)}>
+    <span className={cn("inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 text-xs font-bold leading-4", tone)}>
       <Icon className="h-3 w-3" />
       {missed ? "Missed" : direction === "inbound" ? "Received" : "Made"}
     </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -11,11 +12,13 @@ import { useDashboard } from "@/lib/use-dashboard";
 import type { Customer, DashboardSummary } from "@/lib/types";
 import { Loader3D } from "@/components/ui/loader-3d";
 import { Skeleton } from "@/components/ui/states";
-import { FundWalletDialog } from "@/components/wallet/fund-wallet";
-import { TransactionsDialog } from "@/components/wallet/transactions-dialog";
 import NotificationBell from "@/components/notifications/notification-bell";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { NavLogo } from "@/components/branding/logo";
+
+// Dialogs load the first time they are opened.
+const FundWalletDialog = dynamic(() => import("@/components/wallet/fund-wallet").then((mod) => mod.FundWalletDialog));
+const TransactionsDialog = dynamic(() => import("@/components/wallet/transactions-dialog").then((mod) => mod.TransactionsDialog));
 
 const nav = [
   { href: "/dashboard", label: "Overview", icon: Home },
@@ -101,17 +104,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   };
 
   return (
-    <div className="min-h-screen bg-surface font-[Arial,Helvetica,sans-serif]">
+    <div className="min-h-screen bg-surface-raised font-sans">
       {/* Desktop sidebar — always visible from lg up. */}
-      <aside className="fixed inset-y-0 left-0 hidden w-[278px] flex-col px-[30px] pb-[22px] pt-10 lg:flex">
-        <Link href="/dashboard" className="mb-[50px] flex w-fit items-center">
-          <NavLogo className="h-[45px] w-auto" priority />
+      <aside className="fixed inset-y-0 left-0 hidden w-[278px] flex-col overflow-y-auto border-r-2 bg-surface px-5 pb-6 pt-8 lg:flex" style={{ borderColor: "var(--toon-edge)" }}>
+        <Link href="/dashboard" className="mb-8 flex w-fit items-center">
+          <NavLogo className="h-9 w-auto" priority />
         </Link>
         <SidebarContent {...sidebarProps} />
       </aside>
 
       {/* Mobile top bar: hamburger + logo + account, nothing else competing for room. */}
-      <div className="fixed inset-x-0 top-0 z-20 flex items-center gap-3 border-b border-line bg-surface/90 px-4 py-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 top-0 z-20 flex items-center gap-3 border-b-2 bg-surface px-4 py-3 lg:hidden" style={{ borderColor: "var(--toon-edge)" }}>
         <button
           onClick={() => setNavOpen(true)}
           aria-label="Open menu"
@@ -134,10 +137,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       {navOpen && (
         <div className="fixed inset-0 z-30 lg:hidden">
           <div
-            className="animate-fade-in absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="animate-fade-in absolute inset-0 bg-[#161719]/70 backdrop-blur-sm"
             onClick={() => setNavOpen(false)}
           />
-          <aside className="animate-slide-in-left absolute inset-y-0 left-0 flex w-[82%] max-w-80 flex-col overflow-y-auto border-r border-line bg-surface px-6 pb-6 pt-5">
+          <aside className="animate-slide-in-left absolute inset-y-0 left-0 flex w-[82%] max-w-80 flex-col overflow-y-auto border-r-2 border-[#161719] bg-surface px-6 pb-6 pt-5">
             <div className="mb-6 flex items-center justify-between">
               <NavLogo className="h-9 w-auto" />
               <button
@@ -154,8 +157,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       )}
 
       {/* Desktop top bar + content panel. */}
-      <div className="lg:ml-[300px] lg:mr-6 xl:mr-[54px]">
-        <header className="hidden h-[103px] items-center justify-between lg:flex">
+      <div className="lg:ml-[278px] lg:px-8 xl:px-12">
+        <header className="hidden h-[92px] items-center justify-between lg:flex">
           <OrgBadge user={user} />
           <div className="flex items-center gap-4">
             <ThemeToggle />
@@ -164,7 +167,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
         </header>
 
-        <main className="mx-4 mb-6 mt-20 rounded-[20px] bg-surface-raised px-4 py-6 sm:mx-6 sm:px-6 lg:mx-0 lg:mt-0 lg:px-[34px] lg:pb-[58px] lg:pt-[30px]">
+        <main className="mx-4 pb-16 pt-24 sm:mx-6 lg:mx-0 lg:pt-4">
           {children}
         </main>
       </div>
@@ -188,13 +191,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 function OrgBadge({ user }: { user: Customer }) {
   const name = user.organization_name || user.full_name;
   return (
-    <div className="flex items-center gap-1.5">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[15px] bg-[#34b778] text-[18px] text-white">
+    <div className="flex items-center gap-3">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#161719] bg-[#0C513F] font-display text-lg font-extrabold text-white">
         {name.charAt(0).toUpperCase()}
       </div>
       <div className="min-w-0">
-        <p className="truncate text-[18px] leading-5 tracking-[-0.54px] text-fg">{name}</p>
-        <p className="truncate text-[10px] leading-[14px] tracking-[0.5px] text-[rgba(210,210,210,0.8)]">
+        <p className="truncate toon-title text-lg leading-6">{name}</p>
+        <p className="truncate text-xs font-medium text-fg-muted">
           {user.email}
         </p>
       </div>
@@ -231,7 +234,7 @@ function AccountMenu({ user, onLogout }: { user: Customer; onLogout: () => void 
         aria-label="Account menu"
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-surface-elevated text-[14px] font-bold text-fg/80 transition-colors hover:bg-line"
+        className="toon-round text-[13px] font-extrabold"
       >
         {initialsOf(user.full_name)}
       </button>
@@ -239,11 +242,11 @@ function AccountMenu({ user, onLogout }: { user: Customer; onLogout: () => void 
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-12 z-40 w-64 rounded-xl border border-line bg-surface-raised p-2 shadow-2xl"
+          className="absolute right-0 top-12 z-40 w-64 toon-card p-2 rounded-2xl"
         >
           <div className="px-3 py-2">
             <p className="truncate text-sm font-medium text-fg">{user.full_name}</p>
-            <p className="truncate text-xs text-fg-muted/70">{user.email}</p>
+            <p className="truncate text-xs text-fg-muted">{user.email}</p>
           </div>
           <div className="my-1 h-px bg-fg/10" />
           <Link
@@ -305,12 +308,12 @@ function SidebarContent({
     <>
       <Link
         href="/store"
-        className="flex items-center justify-center rounded-[10px] bg-[#FF9C4B] px-4 py-3 text-[18px] leading-6 tracking-[-0.5px] text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-fg hover:text-surface"
+        className="toon-btn toon-btn-primary h-12 w-full shrink-0 text-base"
       >
         Buy Number
       </Link>
 
-      <nav className="mt-[30px] flex flex-col gap-3">
+      <nav className="mt-7 flex flex-col gap-1.5">
         {visibleNav.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + "/");
           return (
@@ -319,10 +322,10 @@ function SidebarContent({
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex items-center justify-between rounded-[8px] px-4 py-2 text-[14px] tracking-[-0.16px] transition-colors",
+                "flex h-11 items-center justify-between rounded-xl border-2 px-3.5 text-[15px] font-bold transition-colors",
                 active
-                  ? "h-11 bg-surface-elevated text-fg/90"
-                  : "text-[rgba(210,210,210,0.8)] hover:bg-surface-elevated/60 hover:text-fg"
+                  ? "border-[#161719] bg-[#0C513F] text-white shadow-[0_3px_0_#161719]"
+                  : "border-transparent text-fg-muted hover:bg-surface-raised hover:text-fg"
               )}
             >
               <span className="flex items-center gap-[10px]">
@@ -330,7 +333,7 @@ function SidebarContent({
                 {item.label}
               </span>
               {item.href === "/numbers" && totalNumbers > 0 && (
-                <span className="flex h-[25px] min-w-[25px] items-center justify-center rounded-[8px] bg-surface-elevated px-1.5 text-[10px] text-fg/80">
+                <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#FF9C4B] px-1.5 text-[11px] font-extrabold text-[#161719]">
                   {totalNumbers}
                 </span>
               )}
@@ -340,12 +343,12 @@ function SidebarContent({
       </nav>
 
       <div className="mt-8 flex flex-1 items-end lg:mt-auto">
-        <div className="flex w-full flex-col gap-1 rounded-[16px] bg-surface-raised px-5 pb-5 pt-[19px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
-          <p className="text-[12px] uppercase leading-[13.5px] text-fg/50">Credit balance</p>
+        <div className="flex w-full flex-col gap-1 rounded-[22px] border-2 border-[#161719] bg-[#FFD4A8] p-5 shadow-[0_5px_0_#161719]">
+          <p className="text-[13px] font-bold text-[#161719]">Credit balance</p>
           {summaryLoading || !summary ? (
             <Skeleton className="mb-4 mt-2 h-8 w-36" />
           ) : (
-            <p className="mb-4 pt-2 text-[24px] font-bold leading-8 text-fg">
+            <p className="mb-4 pt-2 font-display text-2xl font-extrabold leading-8 tracking-tight text-[#161719]">
               {summary.wallet.currency || "NGN"}{" "}
               {summary.wallet.balance.toLocaleString("en-NG", {
                 minimumFractionDigits: Number.isInteger(summary.wallet.balance) ? 0 : 2,
@@ -356,13 +359,13 @@ function SidebarContent({
           <button
             onClick={onTopUp}
             disabled={!summary}
-            className="rounded-[10px] bg-fg py-[10px] text-center text-[12px] font-bold leading-4 text-surface transition-colors hover:bg-[#FF9C4B] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="toon-btn toon-btn-forest toon-btn-sm w-full"
           >
             Top Up Account
           </button>
           <button
             onClick={onHistory}
-            className="mt-2 text-center text-[12px] text-fg/50 underline-offset-2 transition-colors hover:text-fg hover:underline"
+            className="mt-3 text-center text-xs font-bold text-[#161719]/80 underline-offset-2 transition-colors hover:text-[#161719] hover:underline"
           >
             View history
           </button>

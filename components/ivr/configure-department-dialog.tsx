@@ -360,11 +360,11 @@ export function ConfigureDepartmentDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div className="bg-surface-elevated rounded-2xl border border-line shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        <div className="sticky top-0 flex items-center justify-between p-6 border-b border-line bg-surface-elevated">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#161719]/70 backdrop-blur-sm p-4">
+      <div className="toon-card w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+        <div className="sticky top-0 flex items-center justify-between p-6 border-b border-line bg-[rgb(var(--toon-card))]">
           <div>
-            <h2 className="text-xl font-semibold text-fg">
+            <h2 className="toon-title text-xl">
               Configure Department
             </h2>
             <p className="text-sm text-fg-muted mt-1">
@@ -381,7 +381,7 @@ export function ConfigureDepartmentDialog({
 
         <div className="p-6 space-y-6">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+            <div className="p-3 rounded-xl border-2 border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400 text-sm">
               {error}
             </div>
           )}
@@ -402,7 +402,7 @@ export function ConfigureDepartmentDialog({
           </div>
 
           {/* Enabled Toggle */}
-          <div className="flex items-center justify-between p-4 rounded-lg bg-surface border border-line">
+          <div className="flex items-center justify-between p-4 rounded-2xl border-2 border-line bg-surface-raised">
             <div>
               <p className="font-medium text-fg">Enable this department</p>
               <p className="text-sm text-fg-muted mt-1">
@@ -412,8 +412,8 @@ export function ConfigureDepartmentDialog({
             <button
               onClick={() => setEnabled(!enabled)}
               disabled={saving || deleting || uploading}
-              className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                enabled ? "bg-[#34b778]" : "bg-fg/20"
+              className={`relative inline-flex h-6 w-11 items-center rounded-full outline outline-2 outline-[#161719] dark:outline-white/30 transition-colors ${
+                enabled ? "bg-[#0C513F]" : "bg-line-strong"
               }`}
             >
               <span
@@ -434,7 +434,7 @@ export function ConfigureDepartmentDialog({
             </p>
 
             {deptAudioUploaded && !ivrAudioFile ? (
-              <div className="p-4 rounded-lg bg-[#34b778]/10 border border-[#34b778]/30">
+              <div className="p-4 rounded-2xl border-2 border-[#0C513F]/40 bg-[#0C513F]/10 dark:border-[#34D399]/40">
                 <div className="flex items-center justify-between">
                   <div className="flex-1">
                     <p className="font-medium text-fg">✓ Audio Uploaded</p>
@@ -454,7 +454,7 @@ export function ConfigureDepartmentDialog({
                 </div>
               </div>
             ) : ivrAudioFile ? (
-              <div className="p-4 rounded-lg bg-[#34b778]/10 border border-[#34b778]/30">
+              <div className="p-4 rounded-2xl border-2 border-[#0C513F]/40 bg-[#0C513F]/10 dark:border-[#34D399]/40">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-medium text-fg">{ivrAudioFile.name}</p>
@@ -481,7 +481,7 @@ export function ConfigureDepartmentDialog({
                 )}
               </div>
             ) : (
-              <label className="block p-4 rounded-lg border-2 border-dashed border-line hover:border-[#FF9C4B] hover:bg-fg/5 cursor-pointer transition-colors">
+              <label className="block p-4 rounded-2xl border-2 border-dashed border-line-strong hover:border-[#FF9C4B] hover:bg-fg/5 cursor-pointer transition-colors">
                 <input
                   type="file"
                   accept="audio/*"
@@ -514,7 +514,7 @@ export function ConfigureDepartmentDialog({
             </p>
 
             {allDevices.length === 0 ? (
-              <div className="p-8 text-center rounded-lg bg-surface border border-line">
+              <div className="p-8 text-center rounded-2xl border-2 border-line bg-surface-raised">
                 <p className="text-fg-muted">
                   No devices found. Sync devices first.
                 </p>
@@ -526,7 +526,7 @@ export function ConfigureDepartmentDialog({
                   return (
                     <label
                       key={device.id}
-                      className={`flex items-center gap-3 p-4 rounded-lg border cursor-pointer transition-colors ${
+                      className={`flex items-center gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-colors ${
                         isAssigned
                           ? "bg-[#FF9C4B]/10 border-[#FF9C4B]/30"
                           : "bg-surface border-line hover:bg-fg/5"
@@ -567,7 +567,7 @@ export function ConfigureDepartmentDialog({
               variant="outline"
               onClick={handleDelete}
               disabled={saving || deleting || uploading}
-              className="text-red-400 hover:bg-red-500/10 hover:border-red-500/30"
+              className="text-red-700 dark:text-red-400 hover:bg-red-500/10 hover:border-red-500/30"
             >
               <Trash2 className="h-4 w-4 mr-2" />
               {deleting ? "Deleting..." : "Delete"}

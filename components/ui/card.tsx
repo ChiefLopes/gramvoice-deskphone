@@ -7,8 +7,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-surface-raised/70 shadow-card backdrop-blur-sm",
-        "transition-colors duration-200",
+        "toon-card",
         className
       )}
       {...props}
@@ -29,7 +28,7 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-base font-semibold text-fg", className)}
+      className={cn("toon-title text-lg", className)}
       {...props}
     />
   );

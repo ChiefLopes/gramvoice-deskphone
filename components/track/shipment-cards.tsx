@@ -2,8 +2,7 @@ import Image from "next/image";
 import { Check, Headphones, MapPin, Truck } from "lucide-react";
 import { milestonesReached, type Milestone, type Shipment } from "@/lib/shipment";
 
-const card = "rounded-[20px] bg-surface-raised p-6 shadow-[0_4px_24px_rgba(0,0,0,0.35)]";
-const arial = { fontFamily: "Arial, Helvetica, sans-serif" };
+const card = "toon-card p-6";
 
 export function OrderCard({ s }: { s: Shipment }) {
   return (
@@ -11,14 +10,14 @@ export function OrderCard({ s }: { s: Shipment }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h2 className="text-[20px] font-bold text-fg" style={arial}>Order #{s.orderNumber}</h2>
+            <h2 className="toon-title text-xl">Order #{s.orderNumber}</h2>
             {s.badge && (
               <span
                 className={`rounded-full px-3 py-1 text-[11px] font-bold tracking-wide ${
                   s.badge.tone === "success"
                     ? "bg-[#34d399]/15 text-accent-success"
                     : s.badge.tone === "danger"
-                      ? "bg-red-500/15 text-red-400"
+                      ? "bg-red-500/15 text-red-700 dark:text-red-400"
                       : "bg-fg/10 text-fg/80"
                 }`}
               >
@@ -26,25 +25,25 @@ export function OrderCard({ s }: { s: Shipment }) {
               </span>
             )}
           </div>
-          <p className="mt-1 text-[13px] text-fg-muted" style={arial}>{s.placedOn}</p>
+          <p className="mt-1 text-[13px] text-fg-muted">{s.placedOn}</p>
         </div>
         {s.carrier && (
-          <span className="rounded-lg bg-surface-elevated px-3 py-2 text-[13px] font-semibold text-fg" style={arial}>
+          <span className="rounded-full border-2 border-line-strong px-3.5 py-1 text-[13px] font-bold text-fg">
             {s.carrier}
           </span>
         )}
       </div>
 
       <div className="flex flex-col gap-6 rounded-2xl bg-surface-elevated p-4 md:flex-row md:items-center">
-        <div className="relative mx-auto h-40 w-40 shrink-0 overflow-hidden rounded-xl bg-surface-sunken md:mx-0">
+        <div className="relative mx-auto h-40 w-40 shrink-0 overflow-hidden rounded-2xl border-2 border-[#161719] bg-[#0C513F] md:mx-0">
           <Image src={s.product.image} alt={s.product.name} fill sizes="160px" className="object-contain p-2" />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[16px] font-bold text-fg" style={arial}>{s.product.name}</h3>
+          <h3 className="toon-title text-lg">{s.product.name}</h3>
           <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-3 lg:grid-cols-4">
             {s.details.map((d) => (
               <div key={d.label} className="min-w-0">
-                <dt className="text-[11px] uppercase tracking-wide text-fg-muted/70">{d.label}</dt>
+                <dt className="text-xs font-semibold text-fg-muted">{d.label}</dt>
                 <dd
                   className={`break-words text-[13px] font-semibold ${
                     d.tone === "accent" ? "text-accent" : d.tone === "success" ? "text-accent-success" : "text-fg"
@@ -84,29 +83,29 @@ function Step({ m, last }: { m: Milestone; last: boolean }) {
         {done ? <Check className="h-4 w-4" strokeWidth={3} /> : current ? <Truck className="h-4 w-4" /> : null}
       </span>
       <div
-        className={`min-w-0 flex-1 ${current ? "rounded-xl border border-[#FF9C4B] bg-[#FF9C4B]/5 p-4" : "pt-0.5"}`}
+        className={`min-w-0 flex-1 ${current ? "toon-note" : "pt-0.5"}`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className={`text-[14px] font-bold ${m.state === "pending" ? "text-fg-muted" : "text-fg"}`} style={arial}>
+          <h4 className={`text-[14px] font-bold ${m.state === "pending" ? "text-fg-muted" : "text-fg"}`}>
             {m.title}
           </h4>
-          <span className="flex items-center gap-2 text-[11px] text-fg-muted/70">
-            {current && <span className="rounded bg-[#FF9C4B] px-2 py-0.5 font-bold text-surface">CURRENT ACTIVE</span>}
+          <span className="flex items-center gap-2 text-[11px] text-fg-muted">
+            {current && <span className="rounded-full border-2 border-[#161719] bg-[#FF9C4B] px-2 py-0.5 font-extrabold text-[#161719]">CURRENT ACTIVE</span>}
             {done && <span className="font-semibold text-accent-success">Completed</span>}
             {m.state === "pending" && <span className="font-semibold">Pending</span>}
           </span>
         </div>
-        {m.time && <p className="text-[12px] text-fg-muted/70">{m.time}</p>}
-        <p className="mt-1 text-[13px] leading-5 text-fg-muted" style={arial}>{m.description}</p>
+        {m.time && <p className="text-[12px] text-fg-muted">{m.time}</p>}
+        <p className="mt-1 text-[13px] leading-5 text-fg-muted">{m.description}</p>
         {m.driver && (
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg bg-surface-elevated p-3">
-              <p className="text-[11px] uppercase text-fg-muted/70">Driver Contact</p>
+            <div className="rounded-xl bg-[rgb(var(--toon-card))] p-3">
+              <p className="text-[11px] uppercase text-fg-muted">Driver Contact</p>
               <p className="text-[13px] font-semibold text-fg">{m.driver.name ? `${m.driver.name} • ` : ""}{m.driver.phone}</p>
             </div>
             {m.driver.pin && (
-              <div className="rounded-lg bg-surface-elevated p-3">
-                <p className="text-[11px] uppercase text-fg-muted/70">Security PIN</p>
+              <div className="rounded-xl bg-[rgb(var(--toon-card))] p-3">
+                <p className="text-[11px] uppercase text-fg-muted">Security PIN</p>
                 <p className="text-[13px] font-semibold tracking-[0.3em] text-accent">{m.driver.pin}</p>
               </div>
             )}
@@ -122,13 +121,13 @@ export function JourneyCard({ s }: { s: Shipment }) {
   return (
     <section className={card}>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-[18px] font-bold text-fg" style={arial}>Shipment Journey</h2>
+        <h2 className="toon-title text-xl">Shipment Journey</h2>
         <span className="text-[13px] text-fg-muted">
           <span className="font-bold text-accent-success">{reached} of {s.milestones.length}</span> Milestones Reached
         </span>
       </div>
       {s.cancelledReason && (
-        <p className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-300">
+        <p className="mb-6 rounded-xl border-2 border-red-500/40 bg-red-500/10 px-4 py-3 text-[13px] text-red-700 dark:text-red-400">
           This order was cancelled and refunded to your wallet. Reason: {s.cancelledReason}
         </p>
       )}
@@ -146,17 +145,17 @@ export function SideColumn({ s }: { s: Shipment }) {
     <aside className="flex w-full flex-col gap-6 xl:w-[304px] xl:shrink-0">
       {s.delivery && (
         <section className={`${card} flex flex-col gap-4`}>
-          <h3 className="text-[16px] font-bold text-fg" style={arial}>Delivery Details</h3>
+          <h3 className="toon-title text-lg">Delivery Details</h3>
           {s.delivery.latest && (
             <div>
-              <p className="text-[11px] uppercase text-fg-muted/70">Latest reported location</p>
+              <p className="text-[11px] uppercase text-fg-muted">Latest reported location</p>
               <p className="text-[13px] font-semibold text-fg">{s.delivery.latest.place}</p>
               <p className="text-[12px] text-fg-muted">{s.delivery.latest.note}</p>
             </div>
           )}
           {s.delivery.destination && (
             <div>
-              <p className="text-[11px] uppercase text-fg-muted/70">Destination address</p>
+              <p className="text-[11px] uppercase text-fg-muted">Destination address</p>
               <p className="flex gap-2 whitespace-pre-line text-[13px] text-fg">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 {s.delivery.destination.address}
@@ -165,7 +164,7 @@ export function SideColumn({ s }: { s: Shipment }) {
           )}
           {s.delivery.partner && (
             <div>
-              <p className="text-[11px] uppercase text-fg-muted/70">Delivery partner</p>
+              <p className="text-[11px] uppercase text-fg-muted">Delivery partner</p>
               <p className="text-[13px] font-semibold text-fg">{s.delivery.partner.name}</p>
               {s.delivery.partner.waybill && (
                 <p className="text-[12px] text-fg-muted">Waybill <span className="text-accent">#{s.delivery.partner.waybill}</span></p>
@@ -183,7 +182,7 @@ export function SideColumn({ s }: { s: Shipment }) {
           <p className="mb-3 text-[12px] text-fg-muted">Need to change your delivery? Contact us.</p>
           <a
             href="/contact"
-            className="inline-flex h-9 items-center rounded-lg bg-surface-elevated px-4 text-[13px] font-semibold text-fg transition-colors hover:bg-surface-elevated"
+            className="toon-btn toon-btn-plain toon-btn-sm"
           >
             Contact support
           </a>

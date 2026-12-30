@@ -49,10 +49,10 @@ export default function OfficeHoursDialog({
 
   if (!phoneId || phoneId === "undefined") {
     return (
-      <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4">
-        <div className="rounded-lg bg-surface-raised p-6 text-center">
+      <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#161719]/70 p-4">
+        <div className="toon-card p-6 text-center">
           <p className="text-red-500">Error: Invalid phone ID</p>
-          <button onClick={onClose} className="mt-4 rounded bg-accent px-4 py-2 text-white">
+          <button onClick={onClose} className="toon-btn toon-btn-primary mt-4">
             Close
           </button>
         </div>
@@ -186,19 +186,19 @@ export default function OfficeHoursDialog({
 
   return createPortal(
     <div
-      className="animate-fade-in fixed inset-0 z-40 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+      className="animate-fade-in fixed inset-0 z-40 flex items-end justify-center bg-[#161719]/70 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         onClick={(e) => e.stopPropagation()}
-        className="animate-scale-in flex max-h-[92vh] w-full max-w-[800px] flex-col overflow-y-auto rounded-t-[16px] bg-surface-raised font-[Arial,Helvetica,sans-serif] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] sm:rounded-[16px]"
+        className="animate-scale-in flex max-h-[92vh] w-full max-w-[800px] flex-col overflow-y-auto toon-card font-sans rounded-b-none sm:rounded-b-[22px]"
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-6 sm:px-8">
           <div>
-            <h2 className="font-sans text-[24px] font-semibold leading-8 tracking-[-0.24px] text-fg">
+            <h2 className="toon-title text-2xl sm:text-3xl">
               Office Hours
             </h2>
             <p className="mt-1 text-[12px] leading-4 text-fg-muted">
@@ -223,7 +223,7 @@ export default function OfficeHoursDialog({
           <div className="space-y-6 px-5 py-6 sm:px-8">
             {/* Warning */}
             {showWarning && (
-              <div className="flex gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/10 p-4">
+              <div className="flex gap-3 toon-note">
                 <AlertCircle className="h-5 w-5 shrink-0 text-yellow-500" />
                 <div>
                   <p className="text-sm font-medium text-yellow-500">
@@ -238,7 +238,7 @@ export default function OfficeHoursDialog({
             )}
 
             {/* Enable Toggle */}
-            <div className="flex items-center justify-between gap-6 rounded-lg border border-line bg-surface p-4">
+            <div className="flex items-center justify-between gap-6 rounded-2xl border-2 border-line bg-surface-raised p-4">
               <div className="flex-1">
                 <label className="block text-sm font-medium text-fg">
                   Enable Office Hours
@@ -252,8 +252,8 @@ export default function OfficeHoursDialog({
                 role="switch"
                 aria-checked={config.enabled}
                 onClick={() => setConfig((prev) => ({ ...prev, enabled: !prev.enabled }))}
-                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#FF9C4B] focus:ring-offset-2 focus:ring-offset-surface-raised ${
-                  config.enabled ? "bg-[#FF9C4B]" : "bg-gray-600"
+                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full outline outline-2 outline-[#161719] dark:outline-white/30 transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[#FF9C4B] focus:ring-offset-2 focus:ring-offset-surface-raised ${
+                  config.enabled ? "bg-[#FF9C4B]" : "bg-line-strong"
                 }`}
               >
                 <span
@@ -270,7 +270,7 @@ export default function OfficeHoursDialog({
               <select
                 value={config.timezone}
                 onChange={(e) => setConfig((prev) => ({ ...prev, timezone: e.target.value }))}
-                className="mt-2 w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-fg focus:border-[#FF9C4B] focus:outline-none focus:ring-1 focus:ring-[#FF9C4B]"
+                className="mt-2 w-full rounded-2xl border-2 border-line bg-surface-raised px-3 py-2 text-sm text-fg focus:border-[#FF9C4B] focus:outline-none focus:ring-1 focus:ring-[#FF9C4B]"
               >
                 {TIMEZONES.map((tz) => (
                   <option key={tz} value={tz}>
@@ -289,7 +289,7 @@ export default function OfficeHoursDialog({
                 {DAYS.map(({ key, label }) => (
                   <div
                     key={key}
-                    className="flex flex-col gap-2 rounded-lg border border-line bg-surface p-3 sm:flex-row sm:items-center"
+                    className="flex flex-col gap-2 rounded-2xl border-2 border-line bg-surface-raised p-3 sm:flex-row sm:items-center"
                   >
                     <span className="w-24 text-sm font-medium text-fg">{label}</span>
                     <div className="flex flex-1 items-center gap-2">
@@ -297,14 +297,14 @@ export default function OfficeHoursDialog({
                         type="time"
                         value={config[`${key}_start` as keyof OfficeHours] as string || ""}
                         onChange={(e) => updateTime(key, "start", e.target.value)}
-                        className="flex-1 rounded border border-line bg-surface-raised px-2 py-1.5 text-sm text-fg focus:border-[#FF9C4B] focus:outline-none focus:ring-1 focus:ring-[#FF9C4B]"
+                        className="toon-input h-10 flex-1 px-3"
                       />
                       <span className="text-fg-muted">to</span>
                       <input
                         type="time"
                         value={config[`${key}_end` as keyof OfficeHours] as string || ""}
                         onChange={(e) => updateTime(key, "end", e.target.value)}
-                        className="flex-1 rounded border border-line bg-surface-raised px-2 py-1.5 text-sm text-fg focus:border-[#FF9C4B] focus:outline-none focus:ring-1 focus:ring-[#FF9C4B]"
+                        className="toon-input h-10 flex-1 px-3"
                       />
                       <button
                         onClick={() => {
@@ -343,7 +343,7 @@ export default function OfficeHoursDialog({
                 <button
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadMutation.isPending}
-                  className="flex items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm text-fg transition-colors hover:bg-surface-raised disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-2xl border-2 border-line bg-surface-raised px-4 py-2 text-sm text-fg transition-colors hover:bg-surface-raised disabled:opacity-50"
                 >
                   {uploadMutation.isPending ? (
                     <>
@@ -380,14 +380,14 @@ export default function OfficeHoursDialog({
               </p>
 
               {/* Add Holiday Form */}
-              <div className="mt-3 flex flex-col gap-2 rounded-lg border border-line bg-surface p-3 sm:flex-row">
+              <div className="mt-3 flex flex-col gap-2 rounded-2xl border-2 border-line bg-surface-raised p-3 sm:flex-row">
                 <input
                   type="date"
                   value={newHoliday.date}
                   onChange={(e) =>
                     setNewHoliday((prev) => ({ ...prev, date: e.target.value }))
                   }
-                  className="flex-1 rounded border border-line bg-surface-raised px-2 py-1.5 text-sm text-fg focus:border-[#FF9C4B] focus:outline-none focus:ring-1 focus:ring-[#FF9C4B]"
+                  className="toon-input h-10 flex-1 px-3"
                 />
                 <input
                   type="text"
@@ -396,12 +396,12 @@ export default function OfficeHoursDialog({
                   onChange={(e) =>
                     setNewHoliday((prev) => ({ ...prev, description: e.target.value }))
                   }
-                  className="flex-1 rounded border border-line bg-surface-raised px-2 py-1.5 text-sm text-fg placeholder:text-fg-muted focus:border-[#FF9C4B] focus:outline-none focus:ring-1 focus:ring-[#FF9C4B]"
+                  className="toon-input h-10 flex-1 px-3"
                 />
                 <button
                   onClick={handleAddHoliday}
                   disabled={!newHoliday.date || addHolidayMutation.isPending}
-                  className="flex items-center justify-center gap-1 rounded-lg bg-[#FF9C4B] px-4 py-1.5 text-sm text-white transition-colors hover:bg-fg hover:text-surface disabled:opacity-50"
+                  className="toon-btn toon-btn-primary"
                 >
                   {addHolidayMutation.isPending ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
@@ -419,7 +419,7 @@ export default function OfficeHoursDialog({
                   {holidays.data.map((holiday) => (
                     <div
                       key={holiday.id}
-                      className="flex items-center justify-between rounded-lg border border-line bg-surface px-3 py-2"
+                      className="flex items-center justify-between rounded-2xl border-2 border-line bg-surface-raised px-3 py-2"
                     >
                       <div>
                         <p className="text-sm font-medium text-fg">
@@ -452,14 +452,14 @@ export default function OfficeHoursDialog({
         <div className="flex justify-end gap-3 border-t border-line px-5 py-4 sm:px-8">
           <button
             onClick={onClose}
-            className="rounded-lg border border-line px-4 py-2 text-sm text-fg transition-colors hover:bg-surface"
+            className="toon-btn toon-btn-plain"
           >
             Cancel
           </button>
           <button
             onClick={handleSave}
             disabled={saveMutation.isPending || officeHours.isLoading}
-            className="flex items-center gap-2 rounded-lg bg-[#FF9C4B] px-6 py-2 text-sm text-white transition-colors hover:bg-fg hover:text-surface disabled:opacity-50"
+            className="toon-btn toon-btn-primary"
           >
             {saveMutation.isPending ? (
               <>
@@ -472,7 +472,7 @@ export default function OfficeHoursDialog({
         </div>
 
         {saveMutation.isSuccess && (
-          <div className="animate-fade-in absolute bottom-20 left-1/2 -translate-x-1/2 rounded-lg bg-green-500 px-4 py-2 text-sm text-white shadow-lg">
+          <div className="animate-fade-in absolute bottom-20 left-1/2 -translate-x-1/2 toon-sticker text-sm">
             ✓ Office hours updated successfully
           </div>
         )}

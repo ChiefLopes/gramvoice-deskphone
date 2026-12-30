@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import {
   Delete,
   Headphones,
@@ -125,7 +125,7 @@ export default function HeroDeskphone({
       />
 
       {/* 2.5D Hardware Deskphone Chassis */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 24, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ type: "spring", stiffness: 220, damping: 24 }}
@@ -169,7 +169,7 @@ export default function HeroDeskphone({
             {/* Ring-wave pulses when handset is lifted or connecting */}
             <AnimatePresence>
               {handsetLifted && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, scale: 0.75 }}
                   animate={{ opacity: [0.65, 0], scale: [0.85, 1.35] }}
                   exit={{ opacity: 0 }}
@@ -190,7 +190,7 @@ export default function HeroDeskphone({
                 dark ? "bg-[#0B0C10]" : "bg-[#FAF6F3]"
               }`}>
               {/* Sculpted Orange Handset */}
-              <motion.button
+              <m.button
                 type="button"
                 aria-label={
                   callState === "idle"
@@ -223,7 +223,7 @@ export default function HeroDeskphone({
                   <span className="h-1.5 w-1.5 rounded-full bg-[#161719]/35" />
                   <span className="h-1 w-6 rounded-full bg-[#161719]/25" />
                 </div>
-              </motion.button>
+              </m.button>
 
               <span
                 className={`mt-2 text-center font-mono text-[10px] font-semibold ${
@@ -279,7 +279,7 @@ export default function HeroDeskphone({
               <div className="mt-2.5 flex h-5 items-end justify-between border-t border-white/10 pt-2">
                 <div className="flex items-end gap-1" aria-hidden="true">
                   {[8, 14, 10, 16, 9, 15, 11, 13, 8].map((h, i) => (
-                    <motion.span
+                    <m.span
                       key={i}
                       animate={
                         callState === "active" && !muted
@@ -339,7 +339,7 @@ export default function HeroDeskphone({
               {KEYPAD.map(({ digit, letters }) => {
                 const pressed = lastPressed === digit;
                 return (
-                  <motion.button
+                  <m.button
                     key={digit}
                     type="button"
                     whileTap={{ y: 2, scale: 0.96 }}
@@ -359,14 +359,14 @@ export default function HeroDeskphone({
                         {letters}
                       </span>
                     )}
-                  </motion.button>
+                  </m.button>
                 );
               })}
             </div>
 
             {/* Bottom Hardware Controls: Mute, Call/End, Speaker */}
             <div className="grid grid-cols-4 gap-1.5 pt-0.5">
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={{ scale: 0.94 }}
                 onClick={() => setMuted((m) => !m)}
@@ -383,9 +383,9 @@ export default function HeroDeskphone({
                 ) : (
                   <Mic className="h-4 w-4" />
                 )}
-              </motion.button>
+              </m.button>
 
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={{ scale: 0.96 }}
                 onClick={() => (callState === "idle" ? startCall() : endCall())}
@@ -405,9 +405,9 @@ export default function HeroDeskphone({
                     End
                   </>
                 )}
-              </motion.button>
+              </m.button>
 
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={{ scale: 0.94 }}
                 onClick={() => setSpeaker((s) => !s)}
@@ -426,11 +426,11 @@ export default function HeroDeskphone({
                 ) : (
                   <Headphones className="h-4 w-4" />
                 )}
-              </motion.button>
+              </m.button>
             </div>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

@@ -21,11 +21,11 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
       {icon && (
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-brand/20 bg-brand-soft text-brand">
+        <div className="toon-icon mb-5 h-16 w-16 -rotate-3 rounded-2xl shadow-[0_4px_0_#161719]">
           {icon}
         </div>
       )}
-      <h3 className="text-base font-semibold text-fg">{title}</h3>
+      <h3 className="toon-title text-xl">{title}</h3>
       {description && (
         <p className="mt-1.5 max-w-sm text-sm text-fg-muted">{description}</p>
       )}
@@ -36,7 +36,7 @@ export function EmptyState({
 
 export function ErrorState({ message }: { message?: string }) {
   return (
-    <div className="rounded-xl border border-red-500/20 bg-red-500/5 px-4 py-3 text-sm text-red-700 dark:text-red-400">
+    <div className="rounded-2xl border-2 border-red-500/40 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-700 dark:text-red-400">
       {message ?? "Something went wrong. Please try again."}
     </div>
   );

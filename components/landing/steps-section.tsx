@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
@@ -124,7 +124,7 @@ export default function StepsSection({
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (typeof window === "undefined" || window.innerWidth < 1024) return;
+    if (typeof window === "undefined") return;
     if (Date.now() < manualLockUntilRef.current) return;
     const stepIdx = Math.min(3, Math.max(0, Math.floor(latest * 3.99)));
     setActive((prev) => (prev === stepIdx ? prev : stepIdx));
@@ -132,7 +132,7 @@ export default function StepsSection({
 
   const selectStep = (idx: number) => {
     setActive(idx);
-    if (typeof window !== "undefined" && window.innerWidth >= 1024 && sectionRef.current) {
+    if (typeof window !== "undefined" && sectionRef.current) {
       manualLockUntilRef.current = Date.now() + 900;
       const rect = sectionRef.current.getBoundingClientRect();
       const sectionTop = window.scrollY + rect.top;
@@ -155,19 +155,19 @@ export default function StepsSection({
     <section
       ref={sectionRef}
       data-surface={isDark ? "dark" : "light"}
-      className={`relative border-t-2 transition-colors duration-700 ease-out lg:h-[260vh] ${
+      className={`relative h-[260vh] border-t-2 transition-colors duration-700 ease-out ${
         isDark
           ? `border-white/10 text-white ${theme.darkBg}`
           : `border-[#161719]/10 text-[#161719] ${theme.lightBg}`
       }`}
     >
-      <div className="relative overflow-hidden py-16 lg:sticky lg:top-14 lg:flex lg:min-h-[calc(100svh-3.5rem)] lg:items-center lg:py-12">
+      <div className="sticky top-14 flex min-h-[calc(100svh-3.5rem)] items-center overflow-hidden py-6 lg:py-12">
         {/* Dynamic Cross-Fading Cartoonated Background per Step (pre-mounted for zero flash) */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           {STEP_THEMES.map((item, idx) => {
             const isActive = idx === active;
             return (
-              <motion.div
+              <m.div
                 key={idx}
                 initial={false}
                 animate={{ opacity: isActive ? 1 : 0, scale: isActive ? 1 : 1.03 }}
@@ -179,7 +179,6 @@ export default function StepsSection({
                     src={item.image}
                     alt=""
                     fill
-                    priority
                     sizes="100vw"
                     className={`object-cover object-right ${
                       isDark ? item.darkImgOpacity : item.lightImgOpacity
@@ -190,7 +189,7 @@ export default function StepsSection({
                 ) : (
                   <StepCallsArt isDark={isDark} />
                 )}
-              </motion.div>
+              </m.div>
             );
           })}
           <div
@@ -204,7 +203,7 @@ export default function StepsSection({
         {/* Asymmetric Header */}
         <ScrollReveal
           variant="rise"
-          className="mb-10 flex flex-col justify-between gap-6 lg:mb-14 lg:flex-row lg:items-end"
+          className="mb-5 flex flex-col justify-between gap-4 lg:mb-14 lg:flex-row lg:items-end lg:gap-6"
         >
           <div>
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-[#161719] bg-[#0C513F] px-3.5 py-1 text-xs font-bold text-white shadow-[0_3px_0_#161719]">
@@ -256,7 +255,7 @@ export default function StepsSection({
             isDark ? "bg-white/10" : "bg-[#FAF6F3] ring-1 ring-[#E4DFDA]"
           }`}
         >
-          <motion.div
+          <m.div
             className="h-full rounded-full bg-[#FF9C4B]"
             initial={false}
             animate={{ width: `${progressPct}%` }}
@@ -264,15 +263,79 @@ export default function StepsSection({
           />
         </div>
 
-        {/* 4 Interactive Step Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Mobile Compact Step Switcher + Active Card (< lg) */}
+        <div className="space-y-3 lg:hidden">
+          <div className="grid grid-cols-4 gap-2">
+            {WALKTHROUGH_STEPS.map((item, i) => {
+              const isCurrent = i === active;
+              const isCompleted = i < active;
+              return (
+                <button
+                  key={item.num}
+                  type="button"
+                  onClick={() => selectStep(i)}
+                  aria-pressed={isCurrent}
+                  className={`flex h-9 items-center justify-center rounded-full border-2 font-mono text-xs font-extrabold transition-all active:scale-95 ${
+                    isCurrent
+                      ? "border-[#161719] bg-[#FF9C4B] text-[#161719] shadow-[0_2px_0_#161719]"
+                      : isCompleted
+                      ? "border-[#0C513F] bg-[#0C513F] text-white"
+                      : isDark
+                      ? "border-white/15 bg-[#14151B] text-white/75"
+                      : "border-[#E4DFDA] bg-white text-[#67676A]"
+                  }`}
+                >
+                  {item.num}
+                </button>
+              );
+            })}
+          </div>
+
+          {(() => {
+            const currentItem = WALKTHROUGH_STEPS[active];
+            const ActiveIcon = currentItem.icon;
+            return (
+              <div
+                className={`rounded-2xl border-2 p-4 ${
+                  isDark
+                    ? "border-white/20 bg-[#14151B] text-white shadow-[0_6px_0_#26172E]"
+                    : "border-[#161719] bg-[#FAF6F3] text-[#161719] shadow-[0_6px_0_#161719]"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#161719] bg-[#FF9C4B] text-[#161719]">
+                      <ActiveIcon className="h-4 w-4" />
+                    </span>
+                    <h3 className="font-display text-base font-extrabold tracking-tight">
+                      {currentItem.title}
+                    </h3>
+                  </div>
+                  <span className="rounded-full bg-[#161719] px-2.5 py-0.5 font-mono text-[10px] font-bold text-white">
+                    {currentItem.badge}
+                  </span>
+                </div>
+                <p
+                  className={`mt-2 text-xs leading-relaxed ${
+                    isDark ? "text-white/75" : "text-[#67676A]"
+                  }`}
+                >
+                  {currentItem.body}
+                </p>
+              </div>
+            );
+          })()}
+        </div>
+
+        {/* 4 Interactive Step Cards (Desktop) */}
+        <div className="hidden grid-cols-4 gap-4 lg:grid">
           {WALKTHROUGH_STEPS.map((item, i) => {
             const Icon = item.icon;
             const isCurrent = i === active;
             const isCompleted = i < active;
 
             return (
-              <motion.button
+              <m.button
                 key={item.num}
                 type="button"
                 whileHover={{ y: -3 }}
@@ -335,7 +398,7 @@ export default function StepsSection({
                     {item.body}
                   </p>
                 </div>
-              </motion.button>
+              </m.button>
             );
           })}
         </div>
@@ -350,7 +413,7 @@ export default function StepsSection({
         >
           <AnimatePresence mode="wait">
             {active === 0 && (
-              <motion.div
+              <m.div
                 key="step-0"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -399,11 +462,11 @@ export default function StepsSection({
                   Continue with {selectedNumber.city}
                   <ArrowRight className="h-4 w-4" />
                 </button>
-              </motion.div>
+              </m.div>
             )}
 
             {active === 1 && (
-              <motion.div
+              <m.div
                 key="step-1"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -434,11 +497,11 @@ export default function StepsSection({
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
-              </motion.div>
+              </m.div>
             )}
 
             {active === 2 && (
-              <motion.div
+              <m.div
                 key="step-2"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -462,7 +525,7 @@ export default function StepsSection({
                       <button
                         type="button"
                         onClick={handleCopySip}
-                        className="inline-flex items-center gap-1 rounded-md bg-[#FF9C4B]/20 px-2 py-0.5 text-[11px] font-bold text-[#A85F28] dark:text-[#FF9C4B]"
+                        className="inline-flex items-center gap-1 rounded-md bg-[#FF9C4B]/20 px-2 py-0.5 text-[11px] font-bold text-[#7A4218] dark:text-[#FF9C4B]"
                       >
                         <Copy className="h-3 w-3" />
                         {copied ? "Copied!" : "Copy"}
@@ -483,11 +546,11 @@ export default function StepsSection({
                   Connect &amp; Go Live
                   <ArrowRight className="h-4 w-4" />
                 </button>
-              </motion.div>
+              </m.div>
             )}
 
             {active === 3 && (
-              <motion.div
+              <m.div
                 key="step-3"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -528,7 +591,7 @@ export default function StepsSection({
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </div>

@@ -83,7 +83,9 @@ export default function OnboardingPage() {
   };
 
   return (
+    <div className="min-h-screen bg-surface-raised">
     <div className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-4 py-12">
+      <div className="toon-card rounded-[28px] p-6 shadow-[0_10px_0_var(--toon-shade)] sm:p-9">
       <div className="mb-8">
         <div className="mb-6">
           <Logo priority />
@@ -95,15 +97,15 @@ export default function OnboardingPage() {
             <div
               key={i}
               className={cn(
-                "h-1 flex-1 rounded-full transition-colors",
-                i <= step ? "bg-brand" : "bg-surface-elevated"
+                "h-3 flex-1 rounded-full border-2 transition-colors",
+                i <= step ? "border-[#161719] bg-brand" : "border-line-strong bg-surface-elevated"
               )}
             />
           ))}
         </div>
 
-        <h1 className="text-2xl font-bold text-fg">{steps[step].title}</h1>
-        <p className="mt-1.5 text-sm text-fg-muted">{steps[step].subtitle}</p>
+        <h1 className="toon-title text-3xl leading-tight sm:text-4xl">{steps[step].title}</h1>
+        <p className="mt-2 text-base font-medium text-fg-muted">{steps[step].subtitle}</p>
       </div>
 
       <div className="space-y-6">
@@ -147,7 +149,7 @@ export default function OnboardingPage() {
                 onChange={(e) => setPhoneNumber(e.target.value)}
                 placeholder="+2348012345678"
               />
-              <p className="mt-1.5 text-xs text-fg-muted/70">
+              <p className="mt-1.5 text-xs text-fg-muted">
                 How support reaches you. Not your Gramvoice number.
               </p>
             </div>
@@ -237,6 +239,8 @@ export default function OnboardingPage() {
           </Button>
         </div>
       </div>
+      </div>
+    </div>
     </div>
   );
 }
@@ -258,23 +262,24 @@ function ChoiceCard({
     <button
       type="button"
       onClick={onClick}
+      aria-pressed={selected}
       className={cn(
-        "flex flex-col items-start gap-3 rounded-2xl border p-4 text-left transition-colors",
+        "flex flex-col items-start gap-3 p-4 text-left transition-colors",
         selected
-          ? "border-brand bg-brand-soft"
-          : "border-line bg-surface-raised/50 hover:border-line-strong"
+          ? "toon-card"
+          : "toon-panel hover:border-line-strong"
       )}
     >
       <div
         className={cn(
-          "flex h-10 w-10 items-center justify-center rounded-xl",
-          selected ? "bg-brand/20 text-brand" : "bg-surface-elevated text-fg-muted"
+          "toon-icon",
+          !selected && "border-line-strong bg-surface-elevated text-fg-muted"
         )}
       >
         {icon}
       </div>
       <div>
-        <p className="font-semibold text-fg">{title}</p>
+        <p className="toon-title text-lg">{title}</p>
         <p className="text-sm text-fg-muted">{description}</p>
       </div>
     </button>
@@ -294,12 +299,8 @@ function PillChoice({
     <button
       type="button"
       onClick={onClick}
-      className={cn(
-        "rounded-xl border px-4 py-2.5 text-left text-sm font-medium transition-colors",
-        selected
-          ? "border-brand bg-brand-soft text-brand"
-          : "border-line bg-surface-raised/50 text-fg/80 hover:border-line-strong"
-      )}
+      aria-pressed={selected}
+      className="toon-chip min-h-11 px-4 text-sm"
     >
       {label}
     </button>

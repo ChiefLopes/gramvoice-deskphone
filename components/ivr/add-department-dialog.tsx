@@ -74,10 +74,10 @@ export function AddDepartmentDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-      <div className="bg-surface-elevated rounded-2xl border border-line shadow-2xl w-full max-w-md">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#161719]/70 backdrop-blur-sm p-4">
+      <div className="toon-card w-full max-w-md">
         <div className="flex items-center justify-between p-6 border-b border-line">
-          <h2 className="text-xl font-semibold text-fg">Add Department</h2>
+          <h2 className="toon-title text-xl">Add Department</h2>
           <button
             onClick={onClose}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:bg-fg/10 hover:text-fg transition-colors"
@@ -88,7 +88,7 @@ export function AddDepartmentDialog({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && (
-            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
+            <div className="p-3 rounded-xl border-2 border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-400 text-sm">
               {error}
             </div>
           )}
@@ -100,7 +100,7 @@ export function AddDepartmentDialog({
             <select
               value={dtmfKey}
               onChange={(e) => setDtmfKey(e.target.value)}
-              className="w-full px-4 py-2 bg-surface border border-line rounded-lg text-fg focus:outline-none focus:ring-2 focus:ring-[#FF9C4B]"
+              className="toon-input "
               disabled={saving}
             >
               <option value="">Select a key...</option>

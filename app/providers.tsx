@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AuthProvider } from "@/lib/auth-context";
 import { ThemeProvider } from "@/lib/theme";
 import { NotificationProvider } from "@/lib/notifications";
+import MotionProvider from "@/components/motion-provider";
 import SmoothScroll from "@/components/smooth-scroll";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -22,7 +23,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeProvider>
         <AuthProvider>
           <NotificationProvider>
-            <SmoothScroll>{children}</SmoothScroll>
+            <SmoothScroll />
+            <MotionProvider>{children}</MotionProvider>
           </NotificationProvider>
         </AuthProvider>
       </ThemeProvider>

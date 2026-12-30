@@ -15,28 +15,28 @@ export default function PeakHoursCard({
   const max = Math.max(...hourly, 1);
 
   return (
-    <div className="flex flex-col justify-between gap-4 rounded-[12px] bg-surface-raised p-5">
+    <div className="flex flex-col justify-between gap-4 toon-card p-5">
       <div className="flex flex-col gap-0.5">
-        <div className="flex items-center gap-1.5">
-          <Clock className="h-[14px] w-[14px] text-fg-muted" />
-          <span className="text-[12px] leading-4 text-fg-muted">Peak Call Hours</span>
+        <div className="flex items-center gap-2">
+          <span className="toon-icon h-8 w-8 rounded-lg"><Clock className="h-4 w-4" /></span>
+          <span className="text-[13px] font-bold text-fg">Peak Call Hours</span>
         </div>
 
         {loading ? (
           <Skeleton className="mt-2 h-6 w-36" />
         ) : peak ? (
           <>
-            <p className="pt-1.5 text-[16px] leading-6 tracking-[-0.4px] text-fg">
+            <p className="pt-1.5 toon-title text-xl">
               {formatHour(peak.startHour)} – {formatHour(peak.startHour + 2)}
             </p>
-            <p className="text-[11px] leading-[16.5px] text-fg-muted/70">
+            <p className="text-xs text-fg-muted">
               ~{Math.round(peak.share * 100)}% of inbound calls during peak window
             </p>
           </>
         ) : (
           <>
-            <p className="pt-1.5 text-[16px] leading-6 tracking-[-0.4px] text-fg">No data yet</p>
-            <p className="text-[11px] leading-[16.5px] text-fg-muted/70">Peak hours appear once you receive calls</p>
+            <p className="pt-1.5 toon-title text-xl">No data yet</p>
+            <p className="text-xs text-fg-muted">Peak hours appear once you receive calls</p>
           </>
         )}
       </div>
@@ -52,7 +52,7 @@ export default function PeakHoursCard({
             <div
               key={hour}
               title={`${formatHour(hour)} · ${count} inbound ${count === 1 ? "call" : "calls"}`}
-              className={`w-[6px] rounded-t-[1px] ${inWindow ? "bg-[#FF9C4B]" : "bg-surface-elevated"}`}
+              className={`w-[6px] rounded-t-[3px] ${inWindow ? "bg-[#FF9C4B]" : "bg-[#0C513F]/75 dark:bg-white/25"}`}
               style={{ height: count > 0 ? `${Math.max((count / max) * 100, 8)}%` : "3px" }}
             />
           );

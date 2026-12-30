@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,10 +9,12 @@ import { api, ApiError, ERR_INSUFFICIENT_FUNDS } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { Skeleton, EmptyState, ErrorState } from "@/components/ui/states";
-import NumberDetailsDialog from "@/components/numbers/number-details-dialog";
 import PageHeader from "@/components/dashboard/page-header";
-import { FundWalletDialog } from "@/components/wallet/fund-wallet";
 import type { InsufficientFunds, OwnedNumber, Wallet as WalletType } from "@/lib/types";
+
+// Dialogs load the first time they are opened.
+const FundWalletDialog = dynamic(() => import("@/components/wallet/fund-wallet").then((mod) => mod.FundWalletDialog));
+const NumberDetailsDialog = dynamic(() => import("@/components/numbers/number-details-dialog"));
 
 export default function MyNumbersPage() {
   const qc = useQueryClient();
@@ -63,7 +66,7 @@ export default function MyNumbersPage() {
         action={
           <Link
             href="/store"
-            className="flex h-12 w-[154px] items-center justify-center gap-1.5 rounded-[10px] bg-[#FF9C4B] px-4 py-3 text-[16px] leading-6 text-white shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors hover:bg-fg hover:text-surface"
+            className="toon-btn toon-btn-primary"
           >
             Buy Number
           </Link>
@@ -78,7 +81,7 @@ export default function MyNumbersPage() {
         )}
 
       {numbers.isLoading ? (
-        <div className="space-y-3 rounded-[10px] bg-surface-raised p-5">
+        <div className="space-y-3 toon-card p-5">
           {[0, 1].map((i) => (
             <Skeleton key={i} className="h-14 w-full" />
           ))}
@@ -86,7 +89,7 @@ export default function MyNumbersPage() {
       ) : numbers.isError ? (
         <ErrorState message={numbers.error instanceof Error ? numbers.error.message : undefined} />
       ) : rows.length === 0 ? (
-        <div className="rounded-[10px] bg-surface-raised">
+        <div className="toon-card">
           <EmptyState
             icon={<Hash className="h-7 w-7" />}
             title="No numbers yet"
@@ -101,16 +104,16 @@ export default function MyNumbersPage() {
           />
         </div>
       ) : (
-        <div className="overflow-hidden rounded-[10px] bg-surface-raised shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+        <div className="overflow-hidden toon-card">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left">
               <thead>
-                <tr className="bg-surface-elevated text-[11px] uppercase leading-4 tracking-[0.55px] text-fg-muted">
-                  <th className="px-6 py-[14px] font-normal">Number</th>
-                  <th className="px-6 py-[14px] font-normal">Extension</th>
-                  <th className="px-6 py-[14px] font-normal">Status</th>
-                  <th className="px-6 py-[14px] font-normal">Duration</th>
-                  <th className="px-6 py-[14px] font-normal">Next Due</th>
+                <tr className="toon-thead">
+                  <th className="px-6 py-[14px] font-bold">Number</th>
+                  <th className="px-6 py-[14px] font-bold">Extension</th>
+                  <th className="px-6 py-[14px] font-bold">Status</th>
+                  <th className="px-6 py-[14px] font-bold">Duration</th>
+                  <th className="px-6 py-[14px] font-bold">Next Due</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
@@ -127,7 +130,7 @@ export default function MyNumbersPage() {
                           type="button"
                           onClick={() => setSelectedId(n.phone.id)}
                           aria-haspopup="dialog"
-                          className="block text-left text-[14px] leading-5 text-fg hover:text-accent"
+                          className="block text-left text-[15px] font-bold leading-5 text-fg hover:text-accent"
                         >
                           +{n.did_number.replace(/^\+/, "")}
                         </button>
@@ -136,19 +139,19 @@ export default function MyNumbersPage() {
                           onClick={() => setSelectedId(n.phone.id)}
                           aria-haspopup="dialog"
                           aria-label={`View details for ${n.did_number}`}
-                          className="mt-1 rounded-[4px] border border-line bg-surface-elevated px-[9px] py-[3px] text-[10px] leading-4 text-fg-muted transition-colors hover:border-[#FF9C4B]/40 hover:text-fg"
+                          className="mt-1 toon-chip min-h-0 px-2.5 py-0.5 text-[11px]"
                         >
                           View
                         </button>
                       </td>
-                      <td className="px-6 py-4 text-[14px] text-[rgba(210,210,210,0.8)]">{n.phone.sip_extension}</td>
+                      <td className="px-6 py-4 text-[14px] text-fg-muted">{n.phone.sip_extension}</td>
                       <td className="px-6 py-4">
                         <StatusBadge status={n.status} />
                       </td>
-                      <td className="px-6 py-4 text-[14px] text-[rgba(210,210,210,0.8)]">
+                      <td className="px-6 py-4 text-[14px] text-fg-muted">
                         {sub ? `${sub.days_remaining ?? 0} days left` : "—"}
                       </td>
-                      <td className="px-6 py-4 text-[14px] text-[rgba(210,210,210,0.8)]">
+                      <td className="px-6 py-4 text-[14px] text-fg-muted">
                         {sub?.end_date
                           ? new Date(sub.end_date).toLocaleDateString("en-NG", {
                               day: "2-digit",

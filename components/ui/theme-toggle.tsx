@@ -22,20 +22,16 @@ const NEXT: Record<ThemePreference, string> = {
  * "System" stays in the cycle on purpose: drop it and there is no way back to
  * following the device once someone has tapped the button once.
  *
- * Before the provider has read localStorage the monitor (system) icon renders,
+ * Before the provider has read localStorage the sun (default theme) icon renders,
  * which is what the server markup contains too, so hydration matches. The
  * colours themselves are already correct at that point — the inline bootstrap
  * script in app/layout.tsx sets `data-theme` before first paint.
  */
 export function ThemeToggle({ className }: { className?: string }) {
-  const { preference, cycle, ready } = useTheme();
+  const { preference, cycle } = useTheme();
 
   const Icon =
-    !ready || preference === "system"
-      ? Monitor
-      : preference === "light"
-        ? Sun
-        : Moon;
+    preference === "system" ? Monitor : preference === "light" ? Sun : Moon;
 
   return (
     <button
@@ -44,9 +40,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`${LABEL[preference]}. Switch to ${NEXT[preference]}.`}
       title={LABEL[preference]}
       className={cn(
-        "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full",
-        "text-fg-muted transition-colors hover:text-accent",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+        "toon-round",
         className
       )}
     >

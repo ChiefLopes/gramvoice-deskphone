@@ -92,7 +92,7 @@ export default function RowMenu({ label, items }: { label: string; items: RowMen
             ref={menuRef}
             role="menu"
             style={{ position: "fixed", top: pos.top, right: pos.right }}
-            className="z-[45] w-48 rounded-lg border border-line bg-surface-raised p-1 shadow-2xl"
+            className="z-[45] w-48 toon-card p-1 rounded-2xl"
           >
             {items.map((item, i) => (
               <button

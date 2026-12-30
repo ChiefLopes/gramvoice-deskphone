@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { NavLogo } from "@/components/branding/logo";
+import { useTheme } from "@/lib/theme";
 
 const socialLinks = [
   {
@@ -34,23 +37,15 @@ const quickLinks = [
   { href: "/contact", label: "Contact Us" },
 ];
 
-export default function SiteFooter({
-  surface,
-}: {
-  surface?: "light" | "dark";
-} = {}) {
-  const isDark = surface === "dark";
-  const hasExplicitSurface = surface !== undefined;
+export default function SiteFooter() {
+  const { resolved } = useTheme();
+  const isDark = resolved === "dark";
 
   return (
     <footer
-      data-surface={hasExplicitSurface ? surface : undefined}
+      data-surface={isDark ? "dark" : "light"}
       className={`border-t-2 transition-colors duration-300 ${
-        hasExplicitSurface
-          ? isDark
-            ? "border-white/10 bg-[#090A0D] text-white"
-            : "border-[#161719]/10 bg-[#FAF6F3] text-[#161719]"
-          : "border-line bg-surface text-fg"
+        isDark ? "border-white/10 bg-[#090A0D] text-white" : "border-[#161719]/10 bg-[#FAF6F3] text-[#161719]"
       }`}
     >
       <div className="mx-auto w-full max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
@@ -62,17 +57,13 @@ export default function SiteFooter({
                 width={160}
                 height={36}
                 className="h-8 w-auto object-contain"
-                forceSurface={surface}
+                forceSurface={resolved}
               />
             </Link>
 
             <p
               className={`max-w-[32ch] text-sm font-medium leading-relaxed sm:text-base ${
-                hasExplicitSurface
-                  ? isDark
-                    ? "text-white/70"
-                    : "text-[#67676A]"
-                  : "text-fg-muted"
+                isDark ? "text-white/70" : "text-[#67676A]"
               }`}
             >
               Your business deserves its own phone line. Nigerian DID numbers,
@@ -86,11 +77,7 @@ export default function SiteFooter({
                   href={social.href}
                   aria-label={social.alt}
                   className={`flex h-9 w-9 items-center justify-center rounded-xl border-2 transition-all active:scale-95 ${
-                    hasExplicitSurface
-                      ? isDark
-                        ? "border-white/15 bg-[#14151B] text-white/75 hover:border-[#FF9C4B] hover:bg-[#FF9C4B] hover:text-[#161719]"
-                        : "border-[#161719]/15 bg-white text-[#161719] hover:border-[#161719] hover:bg-[#FF9C4B]"
-                      : "border-line bg-surface-raised text-fg-muted hover:border-[#FF9C4B] hover:text-fg"
+                    isDark ? "border-white/15 bg-[#14151B] text-white/75 hover:border-[#FF9C4B] hover:bg-[#FF9C4B] hover:text-[#161719]" : "border-[#161719]/15 bg-white text-[#161719] hover:border-[#161719] hover:bg-[#FF9C4B]"
                   }`}
                 >
                   <svg
@@ -109,7 +96,7 @@ export default function SiteFooter({
           {/* Right Columns: Links & Contact */}
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
             <div className="flex flex-col gap-3">
-              <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#FF9C4B]">
+              <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-accent">
                 Product
               </h3>
               {quickLinks.map((link) => (
@@ -117,11 +104,7 @@ export default function SiteFooter({
                   key={link.label}
                   href={link.href}
                   className={`text-sm font-semibold transition-colors ${
-                    hasExplicitSurface
-                      ? isDark
-                        ? "text-white/75 hover:text-white"
-                        : "text-[#67676A] hover:text-[#161719]"
-                      : "text-fg-muted hover:text-fg"
+                    isDark ? "text-white/75 hover:text-white" : "text-[#67676A] hover:text-[#161719]"
                   }`}
                 >
                   {link.label}
@@ -130,17 +113,13 @@ export default function SiteFooter({
             </div>
 
             <div className="flex flex-col gap-3">
-              <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#FF9C4B]">
+              <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-accent">
                 Legal
               </h3>
               <Link
                 href="/terms"
                 className={`text-sm font-semibold transition-colors ${
-                  hasExplicitSurface
-                    ? isDark
-                      ? "text-white/75 hover:text-white"
-                      : "text-[#67676A] hover:text-[#161719]"
-                    : "text-fg-muted hover:text-fg"
+                  isDark ? "text-white/75 hover:text-white" : "text-[#67676A] hover:text-[#161719]"
                 }`}
               >
                 Terms &amp; Conditions
@@ -148,11 +127,7 @@ export default function SiteFooter({
               <Link
                 href="/privacy"
                 className={`text-sm font-semibold transition-colors ${
-                  hasExplicitSurface
-                    ? isDark
-                      ? "text-white/75 hover:text-white"
-                      : "text-[#67676A] hover:text-[#161719]"
-                    : "text-fg-muted hover:text-fg"
+                  isDark ? "text-white/75 hover:text-white" : "text-[#67676A] hover:text-[#161719]"
                 }`}
               >
                 Privacy Policy
@@ -160,33 +135,25 @@ export default function SiteFooter({
             </div>
 
             <div className="col-span-2 flex flex-col gap-3 sm:col-span-1">
-              <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-[#FF9C4B]">
+              <h3 className="font-display text-xs font-extrabold uppercase tracking-wider text-accent">
                 Office &amp; Line
               </h3>
               <p
                 className={`flex items-start gap-2 text-sm font-medium leading-relaxed ${
-                  hasExplicitSurface
-                    ? isDark
-                      ? "text-white/75"
-                      : "text-[#67676A]"
-                    : "text-fg-muted"
+                  isDark ? "text-white/75" : "text-[#67676A]"
                 }`}
               >
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0C513F]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent-success" />
                 <span>15b Ikot Abasi street, Uyo, Akwa Ibom State</span>
               </p>
               <a
-                href="tel:+2347234569418"
+                href="tel:+2342085915215"
                 className={`inline-flex items-center gap-2 font-mono text-sm font-bold transition-colors ${
-                  hasExplicitSurface
-                    ? isDark
-                      ? "text-white hover:text-[#FF9C4B]"
-                      : "text-[#161719] hover:text-[#A85F28]"
-                    : "text-fg hover:text-accent"
+                  isDark ? "text-white hover:text-[#FF9C4B]" : "text-[#161719] hover:text-[#A85F28]"
                 }`}
               >
                 <Phone className="h-3.5 w-3.5 shrink-0 text-[#FF9C4B]" />
-                +117 2345 6948
+                +234 208 591 5215
               </a>
             </div>
           </div>
@@ -195,20 +162,12 @@ export default function SiteFooter({
         {/* Bottom Copyright & CTA Bar */}
         <div
           className={`mt-12 flex flex-col items-start justify-between gap-4 border-t pt-6 sm:flex-row sm:items-center ${
-            hasExplicitSurface
-              ? isDark
-                ? "border-white/10"
-                : "border-[#161719]/10"
-              : "border-line"
+            isDark ? "border-white/10" : "border-[#161719]/10"
           }`}
         >
           <p
             className={`text-xs font-semibold ${
-              hasExplicitSurface
-                ? isDark
-                  ? "text-white/50"
-                  : "text-[#67676A]"
-                : "text-fg-muted"
+              isDark ? "text-white/50" : "text-[#67676A]"
             }`}
           >
             © 2026 GramVoice Deskphone. All rights reserved.

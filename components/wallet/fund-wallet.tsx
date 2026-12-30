@@ -64,14 +64,14 @@ export function FundWalletDialog({
   });
 
   return (
-    <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
-      <div className="animate-scale-in flex max-h-[90vh] w-full max-w-md flex-col overflow-y-auto rounded-t-2xl border border-line bg-surface-raised shadow-glow sm:rounded-2xl">
+    <div className="animate-fade-in fixed inset-0 z-50 flex items-end justify-center bg-[#161719]/70 p-0 backdrop-blur-sm sm:items-center sm:p-4">
+      <div className="animate-scale-in flex max-h-[90vh] w-full max-w-md flex-col overflow-y-auto toon-card rounded-b-none sm:rounded-b-[22px]">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
-          <h2 className="text-base font-semibold text-fg">Add funds</h2>
+          <h2 className="toon-title text-base">Add funds</h2>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted/70 hover:bg-surface-elevated hover:text-fg/80"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-fg-muted hover:bg-surface-elevated hover:text-fg/80"
           >
             <X className="h-4 w-4" />
           </button>
@@ -79,7 +79,7 @@ export function FundWalletDialog({
 
         <div className="space-y-4 p-5">
           {suggested ? (
-            <p className="rounded-xl border border-brand/20 bg-brand-soft px-3 py-2.5 text-sm text-brand">
+            <p className="toon-note px-3 py-2.5 text-sm font-semibold text-accent">
               You need {formatNGN(suggested)} more to complete that purchase.
             </p>
           ) : null}
@@ -95,7 +95,7 @@ export function FundWalletDialog({
               autoFocus
             />
             {amount !== "" && tooSmall && (
-              <p className="mt-1.5 text-xs text-red-400">
+              <p className="mt-1.5 text-xs text-red-700 dark:text-red-400">
                 Minimum top-up is {formatNGN(minimum)}
               </p>
             )}
@@ -107,7 +107,7 @@ export function FundWalletDialog({
                 key={p}
                 type="button"
                 onClick={() => setAmount(String(p))}
-                className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-fg/80 transition-colors hover:border-brand/50 hover:text-brand"
+                className="toon-chip"
               >
                 {formatNGN(p)}
               </button>
@@ -139,7 +139,7 @@ export function FundWalletDialog({
             )}
           </Button>
 
-          <p className="text-center text-xs text-fg-muted/70">
+          <p className="text-center text-xs text-fg-muted">
             {wallet.funding_methods?.provider === "etegram"
               ? "You\u2019ll get a bank account number to transfer into \u2014 funds land in seconds."
               : "You\u2019ll be taken to Paystack\u2019s secure page to pay by card. Your balance updates as soon as the payment is confirmed."}

@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GitBranch, Plus, RefreshCw, Settings as SettingsIcon, Phone, Edit2, Save, X, Upload } from "lucide-react";
@@ -8,8 +9,10 @@ import { useNotification } from "@/lib/notifications";
 import { tokenStore } from "@/lib/api";
 import { Loader3D } from "@/components/ui/loader-3d";
 import { Button } from "@/components/ui/button";
-import { AddDepartmentDialog } from "@/components/ivr/add-department-dialog";
-import { ConfigureDepartmentDialog } from "@/components/ivr/configure-department-dialog";
+
+// Dialogs load the first time they are opened.
+const AddDepartmentDialog = dynamic(() => import("@/components/ivr/add-department-dialog").then((mod) => mod.AddDepartmentDialog));
+const ConfigureDepartmentDialog = dynamic(() => import("@/components/ivr/configure-department-dialog").then((mod) => mod.ConfigureDepartmentDialog));
 
 interface PhoneDevice {
   id: string;
@@ -347,8 +350,8 @@ export default function IVRPage() {
   if (phones.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
-        <GitBranch className="h-16 w-16 text-fg-muted/40 mb-4" />
-        <h2 className="text-xl font-semibold text-fg mb-2">No Phone Numbers Yet</h2>
+        <span className="toon-icon mb-5 h-16 w-16 -rotate-3 rounded-2xl shadow-[0_4px_0_#161719]"><GitBranch className="h-8 w-8" /></span>
+        <h2 className="toon-title text-xl mb-2">No Phone Numbers Yet</h2>
         <p className="text-fg-muted mb-6 max-w-md">
           You need to purchase a phone number before you can configure IVR routing.
         </p>
@@ -365,7 +368,7 @@ export default function IVRPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-fg">IVR & Call Routing</h1>
+          <h1 className="toon-title text-3xl leading-tight sm:text-4xl">IVR & Call Routing</h1>
           <p className="text-sm text-fg-muted mt-1">
             Configure Interactive Voice Response menus and department routing
           </p>
@@ -373,7 +376,7 @@ export default function IVRPage() {
       </div>
 
       {/* Phone Selector */}
-      <div className="bg-surface-elevated rounded-xl p-6 border border-line">
+      <div className="toon-card p-5 sm:p-6">
         <label className="block text-sm font-medium text-fg mb-2">
           Select Phone Number
         </label>
@@ -386,7 +389,7 @@ export default function IVRPage() {
               loadPhoneData(phone.id);
             }
           }}
-          className="w-full max-w-md px-4 py-2 bg-surface border border-line rounded-lg text-fg focus:outline-none focus:ring-2 focus:ring-[#FF9C4B]"
+          className="toon-input max-w-md "
         >
           {phones.map((phone) => (
             <option key={phone.id} value={phone.id}>
@@ -399,10 +402,10 @@ export default function IVRPage() {
       {selectedPhone && (
         <>
           {/* IVR Toggle */}
-          <div className="bg-surface-elevated rounded-xl p-6 border border-line">
+          <div className="toon-card p-5 sm:p-6">
             <div className="flex items-start justify-between">
               <div>
-                <h3 className="text-lg font-semibold text-fg flex items-center gap-2">
+                <h3 className="toon-title text-lg flex items-center gap-2">
                   <GitBranch className="h-5 w-5" />
                   IVR Status
                 </h3>
@@ -413,9 +416,13 @@ export default function IVRPage() {
                 </p>
               </div>
               <button
+                type="button"
+                role="switch"
+                aria-checked={!!selectedPhone.ivr_enabled}
+                aria-label="IVR menu"
                 onClick={toggleIVR}
-                className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                  selectedPhone.ivr_enabled ? "bg-[#34b778]" : "bg-fg/20"
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full outline outline-2 outline-[#161719] dark:outline-white/30 transition-colors ${
+                  selectedPhone.ivr_enabled ? "bg-[#0C513F]" : "bg-line-strong"
                 }`}
               >
                 <span
@@ -429,8 +436,8 @@ export default function IVRPage() {
 
           {/* IVR Menu Audio Upload - Only show if IVR is enabled */}
           {selectedPhone.ivr_enabled && (
-            <div className="bg-surface-elevated rounded-xl p-6 border border-line">
-              <h3 className="text-lg font-semibold text-fg flex items-center gap-2 mb-2">
+            <div className="toon-card p-5 sm:p-6">
+              <h3 className="toon-title text-lg flex items-center gap-2 mb-2">
                 <Upload className="h-5 w-5" />
                 IVR Menu Audio
               </h3>
@@ -439,7 +446,7 @@ export default function IVRPage() {
               </p>
 
               {ivrAudioUploaded && !ivrMenuAudioFile ? (
-                <div className="p-4 rounded-lg bg-[#34b778]/10 border border-[#34b778]/30">
+                <div className="p-4 rounded-2xl border-2 border-[#0C513F]/40 bg-[#0C513F]/10 dark:border-[#34D399]/40">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <p className="font-medium text-fg">✓ Audio Uploaded</p>
@@ -466,7 +473,7 @@ export default function IVRPage() {
                   </div>
                 </div>
               ) : ivrMenuAudioFile ? (
-                <div className="p-4 rounded-lg bg-[#34b778]/10 border border-[#34b778]/30">
+                <div className="p-4 rounded-2xl border-2 border-[#0C513F]/40 bg-[#0C513F]/10 dark:border-[#34D399]/40">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-medium text-fg">{ivrMenuAudioFile.name}</p>
@@ -510,7 +517,7 @@ export default function IVRPage() {
                   </div>
                 </div>
               ) : (
-                <label className="block p-4 rounded-lg border-2 border-dashed border-line hover:border-[#FF9C4B] hover:bg-fg/5 cursor-pointer transition-colors">
+                <label className="block p-4 rounded-2xl border-2 border-dashed border-line-strong hover:border-[#FF9C4B] hover:bg-fg/5 cursor-pointer transition-colors">
                   <input
                     type="file"
                     accept="audio/*"
@@ -535,10 +542,10 @@ export default function IVRPage() {
           )}
 
           {/* Devices Section */}
-          <div className="bg-surface-elevated rounded-xl p-6 border border-line">
+          <div className="toon-card p-5 sm:p-6">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-lg font-semibold text-fg flex items-center gap-2">
+                <h3 className="toon-title text-lg flex items-center gap-2">
                   <Phone className="h-5 w-5" />
                   Physical Devices ({devices.length})
                 </h3>
@@ -567,7 +574,7 @@ export default function IVRPage() {
                 {devices.map((device) => (
                   <div
                     key={device.id}
-                    className="flex items-center justify-between p-4 bg-surface rounded-lg border border-line"
+                    className="flex items-center justify-between p-4 rounded-2xl border-2 border-line bg-surface-raised"
                   >
                     <div className="flex-1">
                       {editingNickname === device.id ? (
@@ -576,17 +583,21 @@ export default function IVRPage() {
                             type="text"
                             value={nicknameValue}
                             onChange={(e) => setNicknameValue(e.target.value)}
-                            className="px-3 py-1 bg-surface-elevated border border-line rounded text-sm text-fg focus:outline-none focus:ring-2 focus:ring-[#FF9C4B]"
+                            className="toon-input h-9 w-auto px-3"
                             placeholder="Enter nickname"
                             autoFocus
                           />
                           <button
+                            type="button"
+                            aria-label="Save name"
                             onClick={() => saveNickname(device.id)}
                             className="p-1 text-[#34b778] hover:bg-[#34b778]/10 rounded"
                           >
                             <Save className="h-4 w-4" />
                           </button>
                           <button
+                            type="button"
+                            aria-label="Cancel rename"
                             onClick={() => {
                               setEditingNickname(null);
                               setNicknameValue("");
@@ -602,6 +613,8 @@ export default function IVRPage() {
                             {device.nickname || `Device ${device.ip_address}`}
                           </p>
                           <button
+                            type="button"
+                            aria-label="Rename device"
                             onClick={() => {
                               setEditingNickname(device.id);
                               setNicknameValue(device.nickname || "");
@@ -624,10 +637,10 @@ export default function IVRPage() {
 
           {/* Departments Section */}
           {selectedPhone.ivr_enabled && (
-            <div className="bg-surface-elevated rounded-xl p-6 border border-line">
+            <div className="toon-card p-5 sm:p-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-lg font-semibold text-fg flex items-center gap-2">
+                  <h3 className="toon-title text-lg flex items-center gap-2">
                     <SettingsIcon className="h-5 w-5" />
                     Departments ({departments.length})
                   </h3>
@@ -651,10 +664,10 @@ export default function IVRPage() {
                   {departments.map((dept) => (
                     <div
                       key={dept.id}
-                      className="flex items-center justify-between p-4 bg-surface rounded-lg border border-line"
+                      className="flex items-center justify-between p-4 rounded-2xl border-2 border-line bg-surface-raised"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FF9C4B]/10 text-[#FF9C4B] font-bold">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#161719] bg-[#FF9C4B] text-[#161719] font-display font-extrabold">
                           {dept.dtmf_key}
                         </div>
                         <div>

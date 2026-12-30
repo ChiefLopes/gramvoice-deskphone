@@ -22,7 +22,7 @@ import {
 
 function ConfigureContent() {
   const router = useRouter();
-  const { rates, monthlyFeeLabel } = useRates();
+  const { rates } = useRates();
   const searchParams = useSearchParams();
   const [order, setOrder] = useState<OrderState | null>(null);
 
@@ -53,12 +53,12 @@ function ConfigureContent() {
   const summary = order ? computeOrderSummary(order, rates?.monthly_plan_fee ?? 0) : null;
 
   const maxNumbers = device ? (device.id === "standard" ? 2 : 1) : 1;
-  const [numbers, setNumbers] = useState<string[]>(order?.numbers ?? []);
+  const numbers = order?.numbers ?? [];
+  const org = order?.organizationId ?? "";
   const [availableNumbers, setAvailableNumbers] = useState<AvailableNumber[]>([]);
   const [loadingNumbers, setLoadingNumbers] = useState(true);
   const [numbersError, setNumbersError] = useState<string | null>(null);
 
-  const [org, setOrgState] = useState(order?.organizationId ?? "");
   const [validationError, setValidationError] = useState<string | null>(null);
   const [showLine1Highlight, setShowLine1Highlight] = useState(false);
   const [showOrgHighlight, setShowOrgHighlight] = useState(false);
@@ -101,7 +101,6 @@ function ConfigureContent() {
     setOrder({ ...order, quantity: Math.max(1, quantity) });
 
   const setSelectedNumbers = (selectedList: string[]) => {
-    setNumbers(selectedList);
     setOrder({ ...order, numbers: selectedList });
     if (selectedList.length > 0) {
       setShowLine1Highlight(false);
@@ -110,7 +109,6 @@ function ConfigureContent() {
   };
 
   const setOrganization = (value: string) => {
-    setOrgState(value);
     setOrder({ ...order, organizationId: value || undefined });
     if (value.trim()) {
       setShowOrgHighlight(false);
@@ -145,106 +143,104 @@ function ConfigureContent() {
     <main className="min-h-screen overflow-x-clip bg-surface font-sans">
       <SiteHeader />
 
-      <section className="px-5 pb-10 pt-32 sm:px-8 lg:px-[100px] lg:pt-[220px]">
-        <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-3">
+      <section className="border-b-2 bg-surface-raised px-5 pb-10 pt-32 sm:px-8 lg:px-12 lg:pb-12 lg:pt-40" style={{ borderColor: "var(--toon-edge)" }}>
+        <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-3">
           <h1
-            className="max-w-[650px] text-fg"
-            style={{
-              fontFamily: "Arial",
-              fontWeight: 400,
-              fontSize: "clamp(28px, 4.5vw, 52px)",
-              lineHeight: "1.15",
-              letterSpacing: "-0.03em",
-            }}
+            className="toon-title max-w-[18ch]"
+            style={{ fontSize: "clamp(34px, 4.4vw, 56px)", lineHeight: 1.06, letterSpacing: "-0.03em" }}
           >
             Configure your {device.name}.
           </h1>
           <p
-            className="max-w-[650px] text-fg/70"
-            style={{ fontFamily: "Arial", fontSize: "18px", lineHeight: "24px", letterSpacing: "-0.16px" }}
+            className="max-w-[60ch] text-base font-medium leading-relaxed text-fg-muted sm:text-lg"
           >
-            Select your direct phone numbers, optional managed internet, and phone quantity.
+            Choose how many phones you need and the numbers they will use.
             Your total updates instantly.
           </p>
         </div>
       </section>
 
-      <section className="px-5 pb-16 sm:px-8 lg:px-[100px] lg:pb-24">
-        <div className="mx-auto flex w-full max-w-[1528px] flex-col gap-8 lg:flex-row lg:items-start">
+      <section className="px-5 pb-16 pt-10 lg:pt-14 sm:px-8 lg:px-12 lg:pb-24">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-8 lg:flex-row lg:items-start">
           {/* Left column */}
-          <div className="flex w-full flex-col gap-8 lg:max-w-[986px]">
+          <div className="flex w-full flex-col gap-8 lg:min-w-0 lg:flex-1">
             {/* Selected device + quantity */}
-            <div className="flex flex-col gap-5 sm:gap-7 rounded-[20px] border-[0.3px] border-[rgba(79,79,79,0.8)] bg-surface-raised p-6 sm:p-9">
-              <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-                <div className="flex items-center gap-4 sm:gap-[21px]">
-                  <div className="relative h-[140px] w-[140px] shrink-0 overflow-hidden rounded-[12px] sm:h-[140px] sm:w-[154px]">
-                    <Image src={device.image} alt={device.name} fill className="object-cover" sizes="154px" />
-                  </div>
-                  <div className="flex flex-col gap-[10px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                    <span className="text-fg/70" style={{ fontSize: "14px", lineHeight: "1.2" }}>
-                      Selected device
-                    </span>
-                    <span className="text-fg" style={{ fontSize: "20px", lineHeight: "1.1", fontWeight: 500 }}>
-                      {device.name}
-                    </span>
-                    <div className="flex flex-col gap-1 text-fg/80" style={{ fontSize: "13px", lineHeight: "1.3" }}>
-                      <span>Device: {formatNaira(device.deviceCost)} (optional)</span>
-                      <span>Service: {formatNaira(device.monthlyService)}/mo</span>
-                    </div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => router.push("/devices")}
-                  className="flex h-[48px] w-full shrink-0 items-center justify-center gap-[4px] rounded-[100px] bg-fg text-surface transition-colors hover:bg-[#FF9C4B] hover:text-white sm:h-[52px] sm:w-[130px]"
-                  style={{ fontFamily: "Arial", fontSize: "16px", letterSpacing: "-0.24px" }}
-                >
-                  <Pencil className="h-5 w-5" />
-                  Change
-                </button>
+            <div className="toon-card overflow-hidden">
+              <div
+                className={`relative h-[220px] border-b-2 sm:h-[280px] ${device.id === "compact" ? "bg-[#26172E]" : "bg-[#0C513F]"}`}
+                style={{ borderColor: "var(--toon-edge)" }}
+              >
+                <Image
+                  src={device.image}
+                  alt={device.name}
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 100vw, 800px"
+                  className="object-contain p-5"
+                />
               </div>
-
-              <div className="h-px w-full bg-fg/10" />
-
-              <div className="flex flex-col items-start justify-between gap-3 sm:gap-5 sm:flex-row sm:items-center">
-                <div className="flex flex-col gap-1 sm:gap-[10px]" style={{ fontFamily: "Arial", letterSpacing: "-0.16px" }}>
-                  <span className="text-fg" style={{ fontSize: "18px", lineHeight: "1.1", fontWeight: 500 }}>
-                    Quantity
-                  </span>
-                  <span className="text-fg/70" style={{ fontSize: "13px", lineHeight: "1.2" }}>
-                    Number of phones for your business
-                  </span>
+              <div className="flex flex-col gap-5 p-6 sm:gap-7 sm:p-9">
+                <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+                  <div className="flex flex-col gap-2">
+                    <h2 className="toon-title text-2xl">{device.name}</h2>
+                    <p className="text-sm font-medium text-fg-muted">
+                      Phone {formatNaira(device.deviceCost)}, service{" "}
+                      {formatNaira(rates?.monthly_plan_fee || device.monthlyService)}/month
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => router.push("/devices")}
+                    className="toon-btn toon-btn-plain w-full shrink-0 sm:w-auto"
+                  >
+                    <Pencil className="h-4 w-4" />
+                    Change phone
+                  </button>
                 </div>
-                <Stepper value={order.quantity} onChange={setQuantity} min={1} />
+
+                <div className="h-px w-full bg-fg/10" />
+
+                <div className="flex flex-col items-start justify-between gap-3 sm:gap-5 sm:flex-row sm:items-center">
+                  <div className="flex flex-col gap-1 sm:gap-[10px]">
+                    <span className="toon-title text-xl">
+                      Quantity
+                    </span>
+                    <span className="text-sm font-medium text-fg-muted">
+                      Number of phones for your business
+                    </span>
+                  </div>
+                  <Stepper value={order.quantity} onChange={setQuantity} min={1} />
+                </div>
               </div>
             </div>
 
             {/* Organization */}
             <div
-              className={`flex flex-col gap-4 rounded-[20px] border-[0.3px] ${
+              className={`flex flex-col gap-4 toon-card ${
                 showOrgHighlight
-                  ? "border-accent ring-2 ring-accent/30 bg-accent/5"
-                  : "border-[rgba(79,79,79,0.8)] bg-surface-raised"
+                  ? "border-accent ring-4 ring-[#FF9C4B]/30"
+                  : ""
               } p-6 sm:p-9 transition-all`}
             >
               <div className="flex items-center gap-2">
                 <Building2 className="h-5 w-5 text-accent" />
-                <h2 className="text-fg font-bold" style={{ fontSize: "18px", letterSpacing: "-0.5px" }}>
+                <h2 className="toon-title text-xl">
                   Organization Details
                 </h2>
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-xs sm:text-sm font-semibold text-fg">
+                <label htmlFor="organization" className="text-sm font-bold text-fg">
                   Organization / Business Name <span className="text-accent">*</span>
                 </label>
                 <input
+                  id="organization"
                   ref={orgInputRef}
                   value={org}
                   onChange={(e) => setOrganization(e.target.value)}
                   placeholder="e.g. Acme Logistics Ltd"
-                  className={inputClass}
+                  className="toon-input"
                 />
-                <p className="text-fg/60" style={{ fontSize: "11px", lineHeight: "1.4" }}>
+                <p className="text-xs leading-relaxed text-fg-muted">
                   One IP phone is provisioned per organization. You can create or manage multiple organizations under one account.
                 </p>
               </div>
@@ -284,8 +280,8 @@ function ConfigureContent() {
 function Stepper({ value, onChange, min }: { value: number; onChange: (v: number) => void; min: number }) {
   return (
     <div
-      className="flex h-[58px] w-[146px] shrink-0 items-center justify-center gap-[14px] rounded-[100px] border-[0.2px] border-[rgba(79,79,79,0.8)] bg-surface-raised"
-      style={{ fontFamily: "Arial" }}
+      className="toon-btn-plain flex h-12 w-[140px] shrink-0 items-center justify-between rounded-full border-2 px-3"
+     
     >
       <button
         type="button"
@@ -294,9 +290,9 @@ function Stepper({ value, onChange, min }: { value: number; onChange: (v: number
         disabled={value <= min}
         className="shrink-0 text-fg transition-colors hover:text-accent disabled:cursor-not-allowed disabled:text-fg/30 disabled:hover:text-fg/30"
       >
-        <Minus className="h-6 w-6" />
+        <Minus className="h-5 w-5" />
       </button>
-      <span className="w-[36px] shrink-0 text-center text-fg" style={{ fontSize: "24px", letterSpacing: "-0.32px" }}>
+      <span className="w-[36px] shrink-0 text-center font-display text-xl font-extrabold text-fg">
         {value}
       </span>
       <button
@@ -305,14 +301,12 @@ function Stepper({ value, onChange, min }: { value: number; onChange: (v: number
         onClick={() => onChange(value + 1)}
         className="shrink-0 text-fg transition-colors hover:text-accent"
       >
-        <Plus className="h-6 w-6" />
+        <Plus className="h-5 w-5" />
       </button>
     </div>
   );
 }
 
-const inputClass =
-  "h-[61px] w-full rounded-[10px] border-[0.5px] border-line bg-surface-raised px-4 text-fg placeholder-fg-muted outline-none transition-colors focus:border-[#FF9C4B]/50";
 
 export default function ConfigurePage() {
   return (
