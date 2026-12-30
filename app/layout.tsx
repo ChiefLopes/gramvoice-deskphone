@@ -1,30 +1,89 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "./providers";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
+/*
+ * Fonts are kept in app/fonts rather than fetched from Google during the build,
+ * which made Vercel builds fail whenever that download misbehaved.
+ *
+ * Each family is two files. "latin" is preloaded. "ext" holds the naira sign and
+ * accented letters (ọ, ẹ, ṣ); browsers fetch it only when a page uses one.
+ * globals.css joins the two into --font-sans, --font-display and --font-mono.
+ */
+const interLatin = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 700",
+  variable: "--font-sans-latin",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
+const interExt = localFont({
+  src: "./fonts/inter-ext.woff2",
+  weight: "400 700",
+  variable: "--font-sans-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB, U+02DD-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0, U+2190, U+2192",
+    },
+  ],
+});
+
+const jakartaLatin = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
+  weight: "600 800",
+  variable: "--font-display-latin",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+const jakartaExt = localFont({
+  src: "./fonts/plus-jakarta-sans-ext.woff2",
+  weight: "600 800",
+  variable: "--font-display-ext",
   display: "swap",
-  // Only small labels use it, so do not compete with the headline fonts.
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB, U+02DD-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0, U+2190, U+2192",
+    },
+  ],
+});
+
+const monoLatin = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "400 600",
+  variable: "--font-mono-latin",
+  display: "swap",
   preload: false,
 });
+
+const monoExt = localFont({
+  src: "./fonts/jetbrains-mono-ext.woff2",
+  weight: "400 600",
+  variable: "--font-mono-ext",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [
+    {
+      prop: "unicode-range",
+      value:
+        "U+0100-0130, U+0132-0151, U+0154-02BA, U+02BD-02C5, U+02C7-02D9, U+02DB, U+02DD-0303, U+0305-0307, U+0309-0328, U+032A-036F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20C0, U+2190, U+2192",
+    },
+  ],
+});
+
+const fontVariables = [interLatin, interExt, jakartaLatin, jakartaExt, monoLatin, monoExt]
+  .map((font) => font.variable)
+  .join(" ");
 
 export const metadata: Metadata = {
   title: "GramVoice Deskphone",
@@ -77,7 +136,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      className={fontVariables}
       suppressHydrationWarning
     >
       <head>

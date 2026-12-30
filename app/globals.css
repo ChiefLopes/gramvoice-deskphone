@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* The "ext" file comes first: it only claims its own characters, and the latin
+   family's built-in system fallback would otherwise claim them before it. */
+html {
+  --font-sans: var(--font-sans-ext), var(--font-sans-latin);
+  --font-display: var(--font-display-ext), var(--font-display-latin);
+  --font-mono: var(--font-mono-ext), var(--font-mono-latin);
+}
+
 /* ==========================================================================
    Theme tokens
    --------------------------------------------------------------------------
